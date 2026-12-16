@@ -55,3 +55,33 @@ circle{animation:rise 12s linear infinite}
  .tag{margin:10px 0;font-size:14px}
  a{padding:12px 18px;font-size:10px}
 }
+
+/* Stagger the entrance once. Keep the lettering visible during the light sweep. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(min(.42em, 18px)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes silver-sweep {
+  from { background-position: 100% 0, 0 0; }
+  to { background-position: 0% 0, 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 span, .tag, section a, .about {
+    animation: rise-in 1.05s cubic-bezier(.2,.75,.2,1) var(--delay, 0s) backwards;
+  }
+  h1 span + span { --delay: .14s; }
+  .tag { --delay: .28s; }
+  section a { --delay: .38s; }
+  .about { --delay: .46s; }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    h1 span:first-child {
+      background-image:
+        linear-gradient(112deg, transparent 38%, #fff 49%, #fff 51%, transparent 62%),
+        linear-gradient(175deg, #fff 15%, #b7cae5 62%, #fff 90%);
+      background-size: 300% 100%, 100% 100%;
+      background-repeat: no-repeat;
+      animation: rise-in 1.05s cubic-bezier(.2,.75,.2,1) backwards,
+                 silver-sweep 8s cubic-bezier(.35,0,.65,1) .55s infinite;
+    }
+  }
+}
