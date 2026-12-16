@@ -49,7 +49,26 @@ header .brand:before{
   content:"";position:absolute;inset:-4px -10px;z-index:-1;border-radius:50px;
   background:linear-gradient(115deg,#041127d9,#05142dd9);box-shadow:0 0 16px #03112680;
 }
-header .brand img{width:clamp(34px,9vw,54px);height:auto}
+.sea-mark{position:relative;width:clamp(34px,9vw,54px);aspect-ratio:1;display:block}
+header .sea-mark img{display:block;width:92%;height:auto;margin:auto;transform-origin:50% 85%}
+.sea-mark svg{position:absolute;left:0;bottom:0;width:100%;height:19%;overflow:hidden}
+.glint{transform:translateX(-110px)}
+@keyframes sailing{
+  0%,100%{transform:translate(-1%,1%) rotate(-3deg)}
+  50%{transform:translate(2%,-5%) rotate(3deg)}
+}
+@keyframes tide{to{transform:translateX(-60px)}}
+@keyframes silver-light{
+  0%{transform:translateX(-110px)}
+  44%,100%{transform:translateX(328px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sea-mark img{animation:sailing 4.8s ease-in-out infinite}
+  .sea-mark path{animation:tide 4.8s linear infinite}
+  .sea-mark path+path{animation-duration:6.4s;animation-delay:-2s}
+  .glint{animation:silver-light 7s ease-in-out infinite}
+  .offscreen .brand :is(img,path,.glint){animation-play-state:paused}
+}
 .wordmark{width:clamp(119px,36vw,202px);height:auto}
 @media(prefers-reduced-motion:no-preference){
   .profile-quote.waiting{opacity:0;transform:translateY(16px)}
@@ -81,19 +100,38 @@ header .brand img{width:clamp(34px,9vw,54px);height:auto}
   </div>
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
-      <img src="ardygancio.svg?v=sail" width="50" height="48" alt="">
+      <span class="sea-mark">
+        <img src="ardygancio.svg?v=sail" width="50" height="48" alt="">
+        <svg viewBox="0 0 60 12" fill="none" stroke="#daedff" stroke-width="1.35" aria-hidden="true">
+          <path d="M0 5q15 -6 30 0t30 0t30 0t30 0"/>
+          <path d="M0 9q15 -4 30 0t30 0t30 0t30 0" opacity=".52"/>
+        </svg>
+      </span>
       <svg class="wordmark" viewBox="0 0 314 32" aria-hidden="true" fill="url(#silver)" fill-rule="evenodd">
-        <defs><linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eef6ff"/><stop offset="1" stop-color="#b5ceea"/></linearGradient></defs>
-        <path id="sailA" d="M0 30L13 1H14L27 30H22L12 7L2.5 30ZM5 23Q10 19 20 19L21 21Q12 20 5 25Z" fill-rule="nonzero"/>
+        <defs>
+        <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#c2d2e7"/><stop offset="1" stop-color="#92abc9"/></linearGradient>
+        <linearGradient id="gloss" x2="1" y2=".1">
+          <stop stop-color="#dbeaff" stop-opacity="0"/><stop offset=".29" stop-color="#9fbce2" stop-opacity=".45"/>
+          <stop offset=".47" stop-color="white"/><stop offset=".55" stop-color="white"/>
+          <stop offset="1" stop-color="#e6f4ff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="letters" clip-rule="evenodd">
+        <path id="sailA" d="M0 30L13 1H14L27 30H22L12 7L2.5 30ZM5 23Q10 19 20 19L21 21Q12 20 5 25Z" clip-rule="nonzero"/>
         <path d="M35 30V2H46C60 2 60 16 50 18L60 30H54L44 17H46C54 17 54 4 46 4H39V30Z"/>
         <path d="M68 2H78C100 2 100 30 78 30H68ZM72 4V28H78C94 28 94 4 78 4Z"/>
         <path d="M99 2H104L114 16L123 2H126L115 18V30H111V18Z"/>
         <path d="M157 5L155 8C148 0 136 3 136 16C136 27 145 31 153 27V18H147V16H157V28C147 34 131 30 131 16C131 2 146-3 157 5Z"/>
-        <path transform="translate(164)" d="M0 30L13 1H14L27 30H22L12 7L2.5 30ZM5 23Q10 19 20 19L21 21Q12 20 5 25Z" fill-rule="nonzero"/>
+        <path transform="translate(164)" d="M0 30L13 1H14L27 30H22L12 7L2.5 30ZM5 23Q10 19 20 19L21 21Q12 20 5 25Z" clip-rule="nonzero"/>
         <path d="M199 30V2H202L222 24V2H224V31H222L201 8V30Z"/>
         <path d="M260 5L258 8C251 0 239 3 239 16S252 32 259 24L261 26C252 36 234 31 234 16S251-3 260 5Z"/>
         <path d="M270 2H274V30H270Z"/>
         <path d="M299 1A15 15 0 1 0 299 31A15 15 0 1 0 299 1M299 3A10.5 13 0 1 0 299 29A10.5 13 0 1 0 299 3"/>
+        </clipPath>
+        </defs>
+        <g clip-path="url(#letters)">
+          <rect width="314" height="32" fill="url(#silver)"/>
+          <rect class="glint" width="104" height="32" fill="url(#gloss)"/>
+        </g>
       </svg>
     </div>
     <div class="languages" role="group" aria-label="Bahasa / Language">
@@ -129,7 +167,7 @@ header .brand img{width:clamp(34px,9vw,54px);height:auto}
         <li data-id="Dompet digital dan pengalaman pengguna Web3">Digital wallets and Web3 user experience</li>
       </ul>
     </div>
-    <blockquote class="profile-quote" data-id="“Hanya manusia biasa yang suka belajar, suka musik, game dan belajar hal baru”">“Just an ordinary person who loves music, games, and learning new things.”</blockquote>
+    <blockquote class="profile-quote" data-id="“Saya suka musik, game, dan belajar hal baru.”">“I enjoy music, games, and learning new things.”</blockquote>
   </article>
   <article class="vision" aria-labelledby="vision-title">
     <div>
