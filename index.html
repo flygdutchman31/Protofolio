@@ -51,8 +51,7 @@
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
-      <img class="monogram" src="ardygancio.svg" alt="">
-      <img id="photo" alt="Ardygancio" hidden loading="lazy">
+      <img id="photo" src="profile.webp" width="960" height="1200" alt="Ardygancio" loading="lazy" decoding="async">
     </div>
     <div>
       <p class="label" data-id="01 / Profil">01 / Profile</p>
@@ -67,9 +66,25 @@
       <a class="source" href="https://github.com/flygdutchman31/Protofolio"><span data-id="Lihat kode situs ini">View this site’s code</span> ↗</a>
     </div>
   </article>
+  <article class="vision" aria-labelledby="vision-title">
+    <div>
+      <p class="label" data-id="02 / Visi &amp; Misi">02 / Vision &amp; Mission</p>
+      <h2 id="vision-title" data-id="Visi saya">My vision</h2>
+      <p class="intro" data-id="Saya ingin membangun situs web dan aplikasi yang memudahkan orang menyelesaikan pekerjaan sehari-hari, bahkan saat mereka hanya punya ponsel dan koneksi terbatas.">I want to build websites and apps that make everyday tasks easier, even for people using a phone on a slow connection.</p>
+    </div>
+    <div>
+      <h2 data-id="Misi saya">My mission</h2>
+      <ul>
+        <li data-id="Membuat situs yang cepat dimuat, mudah dibaca, dan nyaman digunakan di berbagai perangkat.">Build fast websites that are easy to read and use across devices.</li>
+        <li data-id="Mengembangkan aplikasi dari masalah nyata, lalu menguji prototipenya bersama calon pengguna.">Develop an app around a real problem and test the prototype with the people who would use it.</li>
+        <li data-id="Berkolaborasi dengan siapa pun yang punya ide dan mau belajar bersama, dari sketsa awal hingga peluncuran.">Work with anyone who has an idea and wants to learn together, from the first sketch to launch.</li>
+      </ul>
+    </div>
+  </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <p class="label" data-id="02 / Kontak">02 / Contact</p>
+    <p class="label" data-id="03 / Kontak">03 / Contact</p>
     <h2 id="contact-title" data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
+    <p class="intro" data-id="Punya ide situs atau aplikasi? Ceritakan masalah yang ingin kamu selesaikan dan siapa yang akan terbantu. Ide awal pun cukup untuk memulai obrolan.">Have an idea for a website or app? Tell me what you want to solve and who it would help. A rough idea is enough to start a conversation.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com ↗</a>
     <div class="socials">
       <a href="https://github.com/flygdutchman31">GitHub ↗</a>
@@ -103,13 +118,6 @@ languages.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem('language', button.dataset.lang); } catch {}
 }));
 
-// Set this to the uploaded portrait's filename, e.g. 'profile.webp'.
-const portraitFile = '';
-if (portraitFile) {
-  const photo = document.querySelector('#photo');
-  photo.onload = () => { photo.hidden = false; };
-  photo.src = portraitFile;
-}
 // Move three fields of stars instead of animating every particle.
 const dust = document.querySelector('#dust');
 const svgNode = name => document.createElementNS(dust.namespaceURI, name);
