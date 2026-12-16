@@ -130,7 +130,7 @@ html:has(#reader[open]){overflow:hidden}
 .leaf,.paper,.outside{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
 .paper{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1em;text-align:center;padding:8%;background:linear-gradient(90deg,#b8ad9b,#e8e1d4 6%,#fbf7ed 21%,#f8f3e7);box-shadow:1px 1px #c6bdab,2px 2px #eee9dc,3px 4px #71685c,0 18px 42px #0005}
 .leaf{transform-style:preserve-3d;transform-origin:left center;transition:transform .84s cubic-bezier(.4,.04,.2,1)}
-.opened .leaf{transform:rotateY(-177deg)}
+.opened .leaf{transform:rotateY(-180deg)}
 .outside,.inside{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .outside{background:#142238;transform:translateZ(1px)}
 .inside{transform:rotateY(180deg);background:linear-gradient(270deg,#ada18e,#eee6d9 9%,#fffaf0 35%,#f3ecdd);border-radius:6px 2px 2px 6px}
@@ -142,6 +142,43 @@ html:has(#reader[open]){overflow:hidden}
 @media(max-width:600px) and (orientation:portrait){.spread{aspect-ratio:.57;width:45vw}.paper{padding:6%}.paper p{font-size:clamp(13px,3.65vw,18px)}}
 @media(max-height:500px){.spread{width:48vh}.paper{gap:.5em}.paper p{font-size:13px;line-height:1.3}.close-book{top:2px;right:12px}}
 @media(prefers-reduced-motion:reduce){#reader[open],.spread,.leaf{transition:none}}
+#projects{align-items:start;gap:clamp(24px,5vw,78px)}
+#projects h2{margin-bottom:0}#projects .intro{margin-bottom:0}
+#projects li{display:block;padding:0}
+#projects a{width:100%;gap:16px;padding:22px 0;text-transform:none;letter-spacing:0;font-weight:400}
+#projects img{width:clamp(52px,6vw,74px);height:auto;border-radius:24%;box-shadow:0 6px 22px #0003}
+#projects strong{font-size:clamp(19px,2vw,30px);font-weight:400;letter-spacing:-.035em}
+#projects small{display:block;margin-top:4px;color:#b4caeb;font-size:14px}
+#projects svg{margin-left:auto}
+#reader .spread{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+#reader .spread.dragging{cursor:grabbing}
+#reader .paper{gap:.85em;padding:7%;overflow:auto;overscroll-behavior:contain}
+#reader .paper p{font-size:clamp(14px,min(2vw,2.65vh),21px);line-height:1.4}
+#reader .paper small{letter-spacing:.085em}
+#reader .paper:after{flex:none}
+#reader .paper>*{flex:none}
+#reader .paper{justify-content:safe center}
+#reader .paper{touch-action:pan-y pinch-zoom}
+#reader .turning{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;pointer-events:none}
+.turning .paper{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:1px 2px 12px #28140644}
+.turning .paper:first-child{transform:translateZ(.5px)}
+.turning .paper:last-child{transform:rotateY(180deg) translateZ(.5px);background:linear-gradient(270deg,#b9af9f,#f5efe1 12%,#fffaf1)}
+.pager{position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;width:100%;font-size:14px;color:#d4e2f5}
+.pager button{font:inherit;min-height:44px;min-width:80px;border:1px solid #aec9ed52;background:#112039;color:white;border-radius:25px;cursor:pointer}
+.pager button:disabled{opacity:.38;cursor:default}
+.pager output{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:600px) and (orientation:portrait){
+  #reader .spread{aspect-ratio:.51;width:46vw}
+  #reader .paper{gap:.7em;padding:6%}
+  #reader .paper p{font-size:clamp(13px,3.65vw,18px)}
+}
+@media(max-height:550px){
+  #reader .spread{width:min(43vw,61vh);aspect-ratio:.88}
+  #reader .paper{gap:.45em;padding:5%}
+  #reader .paper p{font-size:clamp(12px,3.65vh,16px);line-height:1.26}
+  .pager{bottom:1px}
+  #reader .close-book{top:0;right:10px}
+}
 </style>
 </head>
 <body>
@@ -256,31 +293,50 @@ html:has(#reader[open]){overflow:hidden}
       </ul>
     </div>
   </article>
+  <article id="projects" aria-labelledby="projects-title">
+    <div>
+      <p class="label">03 / Web3</p>
+      <h2 id="projects-title">Current <em>Contributions</em></h2>
+      <p class="intro">I’m currently contributing to these two Web3 projects.</p>
+    </div>
+    <ul>
+      <li><a href="https://x.com/KinIdentity" target="_blank" rel="noopener noreferrer">
+        <img src="data:image/webp;base64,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" width="74" height="74" alt="" loading="lazy">
+        <span><strong>Kin Identity</strong><small>@KinIdentity on X</small></span>
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a></li>
+      <li><a href="https://x.com/SibleNetworkAI" target="_blank" rel="noopener noreferrer">
+        <img src="data:image/webp;base64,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" width="74" height="74" alt="" loading="lazy">
+        <span><strong>Sible Network</strong><small>@SibleNetworkAI on X</small></span>
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a></li>
+    </ul>
+  </article>
   <article id="books" aria-labelledby="books-title">
-    <p class="label">03 / Bookshelf</p>
+    <p class="label">04 / Bookshelf</p>
     <h2 id="books-title">Favorite <em>Books</em></h2>
-    <p class="intro">Open a book for a quick look inside.</p>
+    <p class="intro">Open a book and swipe through the summary, or tap either page to turn it.</p>
     <ul class="shelf">
       <li>
-        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Intelligent Investor by Benjamin Graham" data-note="Graham explores the gap between price and value, and why patience matters when markets swing.">
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Intelligent Investor by Benjamin Graham">
           <span class="jacket"><img loading="lazy" decoding="async" src="covers/graham.svg" alt="The Intelligent Investor"></span>
           <strong>Benjamin Graham<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
         </button>
       </li>
       <li>
-        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The 12th Planet by Zecharia Sitchin" data-note="Sitchin offers a speculative reading of ancient Mesopotamian myths about the sky and human origins.">
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The 12th Planet by Zecharia Sitchin">
           <span class="jacket"><img loading="lazy" decoding="async" src="covers/sitchin.svg" alt="The 12th Planet"></span>
           <strong>Zecharia Sitchin<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
         </button>
       </li>
       <li>
-        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open Source Code by Bill Gates" data-note="Gates looks back at his childhood, his first encounters with computers, and the friendships that led to Microsoft.">
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open Source Code by Bill Gates">
           <span class="jacket"><img loading="lazy" decoding="async" src="covers/gates.svg" alt="Source Code"></span>
           <strong>Bill Gates<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
         </button>
       </li>
       <li>
-        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Essays of Warren Buffett by Warren Buffett" data-note="Selected shareholder letters explore how Buffett thinks about ownership, trust, and the long life of a business.">
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Essays of Warren Buffett by Warren Buffett">
           <span class="jacket"><img loading="lazy" decoding="async" src="covers/buffett.svg" alt="The Essays of Warren Buffett"></span>
           <strong>Warren Buffett<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
         </button><small>Edited by Lawrence A. Cunningham</small>
@@ -288,7 +344,7 @@ html:has(#reader[open]){overflow:hidden}
     </ul>
   </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <p class="label">04 / Contact</p>
+    <p class="label">05 / Contact</p>
     <h2 id="contact-title">Let’s collaborate.</h2>
     <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
@@ -296,28 +352,268 @@ html:has(#reader[open]){overflow:hidden}
   </footer>
 </div>
 </main>
-<dialog id="reader" aria-labelledby="book-name" aria-describedby="synopsis">
+<dialog id="reader" aria-label="Book summary">
   <button type="button" class="close-book" autofocus>Close <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
   <div class="spread">
-    <div class="paper"><small>About the book</small><p id="synopsis"></p></div>
+    <div class="paper"></div>
     <div class="leaf">
       <div class="outside"><img alt=""></div>
-      <div class="paper inside"><cite id="book-name"></cite><span id="book-author"></span></div>
+      <div class="paper inside"></div>
     </div>
+  </div>
+  <div class="pager">
+    <button type="button" id="prev">Previous</button>
+    <output aria-live="polite"></output>
+    <button type="button" id="next">Next</button>
   </div>
 </dialog>
 <script>
 const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
+const summaries = [
+  [
+    [
+      "Ownership",
+      "Graham starts with a distinction. An investor studies what a business can earn. A speculator tries to anticipate the next price someone will pay."
+    ],
+    [
+      "Two approaches",
+      "A defensive investor wants a simple routine. An enterprising investor accepts the work of studying individual companies. Both need discipline."
+    ],
+    [
+      "Mr. Market",
+      "Imagine a business partner offering to buy or sell every day. His mood changes wildly. You can listen to his offer without accepting it."
+    ],
+    [
+      "Value",
+      "A company can be excellent and its shares expensive. Graham compares the price with assets, debt and earnings across several years."
+    ],
+    [
+      "Room for error",
+      "The margin of safety is the gap between a cautious estimate of value and the price paid. It leaves room for mistakes."
+    ],
+    [
+      "Diversification",
+      "Even careful analysis can miss a risk. Holding different businesses limits the damage a single bad judgment can cause."
+    ],
+    [
+      "Temperament",
+      "Graham returns to the investor’s own behavior. A plan matters most when a rising market invites overconfidence or a falling one invites panic."
+    ]
+  ],
+  [
+    [
+      "The premise",
+      "Sitchin reads ancient Mesopotamian stories as records of visitors from space. His book builds an alternative history around that interpretation."
+    ],
+    [
+      "The count",
+      "His count includes the Sun and Moon alongside nine planets, including Pluto. An imagined world called Nibiru brings his total to twelve."
+    ],
+    [
+      "A long orbit",
+      "Sitchin proposes that Nibiru returns to the inner solar system every 3,600 years. He uses this cycle to organize his chronology."
+    ],
+    [
+      "The visitors",
+      "In his account, the Anunnaki of Mesopotamian mythology become travelers who come to Earth in search of resources, particularly gold."
+    ],
+    [
+      "Human origins",
+      "Sitchin interprets creation stories as descriptions of genetic engineering. He imagines that visitors altered early humans to provide workers for their settlements."
+    ],
+    [
+      "Reading symbols",
+      "He connects images on cylinder seals with stories of gods and the heavens. His argument depends on reading symbolic artwork as technical diagrams."
+    ],
+    [
+      "Evidence",
+      "These are speculative claims. Ancient texts document beliefs, but they do not establish alien contact. Astronomy and archaeology do not support Sitchin’s account."
+    ]
+  ],
+  [
+    [
+      "Seattle",
+      "Gates begins with his childhood in Seattle. A competitive family, a love of reading and a habit of questioning rules shape his early life."
+    ],
+    [
+      "Lakeside",
+      "At school, a terminal connects students to a distant computer. Gates discovers a place where a small change in instructions produces an immediate result."
+    ],
+    [
+      "Computer time",
+      "Access is expensive. Looking for bugs in exchange for time on a computer gives Gates and his friends a demanding practical education."
+    ],
+    [
+      "Kent Evans",
+      "Gates recalls his friendship with Kent Evans and their ambitions. Kent’s death in a climbing accident changes what those shared plans mean."
+    ],
+    [
+      "Real problems",
+      "Building a school timetable turns programming into a puzzle about people. A schedule has to account for teachers, rooms and conflicting requests."
+    ],
+    [
+      "The Altair",
+      "Paul Allen sees a magazine cover featuring the Altair 8800. The pair recognize an opening to bring the BASIC language to a new machine."
+    ],
+    [
+      "First steps",
+      "They develop an interpreter before testing it on the actual computer. The successful demonstration helps turn their collaboration into the beginnings of Microsoft."
+    ]
+  ],
+  [
+    [
+      "Partnership",
+      "Lawrence Cunningham groups Buffett’s shareholder letters by theme. The collection begins with a relationship between managers and the people who own the business."
+    ],
+    [
+      "Per share",
+      "A larger company can leave each shareholder worse off. Buffett judges progress by the change in business value per share."
+    ],
+    [
+      "Capital choices",
+      "A manager can reinvest profits, acquire another business or return money to owners. Each choice competes with what the money could earn elsewhere."
+    ],
+    [
+      "Owner earnings",
+      "Reported profit does not reveal how much cash a business can spare. Equipment wears out, and maintaining operations takes real money."
+    ],
+    [
+      "Lasting advantages",
+      "A trusted brand or lower operating costs can protect a company from competitors. Buffett asks how durable that advantage might be."
+    ],
+    [
+      "Acquisitions",
+      "Paying with shares means giving away part of an existing business. Buffett compares the value surrendered with the value received."
+    ],
+    [
+      "Candor",
+      "The letters revisit mistakes alongside successes. Buffett’s standard for disclosure is the information he would want if his own role were reversed."
+    ]
+  ]
+];
+const leftPage = reader.querySelector('.leaf .inside');
+const rightPage = reader.querySelector('.spread > .paper');
+const prev = reader.querySelector('#prev');
+const next = reader.querySelector('#next');
+const statusText = reader.querySelector('output');
+let pages, index=0, gesture, sheet, motion;
+function fill(node,n){
+  const [label,body]=pages[n];
+  const heading=document.createElement(n?'small':'cite');
+  const copy=document.createElement(n?'p':'span');
+  heading.textContent=label;
+  copy.textContent=body;
+  node.replaceChildren(heading,copy);
+  node.scrollTop=0;
+}
+function paint(){
+  fill(leftPage,index);
+  fill(rightPage,index+1);
+  prev.disabled=index===0;
+  next.disabled=index+2>=pages.length;
+  statusText.textContent=(index+1)+'–'+(index+2)+' / '+pages.length;
+}
+function cleanupTurn(){
+  gesture=null;
+  spread.classList.remove('dragging');
+  motion?.cancel();
+  motion=null;
+  sheet?.remove();
+  sheet=null;
+}
+function canTurn(dir){
+  return reader.classList.contains('opened') && !motion && index+2*dir>=0 && index+2*dir<pages.length;
+}
+function prepare(dir){
+  sheet=document.createElement('div');
+  sheet.className='turning';
+  sheet.setAttribute('aria-hidden','true');
+  const start=index+(dir===1?1:-1);
+  for(let k=0;k<2;k++){
+    const side=document.createElement('div');
+    side.className='paper';
+    fill(side,start+k);
+    sheet.append(side);
+  }
+  if(dir===1) fill(rightPage,index+3);
+  else fill(leftPage,index-2);
+  spread.append(sheet);
+}
+function rotation(dir,t){
+  return 'rotateY('+(-180*(dir===1?t:1-t))+'deg)';
+}
+function settle(dir,progress=0,commit=true){
+  if(!canTurn(dir)) return;
+  const finish=()=>{
+    if(commit) index+=dir*2;
+    cleanupTurn();
+    paint();
+  };
+  if(reducedMotion.matches || !spread.animate) return finish();
+  if(!sheet) prepare(dir);
+  const target=commit?1:0;
+  motion=sheet.animate([{transform:rotation(dir,progress)},{transform:rotation(dir,target)}],
+    {duration:160+420*Math.abs(target-progress),easing:'cubic-bezier(.2,.65,.27,1)',fill:'forwards'});
+  motion.onfinish=finish;
+}
+function step(dir){
+  if(!gesture && canTurn(dir)) settle(dir);
+}
+prev.onclick=()=>step(-1);
+next.onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+  if (!reader.open) return;
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();
+    step(e.key==='ArrowRight'?1:-1);
+  }
+});
+spread.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary || e.button!==0 || motion || !reader.classList.contains('opened')) return;
+  const rect=spread.getBoundingClientRect();
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,spine:rect.left,width:rect.width,t:e.timeStamp,dir:0,progress:0};
+  spread.setPointerCapture(e.pointerId);
+});
+spread.addEventListener('pointermove',e=>{
+  const g=gesture;
+  if(!g || g.id!==e.pointerId) return;
+  const dx=g.x-e.clientX;
+  if(!g.dir){
+    if(Math.abs(dx)<6) return;
+    const dir=Math.sign(dx);
+    if(Math.abs(dx)<Math.abs(e.clientY-g.y) || !canTurn(dir)){gesture=null;return}
+    g.dir=dir;
+    spread.classList.add('dragging');
+    if(!reducedMotion.matches) prepare(dir);
+  }
+  g.progress=Math.max(0,Math.min(1,dx*g.dir/(1.45*g.width)));
+  if(sheet) sheet.style.transform=rotation(g.dir,g.progress);
+});
+function release(e){
+  const g=gesture;
+  if(!g || g.id!==e.pointerId) return;
+  gesture=null;
+  spread.classList.remove('dragging');
+  const up=e.type==='pointerup';
+  if(!g.dir){
+    if(up && Math.hypot(g.x-e.clientX,g.y-e.clientY)<7) step(g.x<g.spine?-1:1);
+    return;
+  }
+  const fast=e.timeStamp-g.t<320 && (g.x-e.clientX)*g.dir>27;
+  settle(g.dir,g.progress,up && (fast || g.progress>.26));
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture']) spread.addEventListener(type,release);
 let expanding;
-document.querySelectorAll('.volume').forEach(button => {
+document.querySelectorAll('.volume').forEach((button,which) => {
   button.addEventListener('click', () => {
     const img = button.querySelector('img');
     reader.querySelector('.outside img').src = img.src;
-    reader.querySelector('#book-name').textContent = img.alt;
-    reader.querySelector('#book-author').textContent = button.querySelector('strong').textContent;
-    reader.querySelector('#synopsis').textContent = button.dataset.note;
+    reader.setAttribute('aria-label',img.alt+' — Book summary');
+    pages=[[img.alt,button.querySelector('strong').textContent],...summaries[which]];
+    index=0;
+    paint();
     clearWater();
     resetFlow();
     reader.showModal();
@@ -339,6 +635,7 @@ document.querySelectorAll('.volume').forEach(button => {
 });
 function shutBook(){
   if (!reader.open || reader.classList.contains('closing')) return;
+  cleanupTurn();
   expanding?.cancel();
   reader.classList.add('closing');
   reader.classList.remove('opened');
