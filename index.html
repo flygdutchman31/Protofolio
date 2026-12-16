@@ -49,12 +49,28 @@ header .brand:before{
   content:"";position:absolute;inset:-4px -10px;z-index:-1;border-radius:50px;
   background:linear-gradient(115deg,#041127d9,#05142dd9);box-shadow:0 0 16px #03112680;
 }
-.sea-mark{position:relative;width:clamp(40px,11vw,64px);aspect-ratio:1;display:block}
+.sea-mark{position:relative;width:clamp(47px,13vw,74px);aspect-ratio:1;display:block}
 header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image:linear-gradient(black 85%,transparent);-webkit-mask-image:linear-gradient(black 85%,transparent);transform-origin:50% 85%}
 .glint{transform:translateX(-110px)}
+.bow-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.bow-wave g{transform-origin:66% 94%;opacity:0}
 @keyframes sailing{
-  0%,100%{transform:translate(-1%,1%) rotate(-1.8deg)}
-  50%{transform:translate(1%,-4%) rotate(1.8deg)}
+  0%,100%{transform:translate(-1%,-3%) rotate(-1.5deg)}
+  24%{transform:translate(.8%,2.2%) rotate(1.4deg)}
+  48%{transform:translate(1.4%,-4.2%) rotate(.6deg)}
+  74%{transform:translate(.2%,1.1%) rotate(-1.1deg)}
+}
+@keyframes break-wave{
+  0%{opacity:0;transform:translateY(-2%) scale(.55,.35)}
+  26%{opacity:.88;transform:translateY(2%) scale(.92,1)}
+  60%{opacity:.32;transform:translateY(0) scale(1.1,.72)}
+  100%{opacity:0;transform:translateY(-2%) scale(1.15,.3)}
+}
+@keyframes bow-spray{
+  0%,16%{opacity:0;transform:translateY(2%) scale(.5,.35)}
+  33%{opacity:.95;transform:translateY(-1%) scale(.92,.92)}
+  50%{opacity:.5;transform:translateY(-4%) scale(1.08,1)}
+  74%,100%{opacity:0;transform:translateY(3%) scale(1.18,.8)}
 }
 @keyframes silver-light{
   0%{transform:translateX(-110px)}
@@ -62,8 +78,10 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
 }
 @media(prefers-reduced-motion:no-preference){
   .sea-mark img{animation:sailing 4.8s ease-in-out infinite}
+  .bow-wave .foam{animation:break-wave 2.4s .52s ease-in-out infinite}
+  .bow-wave .spray{animation:bow-spray 2.4s .52s ease-in-out infinite}
   .glint{animation:silver-light 7s ease-in-out infinite}
-  .offscreen .brand :is(img,path,.glint){animation-play-state:paused}
+  .offscreen .brand :is(img,.bow-wave g,.glint){animation-play-state:paused}
 }
 .wordmark{width:clamp(110px,35vw,202px);height:auto}
 @media(prefers-reduced-motion:no-preference){
@@ -108,7 +126,18 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
       <span class="sea-mark">
-        <img src="ardygancio.svg?v=liner" width="64" height="64" alt="">
+        <img src="ardygancio.svg?v=liner" width="74" height="74" alt="">
+        <svg class="bow-wave" viewBox="0 0 100 100" aria-hidden="true">
+          <g class="foam">
+            <path fill="#bfe0f8" d="M66 96Q39 82 5 92Q10 87 19 85L9 84Q26 78 40 84Q53 87 66 96Q83 80 98 84L92 87L100 90Q83 87 66 96Z"/>
+            <path fill="#fff" d="M67 96Q40 79 13 86L21 82L16 79Q28 81 34 78L31 81Q49 81 67 96Q82 78 97 82L91 83L98 86Q82 82 67 96Z"/>
+          </g>
+          <g class="spray" fill="#f0fbff">
+            <path d="M57 89Q37 74 21 74Q39 72 57 89M73 88Q84 74 97 76Q85 77 73 88"/>
+            <circle cx="27" cy="70" r="1.6"/><circle cx="35" cy="73" r="1"/><circle cx="19" cy="76" r="1.3"/>
+            <circle cx="87" cy="73" r="1.4"/><circle cx="94" cy="69" r="1.1"/>
+          </g>
+        </svg>
       </span>
       <svg class="wordmark" viewBox="0 0 314 32" aria-hidden="true" fill="url(#silver)" fill-rule="evenodd">
         <defs>
@@ -162,7 +191,7 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
     <div>
       <p class="label" data-id="01 / Profil">01 / Profile</p>
       <h2 id="profile-title"><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro" data-id="Saya pengembang aplikasi dan web sekaligus penggiat Web3. Saya suka mencoba cara baru untuk berinteraksi dengan layar. Riak air yang mengikuti gerakan jari di situs ini adalah salah satu eksperimen saya.">I’m an app and web developer and a Web3 enthusiast. I like exploring new ways to interact with a screen. The ripples that follow your finger on this site are one of my experiments.</p>
+      <p class="intro" data-id="Saya pengembang aplikasi dan web sekaligus penggiat Web3. Saya suka mencoba cara baru untuk berinteraksi dengan layar.">I’m an app and web developer and a Web3 enthusiast. I like exploring new ways to interact with a screen.</p>
       <h3 data-id="Bidang yang saya tekuni">Areas of focus</h3>
       <ul>
         <li data-id="Pengembangan aplikasi dan pembuatan prototipe">App development and prototyping</li>
