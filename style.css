@@ -17,13 +17,12 @@ section{align-items:end;gap:3vw;margin-top:28svh}
 h1,p{margin:0}
 h1{font-size:min(8.8vw,13svh);line-height:1;letter-spacing:-.055em;font-weight:400;filter:drop-shadow(0 2px 12px #02091866)}
 h1 span{display:block;white-space:nowrap}
-h1 span:first-child{font-weight:700;text-transform:uppercase;letter-spacing:-.064em}
-h1 span+span{font-size:.76em;margin-top:-.05em}
+h1 span{font-size:.76em}
 h1 em{font-family:Cormorant,Georgia,serif;font-size:1.36em;letter-spacing:-.045em;line-height:.85;color:#d5e5ff}
 @supports (background-clip:text) or (-webkit-background-clip:text){
- h1 span:first-child{background:linear-gradient(175deg,#fff 24%,#c3d2e9 60%,#fff 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
+ h1 span{background:linear-gradient(175deg,#fff 24%,#c3d2e9 60%,#fff 85%);background-clip:text;-webkit-background-clip:text;color:transparent}
 }
-@media(forced-colors:active){h1 span:first-child{color:CanvasText}}
+@media(forced-colors:active){h1 span{color:CanvasText}}
 .tag{text-wrap:balance;font-size:clamp(16px,1.4vw,24px);letter-spacing:-.025em;line-height:1.35;margin:24px 0 30px}
 a{display:inline-flex;gap:32px;background:#050609;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.15em;padding:19px 25px;text-transform:uppercase;transition:.25s}
 a:hover{color:#020918;background:white}
@@ -69,12 +68,11 @@ circle{animation:rise 12s linear infinite}
   h1 span, .tag, section a, .about {
     animation: rise-in 1.05s cubic-bezier(.2,.75,.2,1) var(--delay, 0s) backwards;
   }
-  h1 span + span { --delay: .14s; }
   .tag { --delay: .28s; }
   section a { --delay: .38s; }
   .about { --delay: .46s; }
   @supports (background-clip: text) or (-webkit-background-clip: text) {
-    h1 span:first-child {
+    h1 span {
       background-image:
         linear-gradient(112deg, transparent 38%, #fff 49%, #fff 51%, transparent 62%),
         linear-gradient(175deg, #fff 15%, #b7cae5 62%, #fff 90%);
