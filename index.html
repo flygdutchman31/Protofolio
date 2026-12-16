@@ -18,7 +18,6 @@
 .water-wake{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101}
 #role{font-size:clamp(52px,9vw,136px)}
 #role em{display:block;font-size:1.34em;line-height:.98}
-html:lang(id) #role em{font-size:1.12em}
 .tag{font-size:clamp(12px,1.1vw,16px);letter-spacing:.19em;text-transform:uppercase;color:#d4e5ff;margin:22px 0 28px}
 .about{border:0;padding:0;max-width:35ch}
 .about:before,li:before,footer:before{display:none}
@@ -99,6 +98,35 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
   }
 }
 @media print{.waiting,.arrived{opacity:1;transform:none;animation:none}}
+header .books-link{background:#041329d9;border-color:#deecff55;gap:7px;padding:0 16px;min-height:44px}
+header .books-link:hover{background:#eaf3ff;color:#061124}
+#books{display:block}
+#books h2 em{display:inline}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,54px);margin:clamp(34px,4vw,65px) 0 0}
+.shelf li{display:block;padding:0;border:0;min-width:0}
+.volume{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  aspect-ratio: .72;justify-content:space-between;align-items:center;
+  padding:13% 6% 11% 9%;border-radius:3px 9px 9px 3px;text-align:center;
+  background:linear-gradient(90deg,#ffffff24,transparent 2%,#0005 4%,#fff2 5%,transparent 7%),
+    linear-gradient(145deg,#ffffff12,transparent 45%,#0003),var(--cloth);
+  color:var(--foil);box-shadow:inset 0 0 0 1px #fff3,0 3px #a2a3a8,0 5px var(--cloth),0 14px 22px #0005;
+}
+.volume:after{content:"";position:absolute;inset:5% 6% 5% 9%;border-block:1px solid currentColor;opacity:.52}
+.volume cite{font:normal clamp(21px,2.42vw,38px)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.volume svg{width:69%;height:auto;overflow:visible}
+.shelf li:nth-child(1){--cloth:#144640;--foil:#ffe4aa}
+.shelf li:nth-child(2){--cloth:#1c2c51;--foil:#dfebff}
+.shelf li:nth-child(3){--cloth:#dedacc;--foil:#123166}
+.shelf li:nth-child(4){--cloth:#622635;--foil:#ffe1a6}
+.shelf strong{display:block;margin-top:24px;font-size:clamp(16px,1.34vw,21px);font-weight:400;line-height:1.3;color:#f1f6ff}
+.shelf small{display:block;margin-top:6px;font-size:13px;color:#adc5df;line-height:1.4}
+@media(max-width:840px){
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5vw}
+  .volume cite{font-size:clamp(16px,4.65vw,36px)}
+  .shelf strong{margin-top:18px}
+}
+@media(max-width:380px){header .books-link{font-size:10px;letter-spacing:.1em;padding:0 10px;gap:4px}}
 </style>
 </head>
 <body>
@@ -166,21 +194,18 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
         </g>
       </svg>
     </div>
-    <div class="languages" role="group" aria-label="Bahasa / Language">
-      <button type="button" lang="id" aria-label="Bahasa Indonesia" data-lang="id" aria-pressed="false">ID</button>
-      <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
-    </div>
+    <a class="books-link" href="#books">Books <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M10 2v16M3 11l7 7 7-7"/></svg></a>
   </header>
   <section aria-labelledby="role">
     <div>
-      <h1 id="role"><span><b data-id="Pengembang">App &amp; Web</b> <em data-id="Aplikasi &amp; Web">Developer</em></span></h1>
-      <p class="tag" data-id="Penggiat Web3">Web3 Enthusiast</p>
+      <h1 id="role"><span><b>App &amp; Web</b> <em>Developer</em></span></h1>
+      <p class="tag">Web3 Enthusiast</p>
       <div class="actions">
-        <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></span></a>
-        <a class="jump" href="#profile"><span data-id="Profil">Profile</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M3 11l7 7 7-7"/></svg></span></a>
+        <a href="#contact"><span>Get in touch</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></span></a>
+        <a class="jump" href="#profile"><span>Profile</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M3 11l7 7 7-7"/></svg></span></a>
       </div>
     </div>
-    <p class="about" data-id="Saya suka bereksperimen di dunia digital, dari membuat prototipe aplikasi hingga merancang web yang merespons sentuhan.">I explore digital ideas through experiments, from app prototypes to websites that respond to touch.</p>
+    <p class="about">I explore digital ideas through experiments, from app prototypes to websites that respond to touch.</p>
   </section>
 </div>
 <div class="details">
@@ -189,65 +214,73 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
       <img id="photo" src="profile.webp" width="752" height="1376" alt="Ardygancio" loading="lazy" decoding="async">
     </div>
     <div>
-      <p class="label" data-id="01 / Profil">01 / Profile</p>
-      <h2 id="profile-title"><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro" data-id="Saya pengembang aplikasi dan web sekaligus penggiat Web3. Saya suka mencoba cara baru untuk berinteraksi dengan layar.">I’m an app and web developer and a Web3 enthusiast. I like exploring new ways to interact with a screen.</p>
-      <h3 data-id="Bidang yang saya tekuni">Areas of focus</h3>
+      <p class="label">01 / Profile</p>
+      <h2 id="profile-title"><span>Hi, I’m</span> <em>Ardygancio.</em></h2>
+      <p class="intro">I’m an app and web developer and a Web3 enthusiast. I like exploring new ways to interact with a screen.</p>
+      <h3>Areas of focus</h3>
       <ul>
-        <li data-id="Pengembangan aplikasi dan pembuatan prototipe">App development and prototyping</li>
-        <li data-id="Situs responsif dan animasi interaktif">Responsive websites and interactive animation</li>
-        <li data-id="Dompet digital dan pengalaman pengguna Web3">Digital wallets and Web3 user experience</li>
+        <li>App development and prototyping</li>
+        <li>Responsive websites and interactive animation</li>
+        <li>Digital wallets and Web3 user experience</li>
       </ul>
     </div>
-    <blockquote class="profile-quote" data-id="“Saya suka musik, game, dan belajar hal baru.”">“I enjoy music, games, and learning new things.”</blockquote>
+    <blockquote class="profile-quote">“I enjoy music, games, and learning new things.”</blockquote>
   </article>
   <article class="vision" aria-labelledby="vision-title">
     <div>
-      <p class="label" data-id="02 / Visi &amp; Misi">02 / Vision &amp; Mission</p>
-      <h2 id="vision-title" data-id="Visi saya">My vision</h2>
-      <p class="intro" data-id="Saya ingin membuat aplikasi dan situs web yang mudah dipahami sejak pertama kali digunakan, bahkan oleh orang yang baru mengenal teknologi digital.">I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.</p>
+      <p class="label">02 / Vision &amp; Mission</p>
+      <h2 id="vision-title">My vision</h2>
+      <p class="intro">I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.</p>
     </div>
     <div>
-      <h2 data-id="Misi saya">My mission</h2>
+      <h2>My mission</h2>
       <ul>
-        <li data-id="Menguji prototipe aplikasi bersama calon pengguna dan memperbaiki bagian yang membingungkan.">Test app prototypes with potential users and simplify the steps they find confusing.</li>
-        <li data-id="Membangun situs dan aplikasi yang tetap cepat di ponsel dengan koneksi terbatas.">Build websites and apps that stay fast on slow mobile connections.</li>
-        <li data-id="Mencari cara agar pengguna baru lebih mudah memahami transaksi Web3 sebelum menyetujuinya.">Explore ways to help newcomers understand Web3 transactions before they sign.</li>
+        <li>Test app prototypes with potential users and simplify the steps they find confusing.</li>
+        <li>Build websites and apps that stay fast on slow mobile connections.</li>
+        <li>Explore ways to help newcomers understand Web3 transactions before they sign.</li>
       </ul>
     </div>
   </article>
+  <article id="books" aria-labelledby="books-title">
+    <p class="label">03 / Bookshelf</p>
+    <h2 id="books-title">Favorite <em>Books</em></h2>
+    <ul class="shelf">
+      <li>
+        <div class="volume"><cite>The Intelligent Investor</cite>
+          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 91V69l8 -4V91Z"/><path d="M27 91V61l8 -4V91Z"/><path d="M41 91V53l8 -4V91Z"/><path d="M55 91V45l8 -4V91Z"/><path d="M69 91V37l8 -4V91Z"/><path d="M83 91V29l8 -4V91Z"/><path d="M97 91V21l8 -4V91Z"/><path d="M111 91V13l8 -4V91Z"/><path d="M125 91V5l8 -4V91Z"/><path d="M6 96H140"/></svg>
+        </div>
+        <strong>Benjamin Graham</strong>
+      </li>
+      <li>
+        <div class="volume"><cite>The 12th Planet</cite>
+          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="70" cy="50" r="34"/><circle cx="70" cy="50" r="29"/><ellipse cx="70" cy="50" rx="68" ry="12" transform="rotate(-24 70 50)"/><path d="M113 2v14m-7-7h14M21 26v10m-5-5h10"/></svg>
+        </div>
+        <strong>Zecharia Sitchin</strong>
+      </li>
+      <li>
+        <div class="volume"><cite>Source Code</cite>
+          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 20v60" stroke-dasharray="2 3" stroke-width="5"/><path d="M27 20v60" stroke-dasharray="3 4" stroke-width="5"/><path d="M41 20v60" stroke-dasharray="4 5" stroke-width="5"/><path d="M55 20v60" stroke-dasharray="5 3" stroke-width="5"/><path d="M69 20v60" stroke-dasharray="2 4" stroke-width="5"/><path d="M83 20v60" stroke-dasharray="3 5" stroke-width="5"/><path d="M97 20v60" stroke-dasharray="4 3" stroke-width="5"/><path d="M111 20v60" stroke-dasharray="5 4" stroke-width="5"/><path d="M125 20v60" stroke-dasharray="2 5" stroke-width="5"/><path d="M5 9h130M5 91h130"/></svg>
+        </div>
+        <strong>Bill Gates</strong>
+      </li>
+      <li>
+        <div class="volume"><cite>The Essays of Warren Buffett</cite>
+          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 32L70 5l60 27H10ZM6 38h128M6 88h128M2 94h136"/><path d="M16 44v38h8V44Z"/><path d="M36 44v38h8V44Z"/><path d="M56 44v38h8V44Z"/><path d="M76 44v38h8V44Z"/><path d="M96 44v38h8V44Z"/><path d="M116 44v38h8V44Z"/></svg>
+        </div>
+        <strong>Warren Buffett</strong><small>Edited by Lawrence A. Cunningham</small>
+      </li>
+    </ul>
+  </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <p class="label" data-id="03 / Kontak">03 / Contact</p>
-    <h2 id="contact-title" data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
-    <p class="intro" data-id="Punya ide aplikasi, situs web, atau eksperimen Web3? Ceritakan idemu. Kita bisa mulai dari prototipe sederhana.">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
+    <p class="label">04 / Contact</p>
+    <h2 id="contact-title">Let’s collaborate.</h2>
+    <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-    <div class="end"><small>© Ardygancio</small><a href="#top"><span data-id="Ke atas">Back to top</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
+    <div class="end"><small>© Ardygancio</small><a href="#top"><span>Back to top</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
   </footer>
 </div>
 </main>
 <script>
-const translations = [...document.querySelectorAll('[data-id]')].map(node => ({
-  node, en: node.textContent, id: node.dataset.id
-}));
-const languages = document.querySelectorAll('[data-lang]');
-const meta = document.querySelector('meta[name="description"]');
-const englishDescription = meta.content;
-const englishTitle = document.title;
-function setLanguage(lang) {
-  document.documentElement.lang = lang;
-  document.title = lang === 'id' ? 'Ardygancio — Pengembang Aplikasi dan Web · Penggiat Web3' : englishTitle;
-  meta.content = lang === 'id' ? 'Saya Ardygancio, pengembang aplikasi dan web serta penggiat Web3. Saya bereksperimen dengan antarmuka interaktif dan prototipe digital.' : englishDescription;
-  translations.forEach(item => item.node.textContent = item[lang]);
-  languages.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
-}
-let preferred;
-try { preferred = localStorage.getItem('language'); } catch {}
-setLanguage(['id','en'].includes(preferred) ? preferred : /^id\b/i.test(navigator.language) ? 'id' : 'en');
-languages.forEach(button => button.addEventListener('click', () => {
-  setLanguage(button.dataset.lang);
-  try { localStorage.setItem('language', button.dataset.lang); } catch {}
-}));
-
 // Share one observer and release each text block as soon as it enters the viewport.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver((entries, observer) => {
