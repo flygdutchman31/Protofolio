@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061124">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=sail">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=liner">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
@@ -49,31 +49,38 @@ header .brand:before{
   content:"";position:absolute;inset:-4px -10px;z-index:-1;border-radius:50px;
   background:linear-gradient(115deg,#041127d9,#05142dd9);box-shadow:0 0 16px #03112680;
 }
-.sea-mark{position:relative;width:clamp(34px,9vw,54px);aspect-ratio:1;display:block}
-header .sea-mark img{display:block;width:92%;height:auto;margin:auto;transform-origin:50% 85%}
-.sea-mark svg{position:absolute;left:0;bottom:0;width:100%;height:19%;overflow:hidden}
+.sea-mark{position:relative;width:clamp(40px,11vw,64px);aspect-ratio:1;display:block}
+header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image:linear-gradient(black 85%,transparent);-webkit-mask-image:linear-gradient(black 85%,transparent);transform-origin:50% 85%}
 .glint{transform:translateX(-110px)}
 @keyframes sailing{
-  0%,100%{transform:translate(-1%,1%) rotate(-3deg)}
-  50%{transform:translate(2%,-5%) rotate(3deg)}
+  0%,100%{transform:translate(-1%,1%) rotate(-1.8deg)}
+  50%{transform:translate(1%,-4%) rotate(1.8deg)}
 }
-@keyframes tide{to{transform:translateX(-60px)}}
 @keyframes silver-light{
   0%{transform:translateX(-110px)}
   44%,100%{transform:translateX(328px)}
 }
 @media(prefers-reduced-motion:no-preference){
   .sea-mark img{animation:sailing 4.8s ease-in-out infinite}
-  .sea-mark path{animation:tide 4.8s linear infinite}
-  .sea-mark path+path{animation-duration:6.4s;animation-delay:-2s}
   .glint{animation:silver-light 7s ease-in-out infinite}
   .offscreen .brand :is(img,path,.glint){animation-play-state:paused}
 }
-.wordmark{width:clamp(119px,36vw,202px);height:auto}
+.wordmark{width:clamp(110px,35vw,202px);height:auto}
 @media(prefers-reduced-motion:no-preference){
-  .profile-quote.waiting{opacity:0;transform:translateY(16px)}
-  .profile-quote.arrived{transition:opacity 1.35s ease,transform 1.5s cubic-bezier(.2,.75,.22,1)}
+  .hero section :is(.tag,.actions,.about), .hero h1 span{animation:none}
+  @supports (background-clip:text) or (-webkit-background-clip:text){
+    .hero h1 span{animation:silver-sweep 8s ease-in-out .55s infinite}
+  }
+  .waiting{opacity:0;transform:translateY(14px)}
+  main .arrived, .hero section :is(.tag,.actions,.about).arrived{animation:soft-entry 1.12s cubic-bezier(.2,.68,.24,1) var(--pause,0ms) backwards}
+  .profile-quote.arrived{animation-duration:1.45s}
+  .waiting:focus-within,.arrived:focus-within{opacity:1;transform:none;animation:none}
+  @keyframes soft-entry{
+    from{opacity:0;transform:translateY(14px)}
+    to{opacity:1;transform:translateY(0)}
+  }
 }
+@media print{.waiting,.arrived{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
@@ -101,11 +108,7 @@ header .sea-mark img{display:block;width:92%;height:auto;margin:auto;transform-o
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
       <span class="sea-mark">
-        <img src="ardygancio.svg?v=sail" width="50" height="48" alt="">
-        <svg viewBox="0 0 60 12" fill="none" stroke="#daedff" stroke-width="1.35" aria-hidden="true">
-          <path d="M0 5q15 -6 30 0t30 0t30 0t30 0"/>
-          <path d="M0 9q15 -4 30 0t30 0t30 0t30 0" opacity=".52"/>
-        </svg>
+        <img src="ardygancio.svg?v=liner" width="64" height="64" alt="">
       </span>
       <svg class="wordmark" viewBox="0 0 314 32" aria-hidden="true" fill="url(#silver)" fill-rule="evenodd">
         <defs>
@@ -216,15 +219,22 @@ languages.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem('language', button.dataset.lang); } catch {}
 }));
 
-const quote = document.querySelector('.profile-quote');
+// Share one observer and release each text block as soon as it enters the viewport.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const reveal = new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
-    quote.classList.replace('waiting','arrived');
-    observer.disconnect();
-  }, {rootMargin:'0px 0px -7% 0px'});
-  quote.classList.add('waiting');
-  reveal.observe(quote);
+  const reveal = new IntersectionObserver((entries, observer) => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = entry.target;
+      item.style.setProperty('--pause', Math.min(order++,4)*70+'ms');
+      item.classList.replace('waiting','arrived');
+      observer.unobserve(item);
+    }
+  });
+  document.querySelectorAll('header, h1, .tag, .actions, .about, .details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
+    item.classList.add('waiting');
+    reveal.observe(item);
+  });
 }
 
 // Move three fields of stars instead of animating every particle.
