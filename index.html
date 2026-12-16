@@ -154,7 +154,6 @@ html:has(#reader[open]){overflow:hidden}
 .invite{display:flex;align-items:center;gap:14px;margin:18px 0 26px}
 #projects .invite small{margin:0;font-size:13px}
 #projects .join{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border:1px solid #b7d4ff59;border-radius:24px;background:#a8cdff12;color:#c7daf3;font:700 13px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:none;opacity:1;-webkit-text-fill-color:currentColor}
-#projects button.join{cursor:not-allowed}
 #projects a.join{background:#dfedff;color:#08172b}
 #projects a.join:hover{background:white}
 #reader .spread{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -314,8 +313,8 @@ html:has(#reader[open]){overflow:hidden}
       </a>
         <p class="summary">Kin Identity is building a way for apps to check that a user is human without learning who they are.</p>
         <div class="invite">
-          <button type="button" class="join" data-project="kin" aria-label="Join Kin Identity" aria-describedby="kin-status" disabled>Join</button>
-          <small id="kin-status">Coming soon</small>
+          <a class="join" href="https://mykin.id/@Vergil" target="_blank" rel="sponsored noopener noreferrer" aria-label="Join Kin Identity" aria-describedby="kin-status">Join</a>
+          <small id="kin-status">Referral link</small>
         </div>
       </li>
       <li><a href="https://x.com/SibleNetworkAI" target="_blank" rel="noopener noreferrer">
@@ -325,8 +324,8 @@ html:has(#reader[open]){overflow:hidden}
       </a>
         <p class="summary">Sible Network develops AI tools for organizations. Its community app lets members start daily sessions and track their SIBLE rewards.</p>
         <div class="invite">
-          <button type="button" class="join" data-project="sible" aria-label="Join Sible Network" aria-describedby="sible-status" disabled>Join</button>
-          <small id="sible-status">Coming soon</small>
+          <a class="join" href="https://mine.sible.network/Flygdutchman" target="_blank" rel="sponsored noopener noreferrer" aria-label="Join Sible Network" aria-describedby="sible-status">Join</a>
+          <small id="sible-status">Referral link</small>
         </div>
       </li>
     </ul>
@@ -387,21 +386,6 @@ html:has(#reader[open]){overflow:hidden}
   </div>
 </dialog>
 <script>
-// Add the owner's referral URL for each project when available.
-const referrals = {kin: '', sible: ''};
-document.querySelectorAll('button.join').forEach(button => {
-  const url = referrals[button.dataset.project];
-  if (!url || !url.startsWith('https://')) return;
-  const link = document.createElement('a');
-  link.className = 'join';
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'sponsored noopener noreferrer';
-  link.textContent = 'Join';
-  link.setAttribute('aria-label', button.getAttribute('aria-label'));
-  button.nextElementSibling.textContent = 'Referral link';
-  button.replaceWith(link);
-});
 const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
