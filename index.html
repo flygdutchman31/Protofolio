@@ -7,7 +7,6 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Ardygancio — Web Developer &amp; Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, a web developer and Web3 enthusiast. I build responsive websites and explore how people use decentralized apps.">
-<link rel="preload" as="image" href="sky.webp" fetchpriority="high">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
@@ -17,10 +16,16 @@
 <main id="top">
 <div class="hero">
   <div class="scene" aria-hidden="true">
-    <svg viewBox="0 0 720 405" preserveAspectRatio="xMidYMin slice">
+    <picture>
+      <source media="(max-aspect-ratio: 2/3)" srcset="sky-tall.webp">
+      <img src="sky.webp" srcset="sky.webp 1672w, sky-large.webp 3344w"
+           sizes="(max-aspect-ratio: 1/1) 146vh, (max-aspect-ratio: 16/9) 178vh, 100vw"
+           width="1672" height="941" alt="" fetchpriority="high">
+    </picture>
+    <svg viewBox="0 0 720 405.215" preserveAspectRatio="xMidYMin slice">
       <defs>
         <radialGradient id="light"><stop stop-color="white"/><stop offset="1" stop-color="#91caff" stop-opacity="0"/></radialGradient>
-        <ellipse id="wave" rx="58" ry="6" fill="none" stroke="#c9eaff" stroke-width=".6" vector-effect="non-scaling-stroke"/>
+        <ellipse id="wave" rx="58" ry="6" fill="none" stroke="#c9eaff" stroke-width=".85" vector-effect="non-scaling-stroke"/>
       </defs>
       <g transform="translate(359 51)">
         <use href="#wave"/><use href="#wave"/><use href="#wave"/><use href="#wave"/>
@@ -41,8 +46,8 @@
       <h1 id="role"><span><b data-id="Pengembang">Web</b> <em data-id="Web">Developer</em></span></h1>
       <p class="tag" data-id="Antusias menjelajahi Web3 dan kepemilikan digital.">Web3 enthusiast curious about digital ownership.</p>
       <div class="actions">
-        <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true">↘</span></a>
-        <a class="jump" href="#profile"><span data-id="Profil">Profile</span> <span aria-hidden="true">↓</span></a>
+        <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></span></a>
+        <a class="jump" href="#profile"><span data-id="Profil">Profile</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M3 11l7 7 7-7"/></svg></span></a>
       </div>
     </div>
     <p class="about" data-id="Saya membangun situs yang cepat dan nyaman digunakan di berbagai layar. Di Web3, saya tertarik membuat dompet digital dan aplikasi terdesentralisasi lebih mudah dipahami.">I build fast, responsive websites with a focus on typography and motion. In Web3, I’m interested in how to make wallets and decentralized apps easier to use.</p>
@@ -51,7 +56,7 @@
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
-      <img id="photo" src="profile.webp" width="960" height="1200" alt="Ardygancio" loading="lazy" decoding="async">
+      <img id="photo" src="profile.webp" width="752" height="1376" alt="Ardygancio" loading="lazy" decoding="async">
     </div>
     <div>
       <p class="label" data-id="01 / Profil">01 / Profile</p>
@@ -84,12 +89,12 @@
     <p class="label" data-id="03 / Kontak">03 / Contact</p>
     <h2 id="contact-title" data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
     <p class="intro" data-id="Punya ide situs atau aplikasi? Ceritakan masalah yang ingin kamu selesaikan dan siapa yang akan terbantu. Ide awal pun cukup untuk memulai obrolan.">Have an idea for a website or app? Tell me what you want to solve and who it would help. A rough idea is enough to start a conversation.</p>
-    <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com ↗</a>
+    <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
     <div class="socials">
       <small>Instagram · <span data-id="Segera hadir">Coming soon</span></small>
       <small>TikTok · <span data-id="Segera hadir">Coming soon</span></small>
     </div>
-    <div class="end"><small>© Ardygancio</small><a href="#top"><span data-id="Ke atas">Back to top</span> ↑</a></div>
+    <div class="end"><small>© Ardygancio</small><a href="#top"><span data-id="Ke atas">Back to top</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
   </footer>
 </div>
 </main>
