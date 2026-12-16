@@ -5,18 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061124">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Ardygancio — Web Developer &amp; Web3 Enthusiast</title>
-<meta name="description" content="I’m Ardygancio, a web developer and Web3 enthusiast. I build responsive websites and explore how people use decentralized apps.">
+<title>Ardygancio — Game &amp; Web Developer · Web3 Enthusiast</title>
+<meta name="description" content="I’m Ardygancio, a game and web developer and Web3 enthusiast. I build games and responsive websites.">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="catalog.css">
 <style>
 .water-tap{position:fixed;pointer-events:none;z-index:100}
 .scene .water-tap,.portrait .water-tap{z-index:auto}
 .scene{overflow:hidden}
-.water-wake{position:fixed;left:0;top:0;width:112px;height:112px;opacity:0;pointer-events:none;z-index:101}
+.water-wake{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101}
+#role{font-size:clamp(52px,9vw,136px)}
+#role em{display:block;font-size:1.34em;line-height:.98}
+.tag{font-size:clamp(12px,1.1vw,16px);letter-spacing:.19em;text-transform:uppercase;color:#d4e5ff;margin:22px 0 28px}
+.about{border:0;padding:0;max-width:35ch}
+.about:before,li:before,footer:before{display:none}
+.label:after{width:40px}
+.end{margin-top:clamp(42px,7vw,88px)}
+@media(max-aspect-ratio:1/1),(max-width:680px){
+  #role{font-size:min(15.6vw,10.2svh,112px)}
+  .tag{margin:18px 0 22px}
+  .about{display:none}
+}
+@media(orientation:landscape) and (max-height:560px){
+  #role{font-size:min(8vw,13svh)}
+  .tag{margin:10px 0 14px}
+  .hero section{margin-top:12svh}
+}
 @media(prefers-reduced-motion:reduce){.water-tap,.water-wake{display:none}}
 </style>
 </head>
@@ -44,7 +60,6 @@
   </div>
   <header>
     <div class="brand"><img src="ardygancio.svg" width="38" height="38" alt="">Ardygancio</div>
-    <a class="catalog-link" href="#catalog"><span data-id="Katalog">Catalog</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2V18M3 11L10 18L17 11"/></svg></span></a>
     <div class="languages" role="group" aria-label="Bahasa / Language">
       <button type="button" lang="id" aria-label="Bahasa Indonesia" data-lang="id" aria-pressed="false">ID</button>
       <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
@@ -52,14 +67,14 @@
   </header>
   <section aria-labelledby="role">
     <div>
-      <h1 id="role"><span><b data-id="Pengembang">Web</b> <em data-id="Web">Developer</em></span></h1>
-      <p class="tag" data-id="Antusias menjelajahi Web3 dan kepemilikan digital.">Web3 enthusiast curious about digital ownership.</p>
+      <h1 id="role"><span><b data-id="Pengembang">Game &amp; Web</b> <em data-id="Game &amp; Web">Developer</em></span></h1>
+      <p class="tag" data-id="Penggiat Web3">Web3 Enthusiast</p>
       <div class="actions">
         <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l12 12M5 16h11V5"/></svg></span></a>
         <a class="jump" href="#profile"><span data-id="Profil">Profile</span> <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v16M3 11l7 7 7-7"/></svg></span></a>
       </div>
     </div>
-    <p class="about" data-id="Saya membangun situs yang cepat dan nyaman digunakan di berbagai layar. Di Web3, saya tertarik membuat dompet digital dan aplikasi terdesentralisasi lebih mudah dipahami.">I build fast, responsive websites with a focus on typography and motion. In Web3, I’m interested in how to make wallets and decentralized apps easier to use.</p>
+    <p class="about" data-id="Saya membuat game dan situs web. Saya suka mengulik bagaimana satu sentuhan kecil bisa membuat layar terasa hidup.">I build games and websites. I love exploring how a single touch can make a screen feel alive.</p>
   </section>
 </div>
 <div class="details">
@@ -70,12 +85,12 @@
     <div>
       <p class="label" data-id="01 / Profil">01 / Profile</p>
       <h2 id="profile-title"><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro" data-id="Saat merancang situs, saya memperhatikan detail kecil. Apakah teksnya mudah dibaca di ponsel? Apakah gerakannya membantu pengunjung menemukan langkah berikutnya?">When I design a website, I look at the small details. Can you read the text comfortably on a phone? Does the motion help you find your next step?</p>
+      <p class="intro" data-id="Saya pengembang game dan web sekaligus penggiat Web3. Saat membuat game, saya memperhatikan ritme gerak dan respons kontrol. Di web, saya membawa perhatian yang sama ke setiap ketukan dan guliran.">I’m a game and web developer and a Web3 enthusiast. In games, I focus on movement and how the controls feel. On the web, I bring that same care to every tap and scroll.</p>
       <h3 data-id="Bidang yang saya tekuni">Areas of focus</h3>
       <ul>
-        <li data-id="Pengembangan web responsif">Responsive web development</li>
-        <li data-id="Tipografi dan animasi antarmuka">Typography and interface animation</li>
-        <li data-id="Eksplorasi pengalaman pengguna Web3">Exploring Web3 user experience</li>
+        <li data-id="Mekanika game dan kontrol pemain">Game mechanics and player controls</li>
+        <li data-id="Situs responsif dan animasi interaktif">Responsive websites and interactive animation</li>
+        <li data-id="Dompet digital dan pengalaman pengguna Web3">Digital wallets and Web3 user experience</li>
       </ul>
     </div>
   </article>
@@ -83,88 +98,22 @@
     <div>
       <p class="label" data-id="02 / Visi &amp; Misi">02 / Vision &amp; Mission</p>
       <h2 id="vision-title" data-id="Visi saya">My vision</h2>
-      <p class="intro" data-id="Saya ingin membangun situs web dan aplikasi yang memudahkan orang menyelesaikan pekerjaan sehari-hari, bahkan saat mereka hanya punya ponsel dan koneksi terbatas.">I want to build websites and apps that make everyday tasks easier, even for people using a phone on a slow connection.</p>
+      <p class="intro" data-id="Saya ingin membuat game yang seru sejak menit pertama dan situs yang mudah digunakan sejak kunjungan pertama.">I want to make games that are fun from the first minute and websites that feel familiar on the first visit.</p>
     </div>
     <div>
       <h2 data-id="Misi saya">My mission</h2>
       <ul>
-        <li data-id="Membuat situs yang cepat dimuat, mudah dibaca, dan nyaman digunakan di berbagai perangkat.">Build fast websites that are easy to read and use across devices.</li>
-        <li data-id="Mengembangkan aplikasi dari masalah nyata, lalu menguji prototipenya bersama calon pengguna.">Develop an app around a real problem and test the prototype with the people who would use it.</li>
-        <li data-id="Berkolaborasi dengan siapa pun yang punya ide dan mau belajar bersama, dari sketsa awal hingga peluncuran.">Work with anyone who has an idea and wants to learn together, from the first sketch to launch.</li>
+        <li data-id="Menguji prototipe game bersama pemain untuk menyempurnakan kontrol dan tingkat kesulitan.">Playtest early builds to refine controls and difficulty.</li>
+        <li data-id="Membangun situs dan aplikasi yang tetap cepat di ponsel dengan koneksi terbatas.">Build websites and apps that stay fast on slow mobile connections.</li>
+        <li data-id="Mencari cara agar pengguna baru lebih mudah memahami transaksi Web3 sebelum menyetujuinya.">Explore ways to help newcomers understand Web3 transactions before they sign.</li>
       </ul>
     </div>
   </article>
-  <article id="catalog" aria-labelledby="cat-title">
-    <p class="label" data-id="03 / Katalog UI">03 / UI catalog</p>
-    <h2 id="cat-title"><span data-id="Inspirasi">Web</span> <em data-id="desain web">inspiration</em></h2>
-    <p class="intro" data-id="Enam situs pilihan saya dari unggahan @awwwards di X. Buka tiap situs untuk mencoba interaksinya.">Six sites I picked from @awwwards on X. Open a site to try its interactions.</p>
-    <div class="filters" role="group" aria-label="Kategori / Categories" hidden>
-      <button type="button" data-filter="0" aria-pressed="true" data-id="Semua">All</button>
-      <button type="button" data-filter="1" aria-pressed="false" data-id="Studio">Studios</button>
-      <button type="button" data-filter="2" aria-pressed="false" data-id="Budaya">Culture</button>
-      <button type="button" data-filter="3" aria-pressed="false" data-id="Merek">Brands</button>
-    </div>
-    <div class="gallery">
-      <div class="sample" data-category="2">
-        <a class="visit" href="https://format.obys.agency/" target="_blank" rel="noopener noreferrer">
-          <span class="preview format" aria-hidden="true"></span>
-          <strong>Format <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Kisi yang teratur memudahkan kita membandingkan ukuran kartu nama dan layar TV.">A rigid grid makes it easy to compare a business card with a TV screen.</p>
-        <div class="credit"><span>Obys × DES</span><a href="https://x.com/awwwards/status/2112092230286532689" target="_blank" rel="noopener noreferrer" aria-label="Format · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-      <div class="sample" data-category="3">
-        <a class="visit" href="https://belgradearbor.rs/en" target="_blank" rel="noopener noreferrer">
-          <span class="preview belgrade-arbor" aria-hidden="true"></span>
-          <strong>Belgrade Arbor <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Langit menjadi ruang untuk judul sehingga fasad bangunan tetap terlihat utuh.">The sky doubles as space for the headline, leaving the building in full view.</p>
-        <div class="credit"><span>Square43 Studio</span><a href="https://x.com/awwwards/status/2111367249323843876" target="_blank" rel="noopener noreferrer" aria-label="Belgrade Arbor · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-      <div class="sample" data-category="1">
-        <a class="visit" href="https://emotion-agency.com/en/" target="_blank" rel="noopener noreferrer">
-          <span class="preview emotion-agency" aria-hidden="true"></span>
-          <strong>Emotion Agency <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Dua blok teks mengapit bentuk 3D bercahaya di atas latar gelap.">Two blocks of type frame a glowing 3D form on a dark canvas.</p>
-        <div class="credit"><span>Emotion Agency</span><a href="https://x.com/awwwards/status/2113179449218777185" target="_blank" rel="noopener noreferrer" aria-label="Emotion Agency · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-      <div class="sample" data-category="2">
-        <a class="visit" href="https://www.offforum.com/" target="_blank" rel="noopener noreferrer">
-          <span class="preview offfforum" aria-hidden="true"></span>
-          <strong>OFFFForum <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Panel hitam membuat deretan poster mudah dibaca di tengah lanskap penuh warna.">A black panel keeps the poster grid readable against a vivid landscape.</p>
-        <div class="credit"><span>REF Digital</span><a href="https://x.com/awwwards/status/2111005008661557703" target="_blank" rel="noopener noreferrer" aria-label="OFFFForum · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-      <div class="sample" data-category="1">
-        <a class="visit" href="https://signal-a.studio/" target="_blank" rel="noopener noreferrer">
-          <span class="preview signal-a-studio" aria-hidden="true"></span>
-          <strong>Signal-A Studio <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Perpaduan huruf serif dan sans tebal menonjolkan kata kunci dalam judul.">Switching between serif and bold sans gives key words extra weight.</p>
-        <div class="credit"><span>Signal-A & Maciej Żuk</span><a href="https://x.com/awwwards/status/2111729678050353192" target="_blank" rel="noopener noreferrer" aria-label="Signal-A Studio · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-      <div class="sample" data-category="3">
-        <a class="visit" href="https://www.esrbespoke.au/" target="_blank" rel="noopener noreferrer">
-          <span class="preview esr-bespoke" aria-hidden="true"></span>
-          <strong>ESR Bespoke <span aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></span></strong>
-        </a>
-        <p data-id="Logo putih di atas latar hitam menarik perhatian sebelum mata beralih ke navigasi kecil.">A stark white wordmark draws the eye before the smaller navigation comes into focus.</p>
-        <div class="credit"><span>Nightjar</span><a href="https://x.com/awwwards/status/2113541818096750924" target="_blank" rel="noopener noreferrer" aria-label="ESR Bespoke · @awwwards on X"><span data-id="Lihat di X">View on X</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div>
-      </div>
-    </div>
-    <small data-id="Pratinjau dari Awwwards. Hak karya milik masing-masing kreator.">Previews via Awwwards. All work belongs to its creators.</small>
-  </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <p class="label" data-id="04 / Kontak">04 / Contact</p>
+    <p class="label" data-id="03 / Kontak">03 / Contact</p>
     <h2 id="contact-title" data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
-    <p class="intro" data-id="Punya ide situs atau aplikasi? Ceritakan masalah yang ingin kamu selesaikan dan siapa yang akan terbantu. Ide awal pun cukup untuk memulai obrolan.">Have an idea for a website or app? Tell me what you want to solve and who it would help. A rough idea is enough to start a conversation.</p>
+    <p class="intro" data-id="Punya ide game, situs web, atau aplikasi Web3? Ceritakan idemu. Kita bisa mulai dari prototipe sederhana.">Have an idea for a game, a website, or a Web3 app? Let’s start with a simple prototype.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-    <div class="socials">
-      <small>Instagram · <span data-id="Segera hadir">Coming soon</span></small>
-      <small>TikTok · <span data-id="Segera hadir">Coming soon</span></small>
-    </div>
     <div class="end"><small>© Ardygancio</small><a href="#top"><span data-id="Ke atas">Back to top</span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2M3 9l7-7 7 7"/></svg></a></div>
   </footer>
 </div>
@@ -179,8 +128,8 @@ const englishDescription = meta.content;
 const englishTitle = document.title;
 function setLanguage(lang) {
   document.documentElement.lang = lang;
-  document.title = lang === 'id' ? 'Ardygancio — Pengembang Web & Penggiat Web3' : englishTitle;
-  meta.content = lang === 'id' ? 'Saya Ardygancio, pengembang web dan peminat Web3. Saya membangun situs responsif dan mengeksplorasi aplikasi terdesentralisasi.' : englishDescription;
+  document.title = lang === 'id' ? 'Ardygancio — Pengembang Game dan Web · Penggiat Web3' : englishTitle;
+  meta.content = lang === 'id' ? 'Saya Ardygancio, pengembang game dan web serta penggiat Web3. Saya membuat game dan situs web responsif.' : englishDescription;
   translations.forEach(item => item.node.textContent = item[lang]);
   languages.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
 }
@@ -191,18 +140,6 @@ languages.forEach(button => button.addEventListener('click', () => {
   setLanguage(button.dataset.lang);
   try { localStorage.setItem('language', button.dataset.lang); } catch {}
 }));
-
-const filters = document.querySelector('.filters');
-filters.hidden = false;
-filters.addEventListener('click', event => {
-  const selected = event.target.closest('button');
-  if (!selected) return;
-  filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
-  const category = selected.dataset.filter;
-  document.querySelectorAll('.sample').forEach(card => {
-    card.hidden = category !== '0' && category !== card.dataset.category;
-  });
-});
 
 // Move three fields of stars instead of animating every particle.
 const dust = document.querySelector('#dust');
@@ -347,96 +284,114 @@ document.addEventListener('pointerup', e => {
   water(e.clientX, e.clientY);
 }, {passive:true});
 
-// A shared light map keeps moving water independent of image readback and layout.
-const wakePool = [];
-let wakeTexture, slot = 0, pending = 0, point, last, touchOrigin;
-function makeWakeTexture() {
-  const tile = document.createElement('canvas');
-  tile.width = tile.height = 192;
-  const ctx = tile.getContext('2d');
-  if (!ctx) return null;
-  const map = ctx.createImageData(192,192);
-  for (let y=-96;y<96;y++) for (let x=-96;x<96;x++) {
-    const r = Math.hypot(x,y);
-    if (!r || r>96) continue;
-    const d = r-74;
-    const crest = Math.cos(d*.39)*Math.exp(-d*d/245)
-      + .35*Math.cos((r-44)*.42)*Math.exp(-((r-44)**2)/120);
-    const light = -(x*.45+y*.89)/r*crest;
-    const i = ((y+96)*192+x+96)*4;
-    map.data[i] = light>0 ? 194 : 4;
-    map.data[i+1] = light>0 ? 231 : 20;
-    map.data[i+2] = light>0 ? 255 : 42;
-    map.data[i+3] = Math.abs(light)*155 + Math.abs(crest)*30;
-  }
-  ctx.putImageData(map,0,0);
-  return tile;
-}
-function leaveWake(now) {
-  pending = 0;
-  const {x,y,touch} = point;
-  const distance = last ? Math.hypot(x-last.x,y-last.y) : Infinity;
-  const elapsed = last ? now-last.time : Infinity;
-  if (distance < 5 || (distance < 20 && elapsed < 98)) return;
-  if (elapsed < (touch ? 54 : 43)) {
-    pending = requestAnimationFrame(leaveWake);
-    return;
-  }
-  wakeTexture ||= makeWakeTexture();
-  if (!wakeTexture) return;
-  let ring = wakePool[slot];
-  if (!ring) {
-    ring = wakeTexture.cloneNode();
-    ring.getContext('2d').drawImage(wakeTexture,0,0);
-    ring.className = 'water-wake';
-    ring.setAttribute('aria-hidden','true');
-    document.body.append(ring);
-    wakePool.push(ring);
-  }
-  slot = (slot+1)%10;
-  ring.getAnimations().forEach(a => a.cancel());
-  const offset = 'translate3d('+(x-56)+'px,'+(y-56)+'px,0) scale(';
-  ring.animate([
-    {transform:offset+'.10)',opacity:0},
-    {transform:offset+'.38)',opacity:touch ? .68 : .54,offset:.16},
-    {transform:offset+'.74)',opacity:.23,offset:.51},
-    {transform:offset+'1)',opacity:0}
-  ],{duration:440});
-  last = {x,y,time:now};
-}
-function follow(x,y,touch) {
-  if (reducedMotion.matches || document.hidden || !Element.prototype.animate) return;
-  point = {x,y,touch};
-  if (!pending) pending = requestAnimationFrame(leaveWake);
-}
-function resetWake() {
-  cancelAnimationFrame(pending);
-  pending = 0;
-  last = touchOrigin = null;
-  wakePool.forEach(ring => ring.getAnimations().forEach(a => a.cancel()));
-}
+// One damped height field. Each stroke displaces the whole path between samples.
 const passive = {passive:true};
-document.addEventListener('pointermove', e => {
-  if (e.isPrimary && e.pointerType !== 'touch' && (e.movementX || e.movementY))
+let surface, pen, target, touchOrigin, raf = 0, previousTime = 0, lastInput = 0;
+function initSurface(){
+  const canvas = document.createElement('canvas');
+  const cell = Math.max(2,Math.sqrt(innerWidth*innerHeight/112000));
+  const w = canvas.width = Math.ceil(innerWidth/cell);
+  const h = canvas.height = Math.ceil(innerHeight/cell);
+  canvas.className = 'water-wake';
+  canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  document.body.append(canvas);
+  surface = {canvas,ctx,w,h,cell,frame:ctx.createImageData(w,h),
+    height:new Float32Array(w*h), velocity:new Float32Array(w*h)};
+}
+function stroke(a,b) {
+  const {w,h,cell,velocity} = surface;
+  const dx=b.x-a.x, dy=b.y-a.y, distance=Math.hypot(dx,dy);
+  if (distance<.08) return;
+  const width = Math.max(1.65,(b.touch ? 7 : 5.5)/cell);
+  const strength = Math.min(1,distance/width)*.68;
+  const steps = Math.ceil(distance);
+  for(let n=0;n<steps;n++){
+    const x=a.x+dx*(n+.5)/steps, y=a.y+dy*(n+.5)/steps;
+    const reach = width*2.5;
+    for(let j=Math.max(1,Math.floor(y-reach)); j<=Math.min(h-2,y+reach);j++){
+      for(let i=Math.max(1,Math.floor(x-reach)); i<=Math.min(w-2,x+reach);i++){
+        const q=((i-x)**2+(j-y)**2)/(width*width);
+        velocity[j*w+i] -= strength*(1-q)*Math.exp(-q)*distance/steps;
+      }
+    }
+  }
+}
+function flow(now) {
+  raf=0;
+  if (!surface || now-lastInput>940) return resetFlow();
+  const dt = Math.min(2,Math.max(.25,(now-previousTime)/16.67));
+  previousTime=now;
+  if(target && pen){ stroke(pen,target); pen=target; target=null; }
+  const {w,h,ctx,frame,height:z,velocity:v}=surface;
+  const pixels=frame.data;
+  const steps=Math.ceil(dt), step=dt/steps;
+  const damping=Math.pow(.917,step);
+  for(let n=0;n<steps;n++){
+    for(let y=1;y<h-1;y++) for(let i=y*w+1;i<(y+1)*w-1;i++){
+      const lap=z[i-1]+z[i+1]+z[i-w]+z[i+w]-4*z[i];
+      v[i]=(v[i]+.34*step*lap)*damping;
+    }
+    for(let i=w;i<z.length-w;i++) z[i]+=v[i]*step;
+  }
+  // Shade the surface normal, with a soft highlight along the crest.
+  const fade=Math.min(1,(940-now+lastInput)/520);
+  for(let i=w+1;i<z.length-w-1;i++){
+    if(i%w===0 || i%w===w-1) continue;
+    const x=z[i-1]-z[i+1], y=z[i-w]-z[i+w];
+    const tilt=.48*x+.88*y, edge=x*x+y*y;
+    const p=i*4;
+    if(edge<.00015){pixels[p+3]=0;continue}
+    const light=tilt+.18*edge;
+    pixels[p]=light>0?185:2;
+    pixels[p+1]=light>0?225:14;
+    pixels[p+2]=light>0?255:33;
+    pixels[p+3]=fade*Math.min(136,78*Math.abs(light)+19*edge);
+  }
+  ctx.putImageData(frame,0,0);
+  raf=requestAnimationFrame(flow);
+}
+function follow(x,y,touch){
+  if(reducedMotion.matches || document.hidden) return;
+  const now=performance.now();
+  if(!surface) initSurface();
+  if(!surface) return;
+  const pt={x:x/surface.cell,y:y/surface.cell,touch};
+  if(!pen || now-lastInput>160 || pen.touch!==touch) pen=pt;
+  lastInput=now;
+  target=pt;
+  if(!raf){previousTime=now-16;raf=requestAnimationFrame(flow)}
+}
+function resetFlow(){
+  cancelAnimationFrame(raf);
+  raf=0;
+  surface?.canvas.remove();
+  surface=pen=target=null;
+}
+document.addEventListener('pointermove',e=>{
+  if(e.isPrimary && e.pointerType!=='touch' && (e.movementX || e.movementY))
     follow(e.clientX,e.clientY,false);
-}, passive);
-// Native panning cancels pointer events. Passive touch events keep following the finger.
-document.addEventListener('touchstart', e => {
-  last = null;
-  touchOrigin = e.touches.length === 1 ? e.touches[0] : null;
-  if (!touchOrigin) resetWake();
-}, passive);
-document.addEventListener('touchmove', e => {
-  if (!touchOrigin || e.touches.length !== 1) return;
-  const finger = e.touches[0];
-  if (!last && Math.hypot(finger.clientX-touchOrigin.clientX,finger.clientY-touchOrigin.clientY)<6) return;
-  follow(finger.clientX,finger.clientY,true);
-}, passive);
-document.addEventListener('touchend', () => { touchOrigin = null; }, passive);
-document.addEventListener('touchcancel', resetWake, passive);
-document.addEventListener('visibilitychange', resetWake);
-window.addEventListener('blur', resetWake);
-reducedMotion.addEventListener('change', () => { resetWake(); clearWater(); });
+},passive);
+document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch') pen=null},passive);
+document.addEventListener('touchstart',e=>{
+  pen=null;
+  touchOrigin=e.touches.length===1 ? e.touches[0] : null;
+  if(!touchOrigin) resetFlow();
+},passive);
+document.addEventListener('touchmove',e=>{
+  if(!touchOrigin || e.touches.length!==1) return;
+  const f=e.touches[0];
+  if(!pen) follow(touchOrigin.clientX,touchOrigin.clientY,true);
+  touchOrigin=f;
+  follow(f.clientX,f.clientY,true);
+},passive);
+document.addEventListener('touchend',()=>{touchOrigin=null},passive);
+document.addEventListener('touchcancel',resetFlow,passive);
+document.addEventListener('visibilitychange',resetFlow);
+window.addEventListener('blur',resetFlow);
+window.addEventListener('resize',()=>{if(surface && Math.abs(surface.w*surface.cell-innerWidth)>8)resetFlow()});
+reducedMotion.addEventListener('change',()=>{resetFlow();clearWater()});
 </script>
 </body>
 </html>
