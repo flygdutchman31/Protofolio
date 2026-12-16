@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>Ardygancio — Web Developer &amp; Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, a web developer and Web3 enthusiast. I build responsive websites and explore how people use decentralized apps.">
-<link rel="preload" as="image" href="sky.webp">
+<link rel="preload" as="image" href="sky.webp" fetchpriority="high">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
@@ -36,9 +36,9 @@
       <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
     </div>
   </header>
-  <section>
+  <section aria-labelledby="role">
     <div>
-      <h1><span><b data-id="Pengembang">Web</b> <em data-id="Web">Developer</em></span></h1>
+      <h1 id="role"><span><b data-id="Pengembang">Web</b> <em data-id="Web">Developer</em></span></h1>
       <p class="tag" data-id="Antusias menjelajahi Web3 dan kepemilikan digital.">Web3 enthusiast curious about digital ownership.</p>
       <div class="actions">
         <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true">↘</span></a>
@@ -49,14 +49,14 @@
   </section>
 </div>
 <div class="details">
-  <article id="profile">
+  <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
       <img class="monogram" src="ardygancio.svg" alt="">
       <img id="photo" alt="Ardygancio" hidden loading="lazy">
     </div>
     <div>
       <p class="label" data-id="01 / Profil">01 / Profile</p>
-      <h2><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
+      <h2 id="profile-title"><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
       <p class="intro" data-id="Saat merancang situs, saya memperhatikan detail kecil. Apakah teksnya mudah dibaca di ponsel? Apakah gerakannya membantu pengunjung menemukan langkah berikutnya?">When I design a website, I look at the small details. Can you read the text comfortably on a phone? Does the motion help you find your next step?</p>
       <h3 data-id="Bidang yang saya tekuni">Areas of focus</h3>
       <ul>
@@ -67,9 +67,9 @@
       <a class="source" href="https://github.com/flygdutchman31/Protofolio"><span data-id="Lihat kode situs ini">View this site’s code</span> ↗</a>
     </div>
   </article>
-  <footer id="contact">
+  <footer id="contact" aria-labelledby="contact-title">
     <p class="label" data-id="02 / Kontak">02 / Contact</p>
-    <h2 data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
+    <h2 id="contact-title" data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com ↗</a>
     <div class="socials">
       <a href="https://github.com/flygdutchman31">GitHub ↗</a>
@@ -110,16 +110,28 @@ if (portraitFile) {
   photo.onload = () => { photo.hidden = false; };
   photo.src = portraitFile;
 }
+// Move three fields of stars instead of animating every particle.
 const dust = document.querySelector('#dust');
-for(let i=0;i<70;i++){
-  const point = document.createElementNS(dust.namespaceURI,'circle');
-  point.setAttribute('cx',Math.random()*720);
-  point.setAttribute('cy',140+Math.random()*255);
-  point.setAttribute('r',.18+Math.random()*.55);
-  point.style.animationDelay = -Math.random()*12+'s';
-  dust.append(point);
+const svgNode = name => document.createElementNS(dust.namespaceURI, name);
+for (let layer = 0; layer < 3; layer++) {
+  const field = svgNode('g');
+  for (let i = 0; i < 20; i++) {
+    const dot = svgNode('circle');
+    dot.setAttribute('cx', (i + Math.random()) * 36);
+    dot.setAttribute('cy', 140 + Math.random() * 255);
+    dot.setAttribute('r', .23 + Math.random() * .5);
+    field.append(dot);
+  }
+  dust.append(field);
+}
+
+if (typeof IntersectionObserver !== 'undefined') {
+  const hero = document.querySelector('.hero');
+  const visibility = new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('offscreen', !entry.isIntersecting);
+  }, {rootMargin: '80px 0px'});
+  visibility.observe(hero);
 }
 </script>
 </body>
 </html>
-
