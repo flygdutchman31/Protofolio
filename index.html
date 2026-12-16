@@ -44,10 +44,7 @@ header .brand{
   position:relative;isolation:isolate;background:none;padding:0;margin:0;gap:clamp(7px,1vw,14px);
   filter:drop-shadow(0 2px 5px #001029);
 }
-header .brand:before{
-  content:"";position:absolute;inset:-4px -10px;z-index:-1;border-radius:50px;
-  background:linear-gradient(115deg,#041127d9,#05142dd9);box-shadow:0 0 16px #03112680;
-}
+
 .sea-mark{position:relative;width:clamp(47px,13vw,74px);aspect-ratio:1;display:block}
 header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image:linear-gradient(black 85%,transparent);-webkit-mask-image:linear-gradient(black 85%,transparent);transform-origin:50% 85%}
 .glint{transform:translateX(-110px)}
@@ -98,35 +95,53 @@ header .sea-mark img{display:block;width:100%;height:auto;margin:auto;mask-image
   }
 }
 @media print{.waiting,.arrived{opacity:1;transform:none;animation:none}}
-header .books-link{background:#041329d9;border-color:#deecff55;gap:7px;padding:0 16px;min-height:44px}
-header .books-link:hover{background:#eaf3ff;color:#061124}
+/* Keep the sky visible behind the entire masthead. */
+.hero:before{content:"";position:absolute;inset:0 0 auto;height:clamp(125px,19vh,205px);z-index:0;pointer-events:none;background:linear-gradient(#020b1a59,#020b1a96 37%,transparent 89%)}
+header,.hero section{position:relative}
+header .brand,header .books-link{filter:drop-shadow(0 1px 2px #000d) drop-shadow(0 0 6px #00142ce6)}
+header .books-link,header .books-link:hover{background:transparent;border:0;border-radius:0;gap:8px;padding:0 0 0 10px;min-height:44px;color:white}
+header .books-link:hover{color:#c7e3ff}
 #books{display:block}
 #books h2 em{display:inline}
 .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,54px);margin:clamp(34px,4vw,65px) 0 0}
 .shelf li{display:block;padding:0;border:0;min-width:0}
-.volume{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;
-  aspect-ratio: .72;justify-content:space-between;align-items:center;
-  padding:13% 6% 11% 9%;border-radius:3px 9px 9px 3px;text-align:center;
-  background:linear-gradient(90deg,#ffffff24,transparent 2%,#0005 4%,#fff2 5%,transparent 7%),
-    linear-gradient(145deg,#ffffff12,transparent 45%,#0003),var(--cloth);
-  color:var(--foil);box-shadow:inset 0 0 0 1px #fff3,0 3px #a2a3a8,0 5px var(--cloth),0 14px 22px #0005;
-}
-.volume:after{content:"";position:absolute;inset:5% 6% 5% 9%;border-block:1px solid currentColor;opacity:.52}
-.volume cite{font:normal clamp(21px,2.42vw,38px)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
-.volume svg{width:69%;height:auto;overflow:visible}
-.shelf li:nth-child(1){--cloth:#144640;--foil:#ffe4aa}
-.shelf li:nth-child(2){--cloth:#1c2c51;--foil:#dfebff}
-.shelf li:nth-child(3){--cloth:#dedacc;--foil:#123166}
-.shelf li:nth-child(4){--cloth:#622635;--foil:#ffe1a6}
-.shelf strong{display:block;margin-top:24px;font-size:clamp(16px,1.34vw,21px);font-weight:400;line-height:1.3;color:#f1f6ff}
+.volume,.close-book{appearance:none;border:none;cursor:pointer;background:none;color:inherit;padding:0;font:inherit;touch-action:manipulation}
+.volume{display:block;width:100%;text-align:left}
+.jacket{display:block;position:relative;aspect-ratio: .65;border-radius:2px 5px 5px 2px;box-shadow:0 2px #cfcbc0,0 4px #575555,0 15px 24px #0007}
+.jacket img,.outside img{display:block;width:100%;height:100%;border-radius:inherit}
+.jacket:after,.outside:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,transparent 1%,#0003 3%,#fff3 4%,transparent 6%);border-radius:inherit}
+.volume strong{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:clamp(15px,1.34vw,21px);font-weight:400;line-height:1.35;color:#f1f6ff}
+.volume strong svg{flex:none;width:17px;margin-left:5px}
 .shelf small{display:block;margin-top:6px;font-size:13px;color:#adc5df;line-height:1.4}
-@media(max-width:840px){
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5vw}
-  .volume cite{font-size:clamp(16px,4.65vw,36px)}
-  .shelf strong{margin-top:18px}
+@media(max-width:840px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5vw}.volume strong{margin-top:18px}}
+@media(max-width:380px){header .books-link{font-size:10px;letter-spacing:.1em;gap:4px}.volume strong svg{display:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .jacket{transition:transform .4s ease}
+  .volume:hover .jacket{transform:translateY(-5px)}
 }
-@media(max-width:380px){header .books-link{font-size:10px;letter-spacing:.1em;padding:0 10px;gap:4px}}
+html:has(#reader[open]){overflow:hidden}
+#reader{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:transparent;color:white;overflow:auto;overscroll-behavior:contain}
+#reader::backdrop{background:transparent}
+#reader[open]{display:grid;place-items:center;background:#010714ec;transition:background-color .34s}
+#reader.closing{background:transparent}
+.close-book{position:absolute;top:max(12px,env(safe-area-inset-top));right:5vw;min-height:44px;display:flex;align-items:center;gap:10px;font-size:15px}
+.spread{width:min(45vw,39vh,350px);aspect-ratio:.65;perspective:1600px;position:relative;color:#152437;font-family:Georgia,serif;transform:translateX(0);transition:transform .85s cubic-bezier(.22,.7,.2,1)}
+.opened .spread{transform:translateX(49%)}
+.leaf,.paper,.outside{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
+.paper{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1em;text-align:center;padding:8%;background:linear-gradient(90deg,#b8ad9b,#e8e1d4 6%,#fbf7ed 21%,#f8f3e7);box-shadow:1px 1px #c6bdab,2px 2px #eee9dc,3px 4px #71685c,0 18px 42px #0005}
+.leaf{transform-style:preserve-3d;transform-origin:left center;transition:transform .84s cubic-bezier(.4,.04,.2,1)}
+.opened .leaf{transform:rotateY(-177deg)}
+.outside,.inside{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.outside{background:#142238;transform:translateZ(1px)}
+.inside{transform:rotateY(180deg);background:linear-gradient(270deg,#ada18e,#eee6d9 9%,#fffaf0 35%,#f3ecdd);border-radius:6px 2px 2px 6px}
+.inside cite{font-size:clamp(18px,min(3.2vw,5vh),38px);line-height:1.12;text-wrap:balance}
+.inside span{font-size:clamp(13px,min(1.9vw,3vh),20px)}
+.paper small{font:700 clamp(9px,1.3vw,12px) "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#745534}
+.paper p{font-size:clamp(14px,min(2.1vw,3.1vh),22px);line-height:1.45;text-wrap:pretty}
+.paper:after{content:"";width:24%;height:1px;background:#a58a61}
+@media(max-width:600px) and (orientation:portrait){.spread{aspect-ratio:.57;width:45vw}.paper{padding:6%}.paper p{font-size:clamp(13px,3.65vw,18px)}}
+@media(max-height:500px){.spread{width:48vh}.paper{gap:.5em}.paper p{font-size:13px;line-height:1.3}.close-book{top:2px;right:12px}}
+@media(prefers-reduced-motion:reduce){#reader[open],.spread,.leaf{transition:none}}
 </style>
 </head>
 <body>
@@ -244,30 +259,31 @@ header .books-link:hover{background:#eaf3ff;color:#061124}
   <article id="books" aria-labelledby="books-title">
     <p class="label">03 / Bookshelf</p>
     <h2 id="books-title">Favorite <em>Books</em></h2>
+    <p class="intro">Open a book for a quick look inside.</p>
     <ul class="shelf">
       <li>
-        <div class="volume"><cite>The Intelligent Investor</cite>
-          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 91V69l8 -4V91Z"/><path d="M27 91V61l8 -4V91Z"/><path d="M41 91V53l8 -4V91Z"/><path d="M55 91V45l8 -4V91Z"/><path d="M69 91V37l8 -4V91Z"/><path d="M83 91V29l8 -4V91Z"/><path d="M97 91V21l8 -4V91Z"/><path d="M111 91V13l8 -4V91Z"/><path d="M125 91V5l8 -4V91Z"/><path d="M6 96H140"/></svg>
-        </div>
-        <strong>Benjamin Graham</strong>
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Intelligent Investor by Benjamin Graham" data-note="Graham explores the gap between price and value, and why patience matters when markets swing.">
+          <span class="jacket"><img loading="lazy" decoding="async" src="covers/graham.svg" alt="The Intelligent Investor"></span>
+          <strong>Benjamin Graham<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
+        </button>
       </li>
       <li>
-        <div class="volume"><cite>The 12th Planet</cite>
-          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="70" cy="50" r="34"/><circle cx="70" cy="50" r="29"/><ellipse cx="70" cy="50" rx="68" ry="12" transform="rotate(-24 70 50)"/><path d="M113 2v14m-7-7h14M21 26v10m-5-5h10"/></svg>
-        </div>
-        <strong>Zecharia Sitchin</strong>
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The 12th Planet by Zecharia Sitchin" data-note="Sitchin offers a speculative reading of ancient Mesopotamian myths about the sky and human origins.">
+          <span class="jacket"><img loading="lazy" decoding="async" src="covers/sitchin.svg" alt="The 12th Planet"></span>
+          <strong>Zecharia Sitchin<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
+        </button>
       </li>
       <li>
-        <div class="volume"><cite>Source Code</cite>
-          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 20v60" stroke-dasharray="2 3" stroke-width="5"/><path d="M27 20v60" stroke-dasharray="3 4" stroke-width="5"/><path d="M41 20v60" stroke-dasharray="4 5" stroke-width="5"/><path d="M55 20v60" stroke-dasharray="5 3" stroke-width="5"/><path d="M69 20v60" stroke-dasharray="2 4" stroke-width="5"/><path d="M83 20v60" stroke-dasharray="3 5" stroke-width="5"/><path d="M97 20v60" stroke-dasharray="4 3" stroke-width="5"/><path d="M111 20v60" stroke-dasharray="5 4" stroke-width="5"/><path d="M125 20v60" stroke-dasharray="2 5" stroke-width="5"/><path d="M5 9h130M5 91h130"/></svg>
-        </div>
-        <strong>Bill Gates</strong>
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open Source Code by Bill Gates" data-note="Gates looks back at his childhood, his first encounters with computers, and the friendships that led to Microsoft.">
+          <span class="jacket"><img loading="lazy" decoding="async" src="covers/gates.svg" alt="Source Code"></span>
+          <strong>Bill Gates<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
+        </button>
       </li>
       <li>
-        <div class="volume"><cite>The Essays of Warren Buffett</cite>
-          <svg viewBox="0 0 140 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 32L70 5l60 27H10ZM6 38h128M6 88h128M2 94h136"/><path d="M16 44v38h8V44Z"/><path d="M36 44v38h8V44Z"/><path d="M56 44v38h8V44Z"/><path d="M76 44v38h8V44Z"/><path d="M96 44v38h8V44Z"/><path d="M116 44v38h8V44Z"/></svg>
-        </div>
-        <strong>Warren Buffett</strong><small>Edited by Lawrence A. Cunningham</small>
+        <button type="button" class="volume" aria-haspopup="dialog" aria-label="Open The Essays of Warren Buffett by Warren Buffett" data-note="Selected shareholder letters explore how Buffett thinks about ownership, trust, and the long life of a business.">
+          <span class="jacket"><img loading="lazy" decoding="async" src="covers/buffett.svg" alt="The Essays of Warren Buffett"></span>
+          <strong>Warren Buffett<svg viewBox="0 0 24 24" fill="none" stroke="#adc5df" stroke-width="1.5" aria-hidden="true"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg></strong>
+        </button><small>Edited by Lawrence A. Cunningham</small>
       </li>
     </ul>
   </article>
@@ -280,7 +296,64 @@ header .books-link:hover{background:#eaf3ff;color:#061124}
   </footer>
 </div>
 </main>
+<dialog id="reader" aria-labelledby="book-name" aria-describedby="synopsis">
+  <button type="button" class="close-book" autofocus>Close <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+  <div class="spread">
+    <div class="paper"><small>About the book</small><p id="synopsis"></p></div>
+    <div class="leaf">
+      <div class="outside"><img alt=""></div>
+      <div class="paper inside"><cite id="book-name"></cite><span id="book-author"></span></div>
+    </div>
+  </div>
+</dialog>
 <script>
+const reader = document.querySelector('#reader');
+const spread = reader.querySelector('.spread');
+const closeBook = reader.querySelector('.close-book');
+let expanding;
+document.querySelectorAll('.volume').forEach(button => {
+  button.addEventListener('click', () => {
+    const img = button.querySelector('img');
+    reader.querySelector('.outside img').src = img.src;
+    reader.querySelector('#book-name').textContent = img.alt;
+    reader.querySelector('#book-author').textContent = button.querySelector('strong').textContent;
+    reader.querySelector('#synopsis').textContent = button.dataset.note;
+    clearWater();
+    resetFlow();
+    reader.showModal();
+    if (reducedMotion.matches || !spread.animate) {
+      reader.classList.add('opened');
+      return;
+    }
+    const src = img.getBoundingClientRect(), dst = spread.getBoundingClientRect();
+    const x = src.left+src.width/2-dst.left-dst.width/2;
+    const y = src.top+src.height/2-dst.top-dst.height/2;
+    expanding = spread.animate([
+      {transform:'translate('+x+'px,'+y+'px) scale('+src.width/dst.width+','+src.height/dst.height+')'},
+      {transform:'none'}
+    ], {duration:320,easing:'cubic-bezier(.2,.7,.24,1)'});
+    expanding.onfinish = () => {
+      if (reader.open && !reader.classList.contains('closing')) reader.classList.add('opened');
+    };
+  });
+});
+function shutBook(){
+  if (!reader.open || reader.classList.contains('closing')) return;
+  expanding?.cancel();
+  reader.classList.add('closing');
+  reader.classList.remove('opened');
+  const finish = () => {
+    reader.close();
+    reader.classList.remove('closing');
+  };
+  if (reducedMotion.matches) return finish();
+  setTimeout(finish,860);
+}
+reader.addEventListener('cancel',e=>{e.preventDefault();shutBook()});
+reader.addEventListener('click',e=>{
+  if(e.target===reader || closeBook.contains(e.target)) shutBook();
+});
+
 // Share one observer and release each text block as soon as it enters the viewport.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver((entries, observer) => {
@@ -327,6 +400,7 @@ if (typeof IntersectionObserver !== 'undefined') {
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const ripples = new Set();
 function water(x, y) {
+  if (reader.open) return;
   const radius = Math.round(Math.min(156, Math.max(108, innerWidth * .19)));
   const size = 2 * radius;
   const canvas = document.createElement('canvas');
@@ -511,6 +585,7 @@ function flow(now) {
   raf=requestAnimationFrame(flow);
 }
 function follow(x,y,touch){
+  if (reader.open) return;
   if(reducedMotion.matches || document.hidden) return;
   const now=performance.now();
   if(!surface) initSurface();
