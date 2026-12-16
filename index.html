@@ -16,7 +16,8 @@
 .water-tap{position:fixed;pointer-events:none;z-index:100}
 .scene .water-tap,.portrait .water-tap{z-index:auto}
 .scene{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.water-tap{display:none}}
+.water-wake{position:fixed;left:0;top:0;width:112px;height:112px;opacity:0;pointer-events:none;z-index:101}
+@media(prefers-reduced-motion:reduce){.water-tap,.water-wake{display:none}}
 </style>
 </head>
 <body>
@@ -345,6 +346,97 @@ document.addEventListener('pointerup', e => {
 
   water(e.clientX, e.clientY);
 }, {passive:true});
+
+// A shared light map keeps moving water independent of image readback and layout.
+const wakePool = [];
+let wakeTexture, slot = 0, pending = 0, point, last, touchOrigin;
+function makeWakeTexture() {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 192;
+  const ctx = tile.getContext('2d');
+  if (!ctx) return null;
+  const map = ctx.createImageData(192,192);
+  for (let y=-96;y<96;y++) for (let x=-96;x<96;x++) {
+    const r = Math.hypot(x,y);
+    if (!r || r>96) continue;
+    const d = r-74;
+    const crest = Math.cos(d*.39)*Math.exp(-d*d/245)
+      + .35*Math.cos((r-44)*.42)*Math.exp(-((r-44)**2)/120);
+    const light = -(x*.45+y*.89)/r*crest;
+    const i = ((y+96)*192+x+96)*4;
+    map.data[i] = light>0 ? 194 : 4;
+    map.data[i+1] = light>0 ? 231 : 20;
+    map.data[i+2] = light>0 ? 255 : 42;
+    map.data[i+3] = Math.abs(light)*155 + Math.abs(crest)*30;
+  }
+  ctx.putImageData(map,0,0);
+  return tile;
+}
+function leaveWake(now) {
+  pending = 0;
+  const {x,y,touch} = point;
+  const distance = last ? Math.hypot(x-last.x,y-last.y) : Infinity;
+  const elapsed = last ? now-last.time : Infinity;
+  if (distance < 5 || (distance < 20 && elapsed < 98)) return;
+  if (elapsed < (touch ? 54 : 43)) {
+    pending = requestAnimationFrame(leaveWake);
+    return;
+  }
+  wakeTexture ||= makeWakeTexture();
+  if (!wakeTexture) return;
+  let ring = wakePool[slot];
+  if (!ring) {
+    ring = wakeTexture.cloneNode();
+    ring.getContext('2d').drawImage(wakeTexture,0,0);
+    ring.className = 'water-wake';
+    ring.setAttribute('aria-hidden','true');
+    document.body.append(ring);
+    wakePool.push(ring);
+  }
+  slot = (slot+1)%10;
+  ring.getAnimations().forEach(a => a.cancel());
+  const offset = 'translate3d('+(x-56)+'px,'+(y-56)+'px,0) scale(';
+  ring.animate([
+    {transform:offset+'.10)',opacity:0},
+    {transform:offset+'.38)',opacity:touch ? .68 : .54,offset:.16},
+    {transform:offset+'.74)',opacity:.23,offset:.51},
+    {transform:offset+'1)',opacity:0}
+  ],{duration:440});
+  last = {x,y,time:now};
+}
+function follow(x,y,touch) {
+  if (reducedMotion.matches || document.hidden || !Element.prototype.animate) return;
+  point = {x,y,touch};
+  if (!pending) pending = requestAnimationFrame(leaveWake);
+}
+function resetWake() {
+  cancelAnimationFrame(pending);
+  pending = 0;
+  last = touchOrigin = null;
+  wakePool.forEach(ring => ring.getAnimations().forEach(a => a.cancel()));
+}
+const passive = {passive:true};
+document.addEventListener('pointermove', e => {
+  if (e.isPrimary && e.pointerType !== 'touch' && (e.movementX || e.movementY))
+    follow(e.clientX,e.clientY,false);
+}, passive);
+// Native panning cancels pointer events. Passive touch events keep following the finger.
+document.addEventListener('touchstart', e => {
+  last = null;
+  touchOrigin = e.touches.length === 1 ? e.touches[0] : null;
+  if (!touchOrigin) resetWake();
+}, passive);
+document.addEventListener('touchmove', e => {
+  if (!touchOrigin || e.touches.length !== 1) return;
+  const finger = e.touches[0];
+  if (!last && Math.hypot(finger.clientX-touchOrigin.clientX,finger.clientY-touchOrigin.clientY)<6) return;
+  follow(finger.clientX,finger.clientY,true);
+}, passive);
+document.addEventListener('touchend', () => { touchOrigin = null; }, passive);
+document.addEventListener('touchcancel', resetWake, passive);
+document.addEventListener('visibilitychange', resetWake);
+window.addEventListener('blur', resetWake);
+reducedMotion.addEventListener('change', () => { resetWake(); clearWater(); });
 </script>
 </body>
 </html>
