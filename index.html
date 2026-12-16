@@ -13,18 +13,9 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="catalog.css">
 <style>
-.water-tap{
-  position:fixed;z-index:100;pointer-events:none;
-  width:clamp(156px,22vmin,238px);aspect-ratio:1;
-  transform:translate(-50%,-50%);border-radius:50%;
-}
-.water-tap i{
-  position:absolute;inset:0;border-radius:inherit;opacity:0;
-  border:1px solid #bfeaffb3;border-top-color:#f6fdff;border-bottom-color:#90dcff;
-  background:radial-gradient(circle,transparent 53%,#468fc41a 62%,#d4f5ff44 68%,transparent 71%);
-  box-shadow:inset 0 2px 5px #effcff99,inset 0 -3px 6px #24598166,0 2px 4px #10365966,0 0 9px #9ae4ff66;
-}
-.water-tap i:last-child{background:radial-gradient(circle,#dcf8ff70,transparent 54%)}
+.water-tap{position:fixed;pointer-events:none;z-index:100}
+.scene .water-tap,.portrait .water-tap{z-index:auto}
+.scene{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.water-tap{display:none}}
 </style>
 </head>
@@ -235,8 +226,110 @@ if (typeof IntersectionObserver !== 'undefined') {
   visibility.observe(hero);
 }
 
-// Let the browser handle swipes, selection and navigation normally.
+
+// Sample only the patch below a touch, using the same crop as object-fit: cover.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const ripples = new Set();
+function water(x, y) {
+  const radius = Math.round(Math.min(156, Math.max(108, innerWidth * .19)));
+  const size = 2 * radius;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  canvas.className = 'water-tap';
+  canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d', {willReadFrequently:true});
+  if (!ctx) return;
+  let source;
+  let parent = document.body;
+  let left = x, top = y;
+  for (const img of document.querySelectorAll('.scene img, #photo')) {
+    const box = img.getBoundingClientRect();
+    if (!img.naturalWidth || x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
+    const scale = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    const dx = x - box.left, dy = y - box.top;
+    try {
+      ctx.drawImage(img, radius - dx + (box.width-w)/2,
+        radius - dy + (img.id === 'photo' ? (box.height-h)/2 : 0), w, h);
+      source = ctx.getImageData(0,0,size,size).data;
+      parent = img.closest('.scene, .portrait');
+      left = dx;
+      top = dy;
+      canvas.style.position = 'absolute';
+    } catch { /* A cross-origin image can still show reflected light. */ }
+    ctx.clearRect(0,0,size,size);
+    break;
+  }
+  canvas.style.left = (left-radius)+'px';
+  canvas.style.top = (top-radius)+'px';
+  if (ripples.size >= 3) ripples.values().next().value();
+  parent.insertBefore(canvas, parent.querySelector(':scope > svg'));
+  const frame = ctx.createImageData(size,size);
+  const pixels = frame.data;
+  const slope = new Float32Array(radius*2+1);
+  let request;
+  function stop() {
+    cancelAnimationFrame(request);
+    canvas.remove();
+    ripples.delete(stop);
+  }
+  ripples.add(stop);
+  const start = performance.now();
+  function render(now) {
+    const t = Math.max(0, (now-start)/1280);
+    if (t >= 1 || reducedMotion.matches) return stop();
+    const front = radius * (1-Math.pow(1-t,1.75)) * .9;
+    const amplitude = Math.min(1,t*20) * (1-t)**1.35;
+    // A sharp leading crest trails off into shorter, softer waves.
+    const spread = 2 + 4*t;
+    for (let j=0; j<slope.length; j++) {
+      const d = (front - j*.5)/spread;
+      slope[j] = amplitude * Math.min(1,j/18) * Math.cos(1.48*d + t*3)
+        * Math.exp(-d*d/(d<0 ? 2.7 : 30));
+    }
+    pixels.fill(0);
+    const limit = Math.min(radius-2,Math.ceil(front+4*spread));
+    for (let v=-limit; v<=limit; v++) {
+      for (let u=-limit; u<=limit; u++) {
+        const r = Math.sqrt(u*u+v*v);
+        if (!r || r>limit) continue;
+        const j = Math.floor(r*2);
+        const s = slope[j] + (slope[j+1]-slope[j])*(2*r-j);
+        if (Math.abs(s)<.002) continue;
+        const index = ((radius+v)*size + radius+u)*4;
+        const light = -(.45*u+.89*v)/r * s;
+        const shine = Math.max(0,light);
+        const gleam = 96*light + 140*shine*shine + 22*Math.abs(s);
+        if (!source) {
+          pixels[index] = gleam>0 ? 184 : 2;
+          pixels[index+1] = gleam>0 ? 226 : 13;
+          pixels[index+2] = gleam>0 ? 255 : 30;
+          pixels[index+3] = Math.abs(gleam)*.82;
+          continue;
+        }
+        // Bilinear refraction avoids pixel jumps as the wave slows.
+        const bend = 1 + 7*s/r;
+        const a = radius+u*bend, b = radius+v*bend;
+        const ax = Math.floor(a), by = Math.floor(b);
+        const fx = a-ax, fy = b-by;
+        const p = (by*size+ax)*4, q = p+size*4;
+        for (let c=0; c<3; c++) {
+          const upper = source[p+c]*(1-fx)+source[p+4+c]*fx;
+          const lower = source[q+c]*(1-fx)+source[q+4+c]*fx;
+          pixels[index+c] = upper*(1-fy)+lower*fy + gleam*(.68+.16*c);
+        }
+        pixels[index+3] = source[p+3]*Math.min(1,Math.abs(s)*12);
+      }
+    }
+    ctx.putImageData(frame,0,0);
+    request = requestAnimationFrame(render);
+  }
+  request = requestAnimationFrame(render);
+}
+function clearWater() { ripples.forEach(stop => stop()); }
+window.addEventListener('resize', clearWater);
+window.addEventListener('scroll', clearWater, {passive:true});
+document.addEventListener('visibilitychange', clearWater);
 let tapStart;
 document.addEventListener('pointerdown', e => {
   tapStart = e.isPrimary && e.button === 0 && !reducedMotion.matches
@@ -248,27 +341,9 @@ document.addEventListener('pointerup', e => {
   tapStart = null;
   if (!start || start.id !== e.pointerId || e.timeStamp - start.time > 500 ||
       Math.hypot(e.clientX-start.x,e.clientY-start.y) > 10 ||
-      reducedMotion.matches || !Element.prototype.animate) return;
+      reducedMotion.matches) return;
 
-  const active = document.querySelectorAll('.water-tap');
-  if (active.length >= 4) active[0].remove();
-  const drop = document.createElement('div');
-  drop.className = 'water-tap';
-  drop.setAttribute('aria-hidden','true');
-  drop.style.left = e.clientX + 'px';
-  drop.style.top = e.clientY + 'px';
-  document.body.append(drop);
-  [1, .76, .49].forEach((size, i) => {
-    const ring = document.createElement('i');
-    drop.append(ring);
-    const wave = ring.animate([
-      {transform:'scale(.055)', opacity:0},
-      {transform:'scale(' + size * .35 + ')', opacity:.92 - i * .14, offset:.16},
-      {transform:'scale(' + size * .78 + ')', opacity:.38 - i * .08, offset:.55},
-      {transform:'scale(' + size + ')', opacity:0}
-    ], {duration:840-i*52, delay:i*108});
-    if (i === 2) wave.onfinish = wave.oncancel = () => drop.remove();
-  });
+  water(e.clientX, e.clientY);
 }, {passive:true});
 </script>
 </body>
