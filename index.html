@@ -10,11 +10,12 @@
 <link rel="preload" as="image" href="sky.webp">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="emerge.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
+<main id="top">
+<div class="hero">
   <div class="scene" aria-hidden="true">
     <svg viewBox="0 0 720 405" preserveAspectRatio="xMidYMin slice">
       <defs>
@@ -30,19 +31,85 @@
   </div>
   <header>
     <div class="brand"><img src="ardygancio.svg" width="38" height="38" alt="">Ardygancio</div>
+    <div class="languages" role="group" aria-label="Bahasa / Language">
+      <button type="button" lang="id" aria-label="Bahasa Indonesia" data-lang="id" aria-pressed="false">ID</button>
+      <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
+    </div>
   </header>
   <section>
     <div>
-      <h1><span>Web <em>Developer</em></span></h1>
-      <p class="tag">Web3 enthusiast curious about digital ownership.</p>
-      <a href="mailto:ardyjustiin1@gmail.com?subject=Hello%20Ardygancio">Get in touch
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg>
-      </a>
+      <h1><span><b data-id="Pengembang">Web</b> <em data-id="Web">Developer</em></span></h1>
+      <p class="tag" data-id="Antusias menjelajahi Web3 dan kepemilikan digital.">Web3 enthusiast curious about digital ownership.</p>
+      <div class="actions">
+        <a href="#contact"><span data-id="Hubungi saya">Get in touch</span> <span aria-hidden="true">↘</span></a>
+        <a class="jump" href="#profile"><span data-id="Profil">Profile</span> <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
-    <p class="about">I build fast, responsive websites with a focus on typography and motion. In Web3, I’m interested in how to make wallets and decentralized apps easier to use.</p>
+    <p class="about" data-id="Saya membangun situs yang cepat dan nyaman digunakan di berbagai layar. Di Web3, saya tertarik membuat dompet digital dan aplikasi terdesentralisasi lebih mudah dipahami.">I build fast, responsive websites with a focus on typography and motion. In Web3, I’m interested in how to make wallets and decentralized apps easier to use.</p>
   </section>
+</div>
+<div class="details">
+  <article id="profile">
+    <div class="portrait">
+      <img class="monogram" src="ardygancio.svg" alt="">
+      <img id="photo" alt="Ardygancio" hidden loading="lazy">
+    </div>
+    <div>
+      <p class="label" data-id="01 / Profil">01 / Profile</p>
+      <h2><span data-id="Halo, saya">Hi, I’m</span> <em>Ardygancio.</em></h2>
+      <p class="intro" data-id="Saat merancang situs, saya memperhatikan detail kecil. Apakah teksnya mudah dibaca di ponsel? Apakah gerakannya membantu pengunjung menemukan langkah berikutnya?">When I design a website, I look at the small details. Can you read the text comfortably on a phone? Does the motion help you find your next step?</p>
+      <h3 data-id="Bidang yang saya tekuni">Areas of focus</h3>
+      <ul>
+        <li data-id="Pengembangan web responsif">Responsive web development</li>
+        <li data-id="Tipografi dan animasi antarmuka">Typography and interface animation</li>
+        <li data-id="Eksplorasi pengalaman pengguna Web3">Exploring Web3 user experience</li>
+      </ul>
+      <a class="source" href="https://github.com/flygdutchman31/Protofolio"><span data-id="Lihat kode situs ini">View this site’s code</span> ↗</a>
+    </div>
+  </article>
+  <footer id="contact">
+    <p class="label" data-id="02 / Kontak">02 / Contact</p>
+    <h2 data-id="Mari berkolaborasi.">Let’s collaborate.</h2>
+    <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com ↗</a>
+    <div class="socials">
+      <a href="https://github.com/flygdutchman31">GitHub ↗</a>
+      <small>Instagram · <span data-id="Segera hadir">Coming soon</span></small>
+      <small>TikTok · <span data-id="Segera hadir">Coming soon</span></small>
+    </div>
+    <div class="end"><small>© Ardygancio</small><a href="#top"><span data-id="Ke atas">Back to top</span> ↑</a></div>
+  </footer>
+</div>
 </main>
 <script>
+const translations = [...document.querySelectorAll('[data-id]')].map(node => ({
+  node, en: node.textContent, id: node.dataset.id
+}));
+const languages = document.querySelectorAll('[data-lang]');
+const meta = document.querySelector('meta[name="description"]');
+const englishDescription = meta.content;
+const englishTitle = document.title;
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.title = lang === 'id' ? 'Ardygancio — Pengembang Web & Penggiat Web3' : englishTitle;
+  meta.content = lang === 'id' ? 'Saya Ardygancio, pengembang web dan peminat Web3. Saya membangun situs responsif dan mengeksplorasi aplikasi terdesentralisasi.' : englishDescription;
+  translations.forEach(item => item.node.textContent = item[lang]);
+  languages.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+}
+let preferred;
+try { preferred = localStorage.getItem('language'); } catch {}
+setLanguage(['id','en'].includes(preferred) ? preferred : /^id\b/i.test(navigator.language) ? 'id' : 'en');
+languages.forEach(button => button.addEventListener('click', () => {
+  setLanguage(button.dataset.lang);
+  try { localStorage.setItem('language', button.dataset.lang); } catch {}
+}));
+
+// Set this to the uploaded portrait's filename, e.g. 'profile.webp'.
+const portraitFile = '';
+if (portraitFile) {
+  const photo = document.querySelector('#photo');
+  photo.onload = () => { photo.hidden = false; };
+  photo.src = portraitFile;
+}
 const dust = document.querySelector('#dust');
 for(let i=0;i<70;i++){
   const point = document.createElementNS(dust.namespaceURI,'circle');
@@ -55,3 +122,4 @@ for(let i=0;i<70;i++){
 </script>
 </body>
 </html>
+
