@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 100 1070 1070">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 116">
 <title>Ardygancio</title>
-<path fill="#fff" d="M269 964 629 124 912 802 Q848 826 783 846 L625 502 426 939 Q340 956 269 964Z
-M811 907 Q882 888 941 866 L1066 1146 888 1077Z
-M301 863 C89 949 103 1019 443 951 C704 897 1032 792 1080 729 C1117 683 966 680 883 694 C1010 663 1178 669 1148 732 C1101 823 670 935 404 987 L364 1077 184 1146 246 1008 C-20 1034 133 903 301 863Z"/>
+<defs>
+  <linearGradient id="silk" x2=".95" y2=".36"><stop stop-color="#96b5d5"/><stop offset=".4" stop-color="#fff"/><stop offset=".8" stop-color="#d3e0f1"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="keel" x2="1" y2="0"><stop stop-color="#8fabc8"/><stop offset=".56" stop-color="#fff"/><stop offset=".86" stop-color="#b3cbea"/><stop offset="1" stop-color="#fff"/></linearGradient>
+</defs>
+<path fill="url(#silk)" d="M2 109Q44 66 75 2C66 36 57 70 40 90Q19 96 2 109ZM69 24Q72 54 103 88C77 85 61 85 69 24Z"/>
+<path fill="#fff" d="M75 2Q63 49 40 90Q60 65 75 2ZM69 24Q70 56 103 88Q78 66 69 24Z"/>
+<path fill="url(#keel)" d="M1 114C66 89 91 94 119 87C97 98 92 108 66 105Q38 104 1 114Z"/>
+<path fill="#fff" d="M88 7Q89 17 99 18Q89 19 88 30Q87 19 77 18Q87 17 88 7Z"/>
 </svg>
