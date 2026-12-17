@@ -186,19 +186,18 @@ html:has(#reader[open]){overflow:hidden}
   #reader .close-book{top:0;right:10px}
 }
 </style>
-<link rel="stylesheet" href="atlantis.css">
+<link rel="stylesheet" href="atlantis.css?v=ocean">
 </head>
 <body>
 <main id="top">
 <div class="hero">
   <div class="scene" aria-hidden="true">
     <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="atlantis-tall.webp">
-      <img src="atlantis.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <source media="(max-aspect-ratio: 4/5)" srcset="temple-tall.webp">
+      <img src="temple.webp" width="1672" height="941" alt="" fetchpriority="high">
     </picture>
-    <svg viewBox="0 0 720 405" preserveAspectRatio="xMidYMin slice">
-      <g id="dust" fill="#ffdf96"></g>
-    </svg>
+    <div class="sunshafts"></div>
+    <canvas class="reef"></canvas>
   </div>
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
@@ -682,30 +681,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-// Move three fields of stars instead of animating every particle.
-const dust = document.querySelector('#dust');
-const svgNode = name => document.createElementNS(dust.namespaceURI, name);
-for (let layer = 0; layer < 3; layer++) {
-  const field = svgNode('g');
-  for (let i = 0; i < 20; i++) {
-    const dot = svgNode('circle');
-    dot.setAttribute('cx', (i + Math.random()) * 36);
-    dot.setAttribute('cy', 32 + Math.random() * 330);
-    dot.setAttribute('r', .28 + Math.random() * .64);
-    field.append(dot);
-  }
-  dust.append(field);
-}
-
-if (typeof IntersectionObserver !== 'undefined') {
-  const hero = document.querySelector('.hero');
-  const visibility = new IntersectionObserver(([entry]) => {
-    hero.classList.toggle('offscreen', !entry.isIntersecting);
-  }, {rootMargin: '80px 0px'});
-  visibility.observe(hero);
-}
-
-
 // Sample only the patch below a touch, using the same crop as object-fit: cover.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const ripples = new Set();
@@ -743,7 +718,7 @@ function water(x, y) {
   canvas.style.left = (left-radius)+'px';
   canvas.style.top = (top-radius)+'px';
   if (ripples.size >= 3) ripples.values().next().value();
-  parent.insertBefore(canvas, parent.querySelector(':scope > svg'));
+  parent.insertBefore(canvas, parent.querySelector(':scope > .sunshafts'));
   const frame = ctx.createImageData(size,size);
   const pixels = frame.data;
   const slope = new Float32Array(radius*2+1);
@@ -936,5 +911,6 @@ window.addEventListener('blur',resetFlow);
 window.addEventListener('resize',()=>{if(surface && Math.abs(surface.w*surface.cell-innerWidth)>8)resetFlow()});
 reducedMotion.addEventListener('change',()=>{resetFlow();clearWater()});
 </script>
+<script defer src="reef.js"></script>
 </body>
 </html>
