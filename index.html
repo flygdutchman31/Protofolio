@@ -180,7 +180,7 @@ html:has(#reader[open]){overflow:hidden}
 
 <div class="night">
 <!-- Static artwork © CAPCOM, DMC5SE_Vergil02, https://cdn.capcom-unity.com/2020/09/DMC5SE_Vergil02.jpg -->
-<picture><source media="(max-width: 720px) and (max-resolution: 1.5dppx)" srcset="vergil-small.webp"><source media="(min-resolution: 1.51dppx), (min-width: 1400px)" srcset="vergil-hd.jpg"><img class="art" src="vergil.webp" fetchpriority="high" width="1920" height="1080" alt="Vergil holding Yamato against blue light and shattered glass"></picture>
+<picture><source media="(max-width: 720px) and (max-resolution: 1.5dppx)" srcset="vergil-small.webp"><source media="(min-resolution: 1.51dppx), (min-width: 1400px)" srcset="vergil-hd.jpg"><img class="art" src="vergil.webp" fetchpriority="high" width="1920" height="1080" alt="Vergil holding Yamato against blue light and shattered glass"></picture><canvas id="aura" aria-hidden="true" style="position:absolute;pointer-events:none"></canvas>
 <div class="veil"></div>
 <div class="bar">
 <a class="brand" href="#top"><svg width="38" height="40" viewBox="0 0 40 40" fill="#e5f8ff"><path d="M1 37L22 1 12 27 26 22 9 33Z"/><path d="M23 9L39 37 29 31 21 15Z" fill="#8ad9ff"/><path d="M1 28L38 16 17 25Z"/></svg>ARDYGANCIO</a>
@@ -612,6 +612,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 </script>
-<script src="cut.js"></script></body>
+<script src="aura.js" defer></script><script src="cut.js"></script></body>
 </html>
 
