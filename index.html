@@ -46,14 +46,26 @@ header .brand{
 }
 
 header .brand .crest{display:block;flex:none;width:clamp(36px,7vw,46px);height:auto}
+.trident{transform-origin:32px 32px}
+.crest-sheen{transform:translateX(-44px)}
 .glint{transform:translateX(-110px)}
+@keyframes trident-float{
+  0%,100%{transform:translateY(1.8px) rotate(-3deg)}
+  50%{transform:translateY(-1.8px) rotate(3deg)}
+}
+@keyframes gold-sheen{
+  0%{transform:translateX(-44px)}
+  24%,100%{transform:translateX(64px)}
+}
 @keyframes silver-light{
   0%{transform:translateX(-110px)}
   44%,100%{transform:translateX(328px)}
 }
 @media(prefers-reduced-motion:no-preference){
-  .glint{animation:silver-light 7s ease-in-out infinite}
-  .offscreen .brand .glint{animation-play-state:paused}
+  .trident{animation:trident-float 5.6s ease-in-out infinite}
+  .crest-sheen{animation:gold-sheen 7s ease-in-out infinite}
+  .glint{animation:silver-light 7s ease-in-out .7s infinite}
+  .brand.paused :is(.trident,.crest-sheen,.glint){animation-play-state:paused}
 }
 .wordmark{width:clamp(110px,35vw,202px);height:auto}
 @media(prefers-reduced-motion:no-preference){
@@ -177,7 +189,31 @@ html:has(#reader[open]){overflow:hidden}
   </div>
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
-      <img class="crest" src="crest.svg" width="46" height="46" alt="">
+      <svg class="crest" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+        <defs>
+          <linearGradient id="trident-gold" x1=".15" y1="0" x2=".85" y2="1">
+            <stop stop-color="#c88935"/><stop offset=".23" stop-color="#ffe4a0"/>
+            <stop offset=".47" stop-color="#d9a34d"/><stop offset=".7" stop-color="#ffdf90"/>
+            <stop offset="1" stop-color="#b5772e"/>
+          </linearGradient>
+          <linearGradient id="sun-glint" gradientUnits="userSpaceOnUse" x1="11" y1="28" x2="33" y2="36">
+            <stop stop-color="#ffcf5c" stop-opacity="0"/>
+            <stop offset=".34" stop-color="#ffe493" stop-opacity=".84"/>
+            <stop offset=".5" stop-color="#fffde0"/>
+            <stop offset=".66" stop-color="#ffe493" stop-opacity=".84"/>
+            <stop offset="1" stop-color="#ffcf5c" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="trident-shape">
+            <path d="M32 5l5 12-3-2v22q11-2 11-16l-4 2 7-11 4 13-3-3q0 17-15 20v10l-2 7-2-7V42Q15 39 15 22l-3 3 4-13 7 11-4-2q0 14 11 16V15l-3 2Z"/>
+            <path d="M22 47l10-3 10 3-10 1Z"/>
+          </clipPath>
+        </defs>
+        <circle cx="32" cy="32" r="31" fill="#041e20" stroke="#d0a259"/>
+        <g class="trident" clip-path="url(#trident-shape)">
+          <rect width="64" height="64" fill="url(#trident-gold)"/>
+          <rect class="crest-sheen" width="44" height="64" fill="url(#sun-glint)"/>
+        </g>
+      </svg>
       <svg class="wordmark" viewBox="0 0 314 32" aria-hidden="true" fill="url(#silver)" fill-rule="evenodd">
         <defs>
         <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".56" stop-color="#ffe0a4"/><stop offset="1" stop-color="#ce9d55"/></linearGradient>
@@ -627,6 +663,20 @@ reader.addEventListener('click',e=>{
 });
 
 // Share one observer and release each text block as soon as it enters the viewport.
+{
+  const brand = document.querySelector('header .brand');
+  let visible = true;
+  const syncBrand = () => brand.classList.toggle('paused', document.hidden || !visible);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncBrand();
+    }).observe(brand);
+  }
+  document.addEventListener('visibilitychange', syncBrand);
+  syncBrand();
+}
+
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver((entries, observer) => {
     let order = 0;
