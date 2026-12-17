@@ -71,3 +71,11 @@
 #reader .paper,#reader .turning .paper:last-child{background:linear-gradient(115deg,#e9f5ff,#c0d8ef);color:#0e203b}
 #reader .paper:after{background:#518bc2}
 @media(max-width:760px){.details article::after,#profile::after{background-position:25% center}.details .vision::after{background-position:center}#contact .panorama{object-position:75% center}}
+#contact .contact-social{position:relative;z-index:1;margin:1.35rem auto 0}
+#contact .contact-social ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:0;padding:0}
+#contact .contact-social li{margin:0;padding:0;min-width:0;max-width:100%}
+#contact .contact-social a{display:inline-flex;align-items:center;justify-content:center;gap:.53rem;min-height:44px;max-width:100%;padding:.55rem .85rem;border:1px solid #8ccfff64;border-radius:4px;background:#0c2340bf;color:#edf7ff;font:700 .85rem/1.2 'DM Sans',sans-serif;text-decoration:none;text-transform:none;letter-spacing:.015em}
+#contact .contact-social .social-handle{color:#b8deff;font-size:.78rem;font-weight:400;overflow-wrap:anywhere}
+#contact .contact-social .social-arrow{color:#a4e8ff;font-size:.95em}
+#contact .contact-social a:hover,#contact .contact-social a:focus-visible{border-color:#a5d9ff;background:#132f53}
+#contact .contact-social a:focus-visible{outline:2px solid #a5d9ff;outline-offset:3px}
