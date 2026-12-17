@@ -1,4 +1,4 @@
-/* The western terrace. The figures live in the eastern half of the wide plate. */
+/* The western terrace overlooks the Acropolis. */
 :root {
   --night: #091626;
   --gold: #e6c384;
@@ -23,7 +23,7 @@ body {background:var(--night);color:var(--ivory)}
   background:linear-gradient(155deg,#122d48,var(--night) 82%);
   pointer-events:none
 }
-.hero .scene picture {
+.hero .scene :is(picture,.clouds) {
   position:absolute;
   right:0;
   top:0;
@@ -115,15 +115,15 @@ body {background:var(--night);color:var(--ivory)}
 
 @media (min-aspect-ratio:1/1) and (max-aspect-ratio:6/5) {
   .hero .scene {background:linear-gradient(#102a45,var(--night) 83%)}
-  .hero .scene picture {margin-top:8svh}
+  .hero .scene :is(picture,.clouds) {margin-top:8svh}
   .hero .scene img {
     -webkit-mask-image:linear-gradient(transparent,#000 10%);
     mask-image:linear-gradient(transparent,#000 10%)
   }
 }
-/* Keep the temple and all three faces within the frame on square or ultrawide displays. */
+/* Keep the temple and the figure in view on square and ultrawide displays. */
 @media (max-aspect-ratio: 100/63) {
-  .hero .scene picture {
+  .hero .scene :is(picture,.clouds) {
     top:0;
     height:63vw;
     -webkit-mask-image:linear-gradient(#000 76%,transparent);
@@ -132,7 +132,7 @@ body {background:var(--night);color:var(--ivory)}
   .hero section {padding-top:clamp(2svh,calc(55svh - 33vw),14svh);padding-bottom:4svh}
 }
 @media (min-aspect-ratio: 19/10) {
-  .hero .scene picture {
+  .hero .scene :is(picture,.clouds) {
     width:min(100%,191svh);
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 23%);
     mask-image:linear-gradient(90deg,transparent,#000 23%)
@@ -178,7 +178,7 @@ body {background:var(--night);color:var(--ivory)}
   .hero .anthemion {display:none}
 }
 
-/* The alternate plate has sky above the crest and the group centered. */
+/* Portrait artwork places the figure in the centre, under the open sky. */
 @media (max-aspect-ratio:1/1) {
   .hero {
     --picture-h:min(145vw,73svh);
@@ -192,7 +192,7 @@ body {background:var(--night);color:var(--ivory)}
   }
   .hero .wordmark {width:clamp(100px,33vw,200px)}
   .hero .scene {height:100%;background:var(--night)}
-  .hero .scene picture {height:var(--picture-h);margin-top:0;mask-image:none;-webkit-mask-image:none}
+  .hero .scene :is(picture,.clouds) {height:var(--picture-h);margin-top:0;mask-image:none;-webkit-mask-image:none}
   .hero .scene img {object-position:50% 12%;mask-image:none;-webkit-mask-image:none}
   .hero .scene::after {
     height:var(--picture-h);
@@ -221,6 +221,95 @@ body {background:var(--night);color:var(--ivory)}
   .hero .actions a {font-size:10px}
   .hero .tag {letter-spacing:.15em}
   .hero .tag::before,.hero .tag::after {width:6vw}
+}
+
+/* The cloud window follows the picture crop at every breakpoint. */
+.clouds {
+  overflow:hidden;
+  container-type:size;
+  pointer-events:none
+}
+/* Only the top 356 rows of the 1672 × 941 landscape contain moving sky.
+   The diagonal fade follows the pediment, the right fade clears the figure. */
+.sky {
+  position:absolute;
+  top:0;
+  right:0;
+  width:100%;
+  width:max(100cqw,177.6833cqh);
+  aspect-ratio:1672 / 356;
+  overflow:hidden;
+  --sky-mask:
+    linear-gradient(90deg,#000 53%,transparent 64%),
+    linear-gradient(to bottom right,#000 43%,transparent 55%),
+    linear-gradient(transparent,#000 24% 82%,transparent);
+  -webkit-mask-image:var(--sky-mask);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--sky-mask);
+  mask-composite:intersect
+}
+/* Each strip travels exactly one tile. The two ends have identical pixels. */
+.sky::before,.sky::after {
+  content:"";
+  position:absolute;
+  left:0;
+  width:128%;
+  background-repeat:repeat-x;
+  background-size:50% 100%
+}
+.sky::before {
+  top:-8%;
+  height:70%;
+  background-image:url("cirrus.webp");
+  background-position:20% 0;
+  opacity:.24;
+  --crossing:177s
+}
+.sky::after {
+  top:12%;
+  height:83%;
+  background-image:url("cumulus.webp");
+  background-position:-8% 0;
+  opacity:.67;
+  --crossing:72s
+}
+@media (max-aspect-ratio:1/1) {
+  /* One quarter of the portrait height. Offset its top by 12% of the
+     full artwork to match object-position:50% 12%. */
+  .sky {
+    width:max(100cqw,75cqh);
+    aspect-ratio:1086 / 362;
+    left:50%;
+    right:auto;
+    top:12%;
+    transform:translate(-50%,-48%);
+    --sky-mask:
+      linear-gradient(131deg,#000 58%,transparent 71%),
+      linear-gradient(transparent,#000 33% 64%,transparent 85%)
+  }
+  .sky::before,.sky::after {width:200%}
+  .sky::before {
+    top:0;
+    height:61%;
+    background-position:8% 0;
+    opacity:.24;
+    --crossing:139s
+  }
+  .sky::after {
+    top:17%;
+    height:69%;
+    background-position:-27% 0;
+    opacity:.64;
+    --crossing:62s
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sky::before,.sky::after {animation:cloud-crossing var(--crossing) linear infinite}
+  .hero.offscreen .sky::before,.hero.offscreen .sky::after {animation-play-state:paused}
+  @keyframes cloud-crossing {
+    from {transform:translate3d(-50%,0,0)}
+    to {transform:translate3d(0,0,0)}
+  }
 }
 
 /* Individual points of light travel on the breeze. No canvas or scroll handler. */
