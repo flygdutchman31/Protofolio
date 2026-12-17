@@ -70,120 +70,96 @@
    c.restore()
   }
  }
- // Each charge has different coil spacing and static micro-kinks. Holding its
- // seed through the pulse keeps it electrical without fast random flashing.
- let yamatoCharge=-1,yamatoPoints=[],yamatoTwigs=[]
+ // Short independent discharges ride close to the metal. Each pulse
+ // holds a stable seed, without a continuous tracing or regular coil.
+ let yamatoCharge=-1,yamatoClusters=[]
  const clamp01=x=>Math.max(0,Math.min(1,x))
- const smooth01=x=>clamp01(x)**2*(3-2*clamp01(x))
- const rand=(seed,i)=>{const n=sin(seed*19.317+i*67.293+3.13)*43758.5453123;return n-Math.floor(n)}
+ const smooth01=x=>{const t=clamp01(x);return t*t*(3-2*t)}
+ const rand=(seed,i)=>{const n=sin(seed*27.481+i*69.731+1.13)*43758.5453123;return n-Math.floor(n)}
  const signed=(seed,i)=>rand(seed,i)*2-1
  function sparkPlan(seed){
-  const span=282,tau=Math.PI*2,offset=tau*rand(seed,1)
-  const pitch=[0,.184+.034*signed(seed,4),.414+.058*signed(seed,8),.636+.035*signed(seed,12),.87+.038*signed(seed,16),1]
-  const points=[]
-  let i=0,ring=0
-  for(let s=1.5;s<span;s+=2.1+2.45*rand(seed,100+i),i++){
-   const u=s/span
-   while(ring<pitch.length-2&&u>pitch[ring+1])ring++
-   const f=(u-pitch[ring])/(pitch[ring+1]-pitch[ring])
-   const theta=offset+tau*(ring+f)+.21*sin(u*36+offset)+.15*signed(seed,22+ring)
-   const taper=Math.min(1,s/16,(span-s+2)/19)
-   const radius=(12.4+2.8*sin(4.6*u+.4)-6.7*u+1.3*signed(seed,57+ring))*taper
-   const bend=(1.47*sin(s*.257+offset)+.91*signed(seed,200+i)+.57*signed(seed,600+i))*taper
-   points.push({s,u,theta,radius,bend})
-  }
-  yamatoPoints=points
-  yamatoTwigs=[.105,.244,.376,.532,.676,.823,.931].map((u,j)=>{
-   let at=1,best=2
-   const desired=u+.030*signed(seed,j+39),behind=(j===1||j===5)
-   for(let n=2;n<points.length-2;n++){
-    const p=points[n],z=cos(p.theta)
-    if((behind?z>-.18:z<.19)||Math.abs(sin(p.theta))<(behind?.69:.30))continue
-    const cost=Math.abs(p.u-desired)
-    if(cost<best){best=cost;at=n}
+  yamatoClusters=[6,32,61,94,125,155,182,207,231,254,270].map((pin,j)=>{
+   const start=pin+4.4*signed(seed,9+j)
+   const extent=Math.min(281-start,13+14*rand(seed,42+j))
+   const side=(j%2?-1:1)*(rand(seed,21+j)<.84?1:-1)
+   const depth=rand(seed,73+j), behind=depth<.25
+   const lean=.59+.50*rand(seed,63+j), bend=5.1+6*rand(seed,90+j)
+   const n=4+Math.floor(3*rand(seed,109+j))
+   const points=[{x:0,y:(3.1+1.5*rand(seed,j+210))*side}]
+   for(let i=1;i<n-1;i++){
+    const f=(i+.32*signed(seed,450+j*19+i))/(n-1)
+    const axis=side*(3.4+sin(Math.PI*f)*bend)
+    const jump=3.05*signed(seed,335+j*17+i)+.74*(i%2?1:-1)
+    points.push({x:f*extent,y:axis+jump})
    }
-   return {index:at,behind,j,run:10+10*rand(seed,j+15),
-    spill:4.5+6*rand(seed,j+5),kink:signed(seed,j+78),
-    kink2:signed(seed,j+83),on:[.082,.173,.128,.206,.178,.235,.248][j]+.018*rand(seed,j+25)}
+   points.push({x:extent,y:-side*(2.4+rand(seed,j+263)*2.2)*lean})
+   return {start,extent,side,behind,points,depth,
+    delay:28+start*.29+35*rand(seed,500+j),
+    span:275+115*rand(seed,600+j),fork:7.5+7.5*rand(seed,133+j),
+    twig:5.0+4.0*rand(seed,154+j),tilt:signed(seed,199+j)}
   })
  }
  function lightning(t){
-  const span=282,cycle=t+1570,a=cycle%2000
-  if(a>=675)return
+  const cycle=t+1570,a=cycle%2000
+  if(a>=620)return
   const seed=Math.floor(cycle/2000)
   if(seed!==yamatoCharge){yamatoCharge=seed;sparkPlan(seed)}
-  const progress=a/675, attack=smooth01(a/67)
-  const decay=(1-smooth01((a-118)/557))**1.27
-  const k=attack*decay
+  const k=smooth01(a/61)*(1-smooth01((a-145)/475))**1.18
   if(k<.005)return
-  const reach=span*(.24+.76*smooth01(a/145))
-  const back=new Path2D(),dim=new Path2D(),near=new Path2D(),hot=new Path2D()
-  const forks=new Path2D(),farForks=new Path2D(),hairs=new Path2D(),residual=new Path2D()
-  const phase=.36*smooth01(a/486)-.14
-  const projected=[]
-  let oldX=0,oldY=0,old=null
-  for(const p of yamatoPoints){
-   if(p.s>reach+1)break
-   const phi=p.theta+phase,z=cos(phi)
-   const x=Math.max(1,Math.min(span,p.s+5.4*sin(phi+.69)*p.radius/14))
-   const axis=-4.1*p.u-1.4*sin(Math.PI*p.u),y=axis+p.radius*sin(phi)+p.bend
-   const outside=Math.abs(y-axis)>7.8-3.9*p.u+.65*sin(47*p.u)
-   const flow=.58+.25*sin(p.s*.074-a*.018)+.12*sin(p.s*.29+seed)
-   const path=z<-.14?(outside?back:null):flow>.62&&z>.12?hot:flow>.39?near:dim
-   if(path){
-    if(old!==path){if(old)path.moveTo(oldX,oldY);else path.moveTo(x,y)}
-    path.lineTo(x,y)
-   }
-   projected.push({x,y,z,axis,rad:p.radius})
-   oldX=x;oldY=y;old=path
-  }
-  for(const b of yamatoTwigs){
-   const p=projected[b.index],v=p&&p.y-p.axis,age=(progress-b.on)/(b.behind?.36:.43)
-   if(!p||Math.abs(v)<(b.behind?5.2:1.75)||age<=0||age>=1||(!b.behind&&p.z<-.06))continue
-   const travel=.43+.57*smooth01(age/.26)
-   const sy=Math.sign(v),sx=b.kink<-.15?-1:1
-   const run=sx*b.run*travel*(b.behind?.82:1)
-   // Jagged local leaders split in two. Keep the outer edge close to the
-   // blade and show the rear fork only once it has cleared the silhouette.
-   const kick=sy*b.spill*travel
-   const x=p.x, y=p.y
-   const x1=x+.27*run, y1=y+(.49+b.kink*.08)*kick
-   const x2=x+.43*run, y2=y+(.22+b.kink2*.12)*kick
-   const x3=x+.68*run, y3=y+(.78-b.kink*.09)*kick
-   const x4=x+.78*run, y4=y+(.67+b.kink2*.11)*kick
-   const x5=x+run, y5=y+(1.04+b.kink*.14)*kick
-   const arm=b.behind?farForks:age<.65?forks:residual
-   arm.moveTo(x,y);arm.lineTo(x1,y1);arm.lineTo(x2,y2);arm.lineTo(x3,y3)
-   arm.lineTo(x4,y4);arm.lineTo(x5,y5)
-
-   if(!b.behind&&age>.08&&age<.81){
-    const f=smooth01((age-.08)/.2),side=.97+b.kink*.27
-    hairs.moveTo(x1,y1)
-    hairs.lineTo(x1+.05*run*f,y1+.57*kick*f)
-    hairs.lineTo(x1-.12*run*f,y1+.71*kick*f)
-    hairs.lineTo(x1+(.19+b.kink2*.1)*run*f,y1+side*kick*f)
-    if(age>.24&&age<.59){
-     // A short detached tip, not a fresh flash or a wandering particle.
-     hairs.moveTo(x5+.10*run,y5+.10*kick)
-     hairs.lineTo(x5+.16*run,y5+.18*kick)
+  const far=new Path2D(),quiet=new Path2D(),front=new Path2D(),hot=new Path2D()
+  const forks=new Path2D(),hairs=new Path2D()
+  const axis=s=>-4.1*s/282-1.4*sin(Math.PI*s/282)
+  for(const z of yamatoClusters){
+   const age=(a-z.delay)/z.span
+   if(age<0||age>=1)continue
+   const grow=.25+.75*smooth01(age/.31),held=(age<.59?1:1-smooth01((age-.59)/.41))
+   const lane=z.behind?far:held>.64?front:quiet
+   const phase=.72+.28*smooth01(age/.14)
+   const drift=z.side*.73*sin(age*3.8+z.depth*6.3)
+   let prior=null,lead=null
+   for(let i=0;i<z.points.length;i++){
+    const p=z.points[i]
+    if(p.x>z.extent*grow&&i>0)break
+    const x=z.start+p.x
+    const y=axis(x)+p.y*phase+drift
+    const hidden=z.behind&&Math.abs(y-axis(x))<7.0-3.9*x/282
+    if(hidden){prior=null;continue}
+    if(prior){
+     lane.moveTo(prior.x,prior.y);lane.lineTo(x,y)
+     if(!z.behind&&i>1&&i<z.points.length-1&&held>.65
+        &&((i+Math.floor(z.depth*7))%3!==0)){
+      hot.moveTo(prior.x,prior.y);hot.lineTo(x,y)
+     }
     }
-   }else if(b.behind&&age<.62){
-    farForks.moveTo(x3,y3)
-    farForks.lineTo(x3+.04*run,y3+.38*kick)
-    farForks.lineTo(x3-.13*run,y3+.65*kick)
+    if(i===2||(lead===null&&i>0))lead={x,y}
+    prior={x,y}
+   }
+   if(lead&&age>.13&&age<.73){
+    const birth=.42+.58*smooth01((age-.13)/.22),kick=z.side*z.twig*birth
+    const across=z.fork*birth*(z.tilt<-.25?-1:1)
+    const x0=lead.x,y0=lead.y,x1=x0+.27*across,y1=y0+.54*kick
+    const arm=z.behind?far:forks
+    arm.moveTo(x0,y0);arm.lineTo(x1,y1);arm.lineTo(x0+.51*across,y0+.38*kick)
+    arm.lineTo(x0+.73*across,y0+.88*kick);arm.lineTo(x0+across,y0+kick)
+    if(!z.behind&&age>.24&&z.depth>.49){
+     hairs.moveTo(x1,y1);hairs.lineTo(x1-.07*across,y1+.28*kick)
+     hairs.lineTo(x1+.18*across,y1+.59*kick)
+     if(age<.52){
+      hairs.moveTo(x0+1.08*across,y0+1.04*kick)
+      hairs.lineTo(x0+1.15*across,y0+1.10*kick)
+     }
+    }
    }
   }
   c.save();c.translate(901,664);c.rotate(.642)
   c.lineCap='round';c.lineJoin='round'
-  c.globalAlpha=k*.64;c.strokeStyle='#76adff91';c.lineWidth=.78;c.stroke(back)
-  c.globalAlpha=k*.31;c.strokeStyle='#4ba8ff56';c.lineWidth=2.87;c.stroke(near);c.stroke(hot)
-  c.globalAlpha=k*.54;c.strokeStyle='#8ed4fff0';c.lineWidth=.91;c.stroke(near)
-  c.globalAlpha=k*.86;c.strokeStyle='#bfeffff0';c.lineWidth=1.12;c.stroke(hot)
-  c.globalAlpha=k*.38;c.strokeStyle='#6fc3fcd0';c.lineWidth=.8;c.stroke(dim)
-  c.globalAlpha=k*.51;c.strokeStyle='#7cb8fd96';c.lineWidth=.72;c.stroke(farForks)
-  c.globalAlpha=k*.73;c.strokeStyle='#b6ebffdf';c.lineWidth=.92;c.stroke(forks)
-  c.globalAlpha=k*.40;c.strokeStyle='#86c8ffad';c.lineWidth=.69;c.stroke(residual)
-  c.globalAlpha=k*.56;c.strokeStyle='#a2ddffce';c.lineWidth=.7;c.stroke(hairs)
+  c.globalAlpha=k*.50;c.strokeStyle='#74b4fc9c';c.lineWidth=.72;c.stroke(far)
+  c.globalAlpha=k*.29;c.strokeStyle='#429bff48';c.lineWidth=2.45;c.stroke(front)
+  c.globalAlpha=k*.59;c.strokeStyle='#a5ddffee';c.lineWidth=.91;c.stroke(front)
+  c.globalAlpha=k*.34;c.strokeStyle='#79c3f9bd';c.lineWidth=.73;c.stroke(quiet)
+  c.globalAlpha=k*.84;c.strokeStyle='#c0ebfff1';c.lineWidth=1.12+.14*smooth01((k-.58)/.39);c.stroke(hot)
+  c.globalAlpha=k*.60;c.strokeStyle='#a2dfffd5';c.lineWidth=.80;c.stroke(forks)
+  c.globalAlpha=k*.50;c.strokeStyle='#b0e3ffd3';c.lineWidth=.65;c.stroke(hairs)
   c.restore()
  }
  function draw(t){
