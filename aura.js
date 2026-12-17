@@ -70,39 +70,46 @@
    c.restore()
   }
  }
- function branch(x,y,X,Y,j,n,seed){
-  if(!n){c.lineTo(X,Y);return}
-  const a=(x+X)/2+j*sin(seed*71.3),b=(y+Y)/2+j*cos(seed*42.37)
-  branch(x,y,a,b,j*.56,n-1,seed*2+1);branch(a,b,X,Y,j*.56,n-1,seed*2+2)
- }
- function glow(x,y,r,alpha){
-  const g=c.createRadialGradient(x,y,0,x,y,r)
-  g.addColorStop(0,'#a5edff');g.addColorStop(.22,'#168affaa');g.addColorStop(1,'#003eff00')
-  c.globalAlpha=alpha;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
- }
  function lightning(t){
   const a=(t+1570)%2000
-  if(a>660)return
-  const k=Math.min(1,a/65)*Math.pow(1-a/660,1.6),seed=Math.floor(t/99)
+  if(a>=740)return
+  const ease=x=>x*x*(3-2*x)
+  const k=ease(Math.min(1,a/110))*(1-ease(Math.max(0,(a-180)/560)))
+  if(k<.005)return
+  const L=282, reach=L*(.32+.68*ease(Math.min(1,a/155)))
+  const step=Math.max(2,reach/105), turn=a*.005, tc=Math.PI*2
+  const back=new Path2D(),front=new Path2D(),echo=new Path2D()
+  // Screen projection of a helix around the sword. Break the far-side
+  // trace against the silhouette so it disappears *behind* the blade.
+  for(let strand=0;strand<2;strand++){
+   let prevX=0,prevY=0,prev=null
+   const start=strand?reach*.29:2, end=strand?reach*.83:reach
+   for(let s=start;s<=end+.2;s+=step){
+    const u=s/L, phi=tc*(4.05*u+.1*u*u)+turn+(strand?Math.PI*.62:0)
+    const z=cos(phi), envelope=Math.min(1,s/18,(L-s+4)/27)
+    const rad=(13.4+2.6*sin(u*3.8)-6*u+1.4*sin(phi*2.9+t*.009))*envelope
+    const axis=-4.1*u-1.4*sin(Math.PI*u)
+    const jitter=.83*sin(s*1.19+t*.012)+.47*sin(s*2.41-t*.011)
+    const x=Math.max(1,Math.min(L,s+4.1*z*envelope))
+    const y=axis+sin(phi)*rad+jitter
+    const far=z<-.09
+    const path=far?(Math.abs(y-axis)>6.4-2.2*u?back:null):(strand?echo:front)
+    if(path){if(path===prev){path.lineTo(x,y)}else{path.moveTo(prev?prevX:x,prev?prevY:y);path.lineTo(x,y)}}
+    prev=path;prevX=x;prevY=y
+   }
+  }
   c.save();c.translate(901,664);c.rotate(.642)
-  c.scale(1,1.05)
-  glow(0,0,64,k*.4);glow(174,0,78,k*.24)
-  const length=282*Math.min(1,a/112)
-  glow(length,2,39,k*.71)
-  for(let i=0;i<4;i++){
-   const x=i===0?0:Math.min(length,i*75-31)
-   if(i&&x>=length)continue
-   c.beginPath();c.moveTo(x,0)
-   if(!i)branch(0,0,length,3,7,5,seed)
-   else{
-    const y=(i%2?-1:1)*(13+7*sin(seed+i))
-    branch(x,0,x+21,y,6,3,seed+i)
-    branch(x+21,y,x+38,y*.35,4,2,seed+i+5)
-   }
-   c.globalAlpha=k*(i?.72:1)
-   for(const [w,col] of [[8,'#236bff47'],[3,'#449fffab'],[1.15,'#ccf6ff']]){
-    c.lineWidth=w*(i?.67:1);c.strokeStyle=col;c.stroke()
-   }
+  c.lineCap='round';c.lineJoin='round'
+  c.globalAlpha=k*.52;c.strokeStyle='#609dff80';c.lineWidth=.86;c.stroke(back)
+  c.globalAlpha=k*.46;c.strokeStyle='#43aaff52';c.lineWidth=3.15;c.stroke(front)
+  c.globalAlpha=k*.86;c.strokeStyle='#a9e6fff2';c.lineWidth=1.12;c.stroke(front)
+  c.globalAlpha=k*.42;c.strokeStyle='#85ceffb9';c.lineWidth=.74;c.stroke(echo)
+  // Two close, transient glints sell the transfer of charge without a wash.
+  for(let i=0;i<2;i++){
+   const u=Math.min(.98,reach/L)*(.31+i*.58),p=tc*(4.05*u+.1*u*u)+turn
+   if(cos(p)<0)continue
+   const x=u*L+4.1*cos(p),y=-4.1*u-1.4*sin(Math.PI*u)+sin(p)*(13.4+2.6*sin(u*3.8)-6*u)
+   c.globalAlpha=k*.45;c.fillStyle='#daf3ff';c.beginPath();c.arc(x,y,1,0,tc);c.fill()
   }
   c.restore()
  }
