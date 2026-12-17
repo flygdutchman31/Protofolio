@@ -8,7 +8,7 @@
   overflow: hidden;
   overflow: clip;
   color: var(--ivory);
-  background: radial-gradient(ellipse 68% 26% at 0 65%,#153354,transparent), var(--night);
+  background: radial-gradient(ellipse 68% 22% at 0 59%,#153354,transparent), var(--night);
 }
 .details > :is(article,footer) {
   position: relative;
@@ -183,8 +183,14 @@
   object-position: center;
   pointer-events: none;
 }
-#contact .panorama {z-index: -2}
+#contact .panorama {
+  z-index: -2;
+  -webkit-mask-image:linear-gradient(transparent,#000 15%);
+  mask-image:linear-gradient(transparent,#000 15%);
+}
 #contact::after {
+  -webkit-mask-image:linear-gradient(transparent,#000 12%);
+  mask-image:linear-gradient(transparent,#000 12%);
   background: linear-gradient(to bottom,var(--night),#091626ee 11%,#091626a8 25%,#09162624 48%,transparent 60%,#091626bb 77%,#091626f5 92%,var(--night));
 }
 #contact h2 {

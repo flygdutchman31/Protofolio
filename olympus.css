@@ -34,6 +34,7 @@ body {background:var(--night);color:var(--ivory)}
 .hero .scene::after {
   background:
     linear-gradient(0deg,var(--night),transparent 13%),
+    radial-gradient(ellipse 29% 43% at 21% 55%,#041225b0 0%,#04122591 52%,transparent 100%),
     linear-gradient(90deg,#04132580,#06182e52 32%,transparent 50%),
     linear-gradient(180deg,#081c3580,transparent 18%)
 }
@@ -77,7 +78,7 @@ body {background:var(--night);color:var(--ivory)}
 }
 .hero #role {
   font-size:min(9.15vw,15svh,166px);
-  filter:drop-shadow(0 3px 9px #04132761)
+  filter:drop-shadow(0 3px 8px #04132794)
 }
 .hero #role em {color:#f9da9f}
 .hero .tag {
@@ -112,6 +113,14 @@ body {background:var(--night);color:var(--ivory)}
 .hero .jump:hover,.hero .jump svg {color:var(--gold)}
 .hero.offscreen h1 span {animation-play-state:paused}
 
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:6/5) {
+  .hero .scene {background:linear-gradient(#102a45,var(--night) 83%)}
+  .hero .scene picture {margin-top:8svh}
+  .hero .scene img {
+    -webkit-mask-image:linear-gradient(transparent,#000 10%);
+    mask-image:linear-gradient(transparent,#000 10%)
+  }
+}
 /* Keep the temple and all three faces within the frame on square or ultrawide displays. */
 @media (max-aspect-ratio: 100/63) {
   .hero .scene picture {
@@ -183,8 +192,8 @@ body {background:var(--night);color:var(--ivory)}
   }
   .hero .wordmark {width:clamp(100px,33vw,200px)}
   .hero .scene {height:100%;background:var(--night)}
-  .hero .scene picture {height:var(--picture-h);mask-image:none;-webkit-mask-image:none}
-  .hero .scene img {object-position:50% 12%}
+  .hero .scene picture {height:var(--picture-h);margin-top:0;mask-image:none;-webkit-mask-image:none}
+  .hero .scene img {object-position:50% 12%;mask-image:none;-webkit-mask-image:none}
   .hero .scene::after {
     height:var(--picture-h);
     background:linear-gradient(180deg,#07162cc9,transparent 20% 53%,#09162626 66%,#091626b8 82%,var(--night) 99.9%)
