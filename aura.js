@@ -70,47 +70,120 @@
    c.restore()
   }
  }
+ // Each charge has different coil spacing and static micro-kinks. Holding its
+ // seed through the pulse keeps it electrical without fast random flashing.
+ let yamatoCharge=-1,yamatoPoints=[],yamatoTwigs=[]
+ const clamp01=x=>Math.max(0,Math.min(1,x))
+ const smooth01=x=>clamp01(x)**2*(3-2*clamp01(x))
+ const rand=(seed,i)=>{const n=sin(seed*19.317+i*67.293+3.13)*43758.5453123;return n-Math.floor(n)}
+ const signed=(seed,i)=>rand(seed,i)*2-1
+ function sparkPlan(seed){
+  const span=282,tau=Math.PI*2,offset=tau*rand(seed,1)
+  const pitch=[0,.184+.034*signed(seed,4),.414+.058*signed(seed,8),.636+.035*signed(seed,12),.87+.038*signed(seed,16),1]
+  const points=[]
+  let i=0,ring=0
+  for(let s=1.5;s<span;s+=2.1+2.45*rand(seed,100+i),i++){
+   const u=s/span
+   while(ring<pitch.length-2&&u>pitch[ring+1])ring++
+   const f=(u-pitch[ring])/(pitch[ring+1]-pitch[ring])
+   const theta=offset+tau*(ring+f)+.21*sin(u*36+offset)+.15*signed(seed,22+ring)
+   const taper=Math.min(1,s/16,(span-s+2)/19)
+   const radius=(12.4+2.8*sin(4.6*u+.4)-6.7*u+1.3*signed(seed,57+ring))*taper
+   const bend=(1.47*sin(s*.257+offset)+.91*signed(seed,200+i)+.57*signed(seed,600+i))*taper
+   points.push({s,u,theta,radius,bend})
+  }
+  yamatoPoints=points
+  yamatoTwigs=[.105,.244,.376,.532,.676,.823,.931].map((u,j)=>{
+   let at=1,best=2
+   const desired=u+.030*signed(seed,j+39),behind=(j===1||j===5)
+   for(let n=2;n<points.length-2;n++){
+    const p=points[n],z=cos(p.theta)
+    if((behind?z>-.18:z<.19)||Math.abs(sin(p.theta))<(behind?.69:.30))continue
+    const cost=Math.abs(p.u-desired)
+    if(cost<best){best=cost;at=n}
+   }
+   return {index:at,behind,j,run:10+10*rand(seed,j+15),
+    spill:4.5+6*rand(seed,j+5),kink:signed(seed,j+78),
+    kink2:signed(seed,j+83),on:[.082,.173,.128,.206,.178,.235,.248][j]+.018*rand(seed,j+25)}
+  })
+ }
  function lightning(t){
-  const a=(t+1570)%2000
-  if(a>=740)return
-  const ease=x=>x*x*(3-2*x)
-  const k=ease(Math.min(1,a/110))*(1-ease(Math.max(0,(a-180)/560)))
+  const span=282,cycle=t+1570,a=cycle%2000
+  if(a>=675)return
+  const seed=Math.floor(cycle/2000)
+  if(seed!==yamatoCharge){yamatoCharge=seed;sparkPlan(seed)}
+  const progress=a/675, attack=smooth01(a/67)
+  const decay=(1-smooth01((a-118)/557))**1.27
+  const k=attack*decay
   if(k<.005)return
-  const L=282, reach=L*(.32+.68*ease(Math.min(1,a/155)))
-  const step=Math.max(2,reach/105), turn=a*.005, tc=Math.PI*2
-  const back=new Path2D(),front=new Path2D(),echo=new Path2D()
-  // Screen projection of a helix around the sword. Break the far-side
-  // trace against the silhouette so it disappears *behind* the blade.
-  for(let strand=0;strand<2;strand++){
-   let prevX=0,prevY=0,prev=null
-   const start=strand?reach*.29:2, end=strand?reach*.83:reach
-   for(let s=start;s<=end+.2;s+=step){
-    const u=s/L, phi=tc*(4.05*u+.1*u*u)+turn+(strand?Math.PI*.62:0)
-    const z=cos(phi), envelope=Math.min(1,s/18,(L-s+4)/27)
-    const rad=(13.4+2.6*sin(u*3.8)-6*u+1.4*sin(phi*2.9+t*.009))*envelope
-    const axis=-4.1*u-1.4*sin(Math.PI*u)
-    const jitter=.83*sin(s*1.19+t*.012)+.47*sin(s*2.41-t*.011)
-    const x=Math.max(1,Math.min(L,s+4.1*z*envelope))
-    const y=axis+sin(phi)*rad+jitter
-    const far=z<-.09
-    const path=far?(Math.abs(y-axis)>6.4-2.2*u?back:null):(strand?echo:front)
-    if(path){if(path===prev){path.lineTo(x,y)}else{path.moveTo(prev?prevX:x,prev?prevY:y);path.lineTo(x,y)}}
-    prev=path;prevX=x;prevY=y
+  const reach=span*(.24+.76*smooth01(a/145))
+  const back=new Path2D(),dim=new Path2D(),near=new Path2D(),hot=new Path2D()
+  const forks=new Path2D(),farForks=new Path2D(),hairs=new Path2D(),residual=new Path2D()
+  const phase=.36*smooth01(a/486)-.14
+  const projected=[]
+  let oldX=0,oldY=0,old=null
+  for(const p of yamatoPoints){
+   if(p.s>reach+1)break
+   const phi=p.theta+phase,z=cos(phi)
+   const x=Math.max(1,Math.min(span,p.s+5.4*sin(phi+.69)*p.radius/14))
+   const axis=-4.1*p.u-1.4*sin(Math.PI*p.u),y=axis+p.radius*sin(phi)+p.bend
+   const outside=Math.abs(y-axis)>7.8-3.9*p.u+.65*sin(47*p.u)
+   const flow=.58+.25*sin(p.s*.074-a*.018)+.12*sin(p.s*.29+seed)
+   const path=z<-.14?(outside?back:null):flow>.62&&z>.12?hot:flow>.39?near:dim
+   if(path){
+    if(old!==path){if(old)path.moveTo(oldX,oldY);else path.moveTo(x,y)}
+    path.lineTo(x,y)
+   }
+   projected.push({x,y,z,axis,rad:p.radius})
+   oldX=x;oldY=y;old=path
+  }
+  for(const b of yamatoTwigs){
+   const p=projected[b.index],v=p&&p.y-p.axis,age=(progress-b.on)/(b.behind?.36:.43)
+   if(!p||Math.abs(v)<(b.behind?5.2:1.75)||age<=0||age>=1||(!b.behind&&p.z<-.06))continue
+   const travel=.43+.57*smooth01(age/.26)
+   const sy=Math.sign(v),sx=b.kink<-.15?-1:1
+   const run=sx*b.run*travel*(b.behind?.82:1)
+   // Jagged local leaders split in two. Keep the outer edge close to the
+   // blade and show the rear fork only once it has cleared the silhouette.
+   const kick=sy*b.spill*travel
+   const x=p.x, y=p.y
+   const x1=x+.27*run, y1=y+(.49+b.kink*.08)*kick
+   const x2=x+.43*run, y2=y+(.22+b.kink2*.12)*kick
+   const x3=x+.68*run, y3=y+(.78-b.kink*.09)*kick
+   const x4=x+.78*run, y4=y+(.67+b.kink2*.11)*kick
+   const x5=x+run, y5=y+(1.04+b.kink*.14)*kick
+   const arm=b.behind?farForks:age<.65?forks:residual
+   arm.moveTo(x,y);arm.lineTo(x1,y1);arm.lineTo(x2,y2);arm.lineTo(x3,y3)
+   arm.lineTo(x4,y4);arm.lineTo(x5,y5)
+
+   if(!b.behind&&age>.08&&age<.81){
+    const f=smooth01((age-.08)/.2),side=.97+b.kink*.27
+    hairs.moveTo(x1,y1)
+    hairs.lineTo(x1+.05*run*f,y1+.57*kick*f)
+    hairs.lineTo(x1-.12*run*f,y1+.71*kick*f)
+    hairs.lineTo(x1+(.19+b.kink2*.1)*run*f,y1+side*kick*f)
+    if(age>.24&&age<.59){
+     // A short detached tip, not a fresh flash or a wandering particle.
+     hairs.moveTo(x5+.10*run,y5+.10*kick)
+     hairs.lineTo(x5+.16*run,y5+.18*kick)
+    }
+   }else if(b.behind&&age<.62){
+    farForks.moveTo(x3,y3)
+    farForks.lineTo(x3+.04*run,y3+.38*kick)
+    farForks.lineTo(x3-.13*run,y3+.65*kick)
    }
   }
   c.save();c.translate(901,664);c.rotate(.642)
   c.lineCap='round';c.lineJoin='round'
-  c.globalAlpha=k*.52;c.strokeStyle='#609dff80';c.lineWidth=.86;c.stroke(back)
-  c.globalAlpha=k*.46;c.strokeStyle='#43aaff52';c.lineWidth=3.15;c.stroke(front)
-  c.globalAlpha=k*.86;c.strokeStyle='#a9e6fff2';c.lineWidth=1.12;c.stroke(front)
-  c.globalAlpha=k*.42;c.strokeStyle='#85ceffb9';c.lineWidth=.74;c.stroke(echo)
-  // Two close, transient glints sell the transfer of charge without a wash.
-  for(let i=0;i<2;i++){
-   const u=Math.min(.98,reach/L)*(.31+i*.58),p=tc*(4.05*u+.1*u*u)+turn
-   if(cos(p)<0)continue
-   const x=u*L+4.1*cos(p),y=-4.1*u-1.4*sin(Math.PI*u)+sin(p)*(13.4+2.6*sin(u*3.8)-6*u)
-   c.globalAlpha=k*.45;c.fillStyle='#daf3ff';c.beginPath();c.arc(x,y,1,0,tc);c.fill()
-  }
+  c.globalAlpha=k*.64;c.strokeStyle='#76adff91';c.lineWidth=.78;c.stroke(back)
+  c.globalAlpha=k*.31;c.strokeStyle='#4ba8ff56';c.lineWidth=2.87;c.stroke(near);c.stroke(hot)
+  c.globalAlpha=k*.54;c.strokeStyle='#8ed4fff0';c.lineWidth=.91;c.stroke(near)
+  c.globalAlpha=k*.86;c.strokeStyle='#bfeffff0';c.lineWidth=1.12;c.stroke(hot)
+  c.globalAlpha=k*.38;c.strokeStyle='#6fc3fcd0';c.lineWidth=.8;c.stroke(dim)
+  c.globalAlpha=k*.51;c.strokeStyle='#7cb8fd96';c.lineWidth=.72;c.stroke(farForks)
+  c.globalAlpha=k*.73;c.strokeStyle='#b6ebffdf';c.lineWidth=.92;c.stroke(forks)
+  c.globalAlpha=k*.40;c.strokeStyle='#86c8ffad';c.lineWidth=.69;c.stroke(residual)
+  c.globalAlpha=k*.56;c.strokeStyle='#a2ddffce';c.lineWidth=.7;c.stroke(hairs)
   c.restore()
  }
  function draw(t){
