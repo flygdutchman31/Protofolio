@@ -47,3 +47,27 @@
 
 @media(min-aspect-ratio:2/1){.night .art{object-position:50% 48%}}
 @media(prefers-reduced-motion:reduce){.hint,#slashes{display:none!important}}
+:root{--night:#030916;--gold:#9ddaff;--ivory:#f3f9ff;--metal:linear-gradient(120deg,#91ccff,#e2f8ff)}
+::selection{background:#a4deff}
+.details,#profile,.details .vision{--rule:1px solid #98ceff38;--ink:#edf7ff;--bronze:#a8deff;--stone:#030916}
+.details{background:var(--night);filter:none}
+#profile:before,#projects:before,.profile-quote:before,.profile-quote:after,#contact .end:before{display:none}
+.details article::after,#profile::after,.details .vision::after{
+ background:linear-gradient(180deg,#030916,transparent 24% 72%,#030916),linear-gradient(90deg,#03132c88,#030916df 38% 68%,#03132c88),url(rift.webp) center/cover;
+ border:none}
+.details .vision::after,#books::after{background:radial-gradient(ellipse at 60% 40%,#102c50,transparent 69%)}
+.details article+article,#contact{border-top:var(--rule)}
+.details .vision:before,#books:before{background:#e1faff;box-shadow:0 0 16px #549bff,0 0 4px #83eaff;width:6px;height:6px}
+:is(#profile,.vision) :is(.intro,li){color:#d6e7f7}
+:is(#profile,.vision) li::before{border-color:#a7e3ff;background:#65caff}
+#profile .portrait{border-radius:3px;box-shadow:0 12px 60px #0f519954;border:1px solid #92d8ff70;clip-path:polygon(0 9%,13% 0,100% 0,100% 91%,87% 100%,0 100%)}
+#profile .portrait:after{background:linear-gradient(transparent 64%,#041433af);box-shadow:inset 0 0 40px #082c5960}
+.profile-quote{padding:0;font-style:italic;color:#bcdeff}
+#projects img{box-shadow:0 0 16px #258dff44}
+#projects a.join,#reader .pager button{background:#0d2842;border:1px solid #8ccfff99;color:#eff9ff;box-shadow:none}
+#projects a.join:hover,#reader .pager button:enabled:hover{background:#174064}
+#contact .end,#contact .email{border-color:#9ed9ff44}
+#contact:after{background:linear-gradient(#030916 0%,#030916aa 28%,transparent 66%,#030916 100%)}
+#reader .paper,#reader .turning .paper:last-child{background:linear-gradient(115deg,#e9f5ff,#c0d8ef);color:#0e203b}
+#reader .paper:after{background:#518bc2}
+@media(max-width:760px){.details article::after,#profile::after{background-position:25% center}.details .vision::after{background-position:center}#contact .panorama{object-position:75% center}}
