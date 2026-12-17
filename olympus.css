@@ -1,0 +1,246 @@
+/* The western terrace. The figures live in the eastern half of the wide plate. */
+:root {
+  --night: #091626;
+  --gold: #e6c384;
+  --ivory: #fcf6e8;
+  --metal: linear-gradient(110deg,#d9ac65,#fff0c5 48%,#dbb377);
+}
+body {background:var(--night);color:var(--ivory)}
+::selection {background:#ffdf9f;color:var(--night)}
+:focus-visible {outline-color:var(--gold)}
+.hero {
+  --inset: max(5vw,env(safe-area-inset-left));
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  padding:clamp(20px,4.3svh,58px) var(--inset) 0;
+  background:var(--night)
+}
+.hero::before {display:none}
+.hero .scene {
+  height:100%;
+  background:linear-gradient(155deg,#122d48,var(--night) 82%);
+  pointer-events:none
+}
+.hero .scene picture {
+  position:absolute;
+  right:0;
+  top:0;
+  height:min(100%,63vw);
+  width:100%
+}
+.hero .scene img {object-position:right top}
+.hero .scene::after {
+  background:
+    linear-gradient(0deg,var(--night),transparent 13%),
+    linear-gradient(90deg,#04132580,#06182e52 32%,transparent 50%),
+    linear-gradient(180deg,#081c3580,transparent 18%)
+}
+.hero header {
+  justify-content:flex-start;
+  gap:clamp(36px,5vw,98px);
+  align-self:start;
+  z-index:1
+}
+.hero .wordmark {width:clamp(140px,15vw,204px)}
+.hero header .brand {filter:drop-shadow(0 2px 4px #06122070)}
+.hero nav {display:flex;gap:clamp(21px,2.35vw,48px);align-items:center}
+.hero nav a,.hero nav .books-link:hover {
+  min-height:44px;
+  padding:0;
+  background:none;
+  color:var(--ivory);
+  border:0;
+  border-radius:0;
+  letter-spacing:.16em;
+  gap:6px;
+  text-shadow:0 1px 5px #091626
+}
+.hero nav a:hover,.hero nav .books-link:hover {color:#ffdb92}
+.hero .books-link svg {color:var(--gold)}
+.hero section {
+  width:36vw;
+  display:block;
+  margin:0;
+  text-align:center;
+  padding:2.5svh 0 8svh;
+  justify-self:start
+}
+.hero section>div {display:flex;align-items:center;flex-direction:column}
+.anthemion {
+  display:block;
+  width:clamp(120px,12vw,205px);
+  height:auto;
+  color:var(--gold);
+  margin-bottom:clamp(10px,2.1svh,28px)
+}
+.hero #role {
+  font-size:min(9.15vw,15svh,166px);
+  filter:drop-shadow(0 3px 9px #04132761)
+}
+.hero #role em {color:#f9da9f}
+.hero .tag {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ivory);
+  font-size:clamp(11px,1vw,16px);
+  letter-spacing:.24em;
+  gap:1.2em;
+  text-shadow:0 1px 4px var(--night);
+  margin:clamp(18px,3.6svh,42px) 0 clamp(22px,4.4svh,52px)
+}
+.hero .tag::before,.hero .tag::after {
+  content:"";
+  width:clamp(25px,4vw,78px);
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold))
+}
+.hero .tag::after {transform:scaleX(-1)}
+.hero .actions {justify-content:center;gap:clamp(19px,2.4vw,46px)}
+.hero .actions a:first-child {
+  border-radius:2px;
+  border:1px solid #efc37c;
+  background:var(--metal);
+  color:var(--night);
+  box-shadow:inset 0 0 0 2px #f4d698,inset 0 0 0 3px #986e3380,0 6px 24px #07162740
+}
+.hero .actions a:first-child:hover {background:var(--ivory)}
+.hero .jump {color:var(--ivory);text-shadow:0 1px 5px #0008}
+.hero .jump span:first-child {border-bottom-color:#e6c384b0}
+.hero .jump:hover,.hero .jump svg {color:var(--gold)}
+.hero.offscreen h1 span {animation-play-state:paused}
+
+/* Keep the temple and all three faces within the frame on square or ultrawide displays. */
+@media (max-aspect-ratio: 100/63) {
+  .hero .scene picture {
+    top:0;
+    height:63vw;
+    -webkit-mask-image:linear-gradient(#000 76%,transparent);
+    mask-image:linear-gradient(#000 76%,transparent)
+  }
+  .hero section {padding-top:clamp(2svh,calc(55svh - 33vw),14svh);padding-bottom:4svh}
+}
+@media (min-aspect-ratio: 19/10) {
+  .hero .scene picture {
+    width:min(100%,191svh);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 23%);
+    mask-image:linear-gradient(90deg,transparent,#000 23%)
+  }
+  .hero .scene {background:linear-gradient(165deg,#122f4a,#071626)}
+}
+@media (max-width:990px) {
+  .hero .actions a {font-size:11px;letter-spacing:.08em;gap:8px}
+  .hero .actions a:first-child {padding:14px 16px}
+  .hero .actions {gap:16px}
+  .hero nav {gap:16px}
+  .hero nav a {font-size:10px}
+  .hero header {gap:3.2vw}
+}
+@media (max-width:760px) {
+  .hero header nav a:not(.books-link) {display:none}
+  .hero .tag {font-size:11px;letter-spacing:.16em;gap:.7em}
+  .hero .tag::before,.hero .tag::after {width:3vw}
+}
+@media (orientation:landscape) and (max-width:760px) {
+  .hero section {width:41vw}
+  .hero .actions {gap:12px}
+  .hero .actions a {font-size:10px;letter-spacing:.06em;gap:6px}
+  .hero .actions a:first-child {padding:12px 13px}
+  .hero .wordmark {width:21vw}
+  .hero .brand .crest {width:34px}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .hero {padding-top:clamp(6px,2.6svh,14px)}
+  .hero section {padding:10px 0 5svh}
+  .hero .anthemion {width:96px;margin-bottom:6px}
+  .hero .tag {margin:12px 0 15px}
+  .hero .actions a {min-height:44px;padding-block:10px}
+  .hero header .brand .crest {width:34px}
+  .hero .wordmark {width:clamp(105px,17vw,150px)}
+}
+@media (orientation:landscape) and (max-width:550px) {
+  .hero .actions {gap:6px}
+  .hero .actions a:first-child {padding-inline:9px}
+  .hero .actions a span[aria-hidden],.hero .tag::before,.hero .tag::after {display:none}
+}
+@media (orientation:landscape) and (max-height:315px) {
+  .hero .anthemion {display:none}
+}
+
+/* The alternate plate has sky above the crest and the group centered. */
+@media (max-aspect-ratio:1/1) {
+  .hero {
+    --picture-h:min(145vw,73svh);
+    padding:0 5.5vw max(5svh,env(safe-area-inset-bottom));
+    grid-template-rows:minmax(calc(var(--picture-h) * .84),1fr) auto;
+    background:var(--night)
+  }
+  .hero header {
+    justify-content:space-between;
+    margin-top:max(clamp(11px,2.5svh,32px),env(safe-area-inset-top))
+  }
+  .hero .wordmark {width:clamp(100px,33vw,200px)}
+  .hero .scene {height:100%;background:var(--night)}
+  .hero .scene picture {height:var(--picture-h);mask-image:none;-webkit-mask-image:none}
+  .hero .scene img {object-position:50% 12%}
+  .hero .scene::after {
+    height:var(--picture-h);
+    background:linear-gradient(180deg,#07162cc9,transparent 20% 53%,#09162626 66%,#091626b8 82%,var(--night) 99.9%)
+  }
+  .hero section {width:100%;margin:0;padding:0}
+  .hero .anthemion {width:clamp(110px,24vw,160px);margin:0 auto 1.1svh}
+  .hero #role {font-size:min(16.2vw,9.2svh,116px)}
+  .hero .tag {margin:2.2svh 0 2.9svh;font-size:clamp(11px,2vw,15px);gap:1em;letter-spacing:.22em}
+  .hero .tag::before,.hero .tag::after {width:clamp(25px,10vw,90px)}
+  .hero .actions {gap:clamp(22px,6vw,52px)}
+}
+@media (max-aspect-ratio:1/1) and (max-height:740px) {
+  .hero {padding-bottom:max(3svh,env(safe-area-inset-bottom))}
+  .hero .anthemion {display:none}
+  .hero .tag {margin:2svh 0 2.6svh}
+  .hero .actions a {min-height:44px;padding-block:10px}
+}
+@media (max-aspect-ratio:1/1) and (max-height:580px) {
+  .hero {--picture-h:68svh}
+  .hero #role {font-size:min(15.5vw,8.5svh)}
+  .hero .tag {margin:10px 0 14px}
+}
+@media (max-width:360px) {
+  .hero .actions {gap:12px}
+  .hero .actions a {font-size:10px}
+  .hero .tag {letter-spacing:.15em}
+  .hero .tag::before,.hero .tag::after {width:6vw}
+}
+
+/* Individual points of light travel on the breeze. No canvas or scroll handler. */
+.motes {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .motes {display:block;position:absolute;inset:0;pointer-events:none}
+  .motes i {
+    display:block;position:absolute;left:var(--x);top:var(--y);
+    width:3px;height:3px;border-radius:50%;
+    background:#fff4c9;box-shadow:0 0 6px 1px #ffcb76c9;
+    opacity:0;animation:breeze var(--period,12s) ease-in-out var(--phase) infinite
+  }
+  .motes i:nth-child(1) {--x:4%;--y:32%;--phase:-1s}
+  .motes i:nth-child(2) {--x:27%;--y:21%;--phase:-8s;--period:15s}
+  .motes i:nth-child(3) {--x:40%;--y:67%;--phase:-6s;--period:10s}
+  .motes i:nth-child(4) {--x:18%;--y:84%;--phase:-5s;--period:14s}
+  .motes i:nth-child(5) {--x:66%;--y:62%;--phase:-9s;--period:11s}
+  .motes i:nth-child(6) {--x:59%;--y:89%;--phase:-4s;--period:13s}
+  .motes i:nth-child(7) {--x:87%;--y:72%;--phase:-2s;--period:16s}
+  .motes i:nth-child(8) {--x:47%;--y:35%;--phase:-7s}
+  .hero.offscreen .motes i {animation-play-state:paused}
+  @keyframes breeze {
+    0% {transform:translate(0,0);opacity:0}
+    40% {opacity:.85}
+    65% {transform:translate(3.5vw,-5svh);opacity:.32}
+    100% {transform:translate(7vw,-13svh);opacity:0}
+  }
+}
+@media (forced-colors:active) {
+  .hero #role span {background:none;color:CanvasText}
+  .hero .actions a:first-child {border:1px solid ButtonText}
+}

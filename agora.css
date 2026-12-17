@@ -1,0 +1,235 @@
+/* The galleries share a gold meander and an inset reading column. */
+.details {
+  --ink: #17283b;
+  --bronze: #805222;
+  --stone: #f6efdf;
+  --rule: 1px solid #e6c38450;
+  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'%3E%3Cpath d='M0 14H21V2H5V10H13V6H9M17 6V14M25 14V2H32M0 2H1V14M29 6V14H32' stroke='%23deb978' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  overflow: hidden;
+  overflow: clip;
+  color: var(--ivory);
+  background: radial-gradient(ellipse 68% 26% at 0 65%,#153354,transparent), var(--night);
+}
+.details > :is(article,footer) {
+  position: relative;
+  isolation: isolate;
+  max-width: 1220px;
+  border: 0;
+}
+.details article {padding-block: clamp(72px,8vw,124px)}
+.details article::after, #contact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  pointer-events: none;
+}
+#profile::before, #projects::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  height: 24px;
+  border-block: 1px solid #d5aa65;
+  background: var(--night) var(--meander) center / 28px 14px repeat-x;
+  box-shadow: 0 2px 0 var(--night), 0 3px 0 #b88a4f;
+}
+.details .label, .details h3 {
+  color: var(--gold);
+  font-size: clamp(11px,.85vw,13px);
+  letter-spacing: .18em;
+}
+.details .label::after, :is(#books,#contact) .label::before {
+  content: "";
+  width: clamp(40px,5vw,78px);
+  height: 1px;
+  background: linear-gradient(90deg,currentColor,transparent);
+}
+:is(#books,#contact) .label {justify-content: center}
+:is(#books,#contact) .label::before {transform: scaleX(-1)}
+.details :is(h2 em,a:hover) {color: var(--gold)}
+.details :is(.intro,li), #projects .summary {color: #d8e0e9}
+.details :is(.intro,.summary) {line-height: 1.7}
+.details :focus-visible, #reader :focus-visible {outline: 2px solid var(--gold);outline-offset: 5px}
+
+/* Pale stone, fine veins and a bronze arch. */
+#profile, .details .vision {
+  --rule: 1px solid #90653242;
+  color: var(--ink);
+}
+#profile::after, .details .vision::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='910' height='630' viewBox='0 0 910 630'%3E%3Cg fill='none' stroke='%23bfa78a' opacity='.14'%3E%3Cpath d='M0 182L34 180 201 124 244 121 276 91 297 90 370 34 441 0M297 90L360 60 422 50 457 23 515 0M910 182L853 190 760 266 730 266 607 341 505 380 468 443 446 450 411 539 441 630M468 443L411 480 342 503 285 560 141 614 114 630M114 0L0 79M515 630L513 602 570 529 616 499 689 399 758 363 809 260 910 79'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(110deg,#e6d9be66,transparent 23% 76%,#e6d9be66),
+    radial-gradient(ellipse at center,#fffaf0,transparent 75%),var(--stone);
+}
+#profile {padding-top: clamp(94px,10vw,164px)}
+#profile :is(h2 em,h3,.label), .details .vision :is(.label,h2) {color: var(--bronze)}
+:is(#profile,.vision) :is(.intro,li) {color: #36404a}
+:is(#profile,.vision) li::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  transform: translateY(-3px) rotate(45deg);
+  border: 1px solid #966326;
+  background: #c29858;
+  flex: none;
+}
+#profile .portrait {
+  justify-self: center;
+  width: min(93%,445px);
+  aspect-ratio: 4/5;
+  border-radius: 50% 50% 2px 2px / 40% 40% 2px 2px;
+  border: 2px solid #b88c4c;
+  background: radial-gradient(ellipse at 50% 36%,#586375,#172c45 72%);
+  box-shadow: 0 0 0 4px var(--stone),0 0 0 5px #a57739,0 0 0 10px var(--stone),0 0 0 11px #b1864d70,0 22px 44px #58391724;
+}
+#profile .portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(transparent 72%,#0d182738);
+  box-shadow: inset 0 0 25px #05142338;
+}
+.profile-quote {
+  --branch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 108'%3E%3Cpath d='M55 105Q-13 70 35 9' stroke='%23a87939' fill='none' stroke-width='1.5'/%3E%3Cpath fill='%23a87939' d='M28 19Q27 8 44 1Q41 13 28 19M21 32Q10 17 20 7Q24 19 21 32M20 35Q26 19 43 20Q35 31 20 35M16 52Q3 42 6 26Q17 35 16 52M16 53Q19 37 36 33Q31 47 16 53M19 69Q3 65 1 47Q13 54 19 69M20 70Q15 56 32 49Q29 63 20 70M29 85Q12 85 4 69Q20 72 29 85M30 85Q21 72 35 64Q36 77 30 85M45 98Q32 105 15 89Q33 89 45 98M45 98Q31 90 42 76Q49 87 45 98'/%3E%3C/svg%3E");
+  position: relative;
+  max-width: 33ch;
+  width: 100%;
+  padding-inline: 1.9em;
+  color: var(--ink);
+  font-size: clamp(30px,3.1vw,46px);
+  line-height: 1.18;
+}
+.profile-quote::before,.profile-quote::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.35em;
+  height: 2.55em;
+  background: var(--branch) center / contain no-repeat;
+  transform: translateY(-50%);
+}
+.profile-quote::after {left: auto;right: 0;transform: translateY(-50%) scaleX(-1)}
+.details .vision {
+  padding-top: clamp(58px,6vw,90px);
+}
+.details .vision::before, #books::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%,-50%) rotate(45deg);
+  background: #b48a4d;
+  box-shadow: 0 0 0 4px var(--stone),0 0 0 5px #ac8346;
+}
+.details .vision::after {border-top: 1px solid #a2783c60}
+
+/* The lapis gallery. */
+#projects {padding-top: clamp(96px,10vw,160px)}
+#projects h2 {font-size: clamp(38px,4.85vw,70px)}
+#projects ul {border-top: var(--rule);margin: 0}
+#projects strong {color: inherit}
+#projects small, .shelf small, .end small {color: #bac8d6}
+#projects svg, .volume svg {stroke: var(--gold)}
+#projects img {box-shadow: 0 0 0 1px #e6c38466,0 8px 22px #0003}
+#projects a.join, #reader .pager button {
+  border-radius: 2px;
+  border: 1px solid #e1bc7a;
+  background: var(--metal);
+  color: var(--night);
+  box-shadow: inset 0 0 0 2px #f4d698,inset 0 0 0 3px #986e3380;
+  padding-inline: 27px;
+  font-weight: 700;
+}
+#projects a.join:hover, #reader .pager button:enabled:hover {background: var(--ivory)}
+#books, #contact {text-align: center}
+#books {border-top: var(--rule)}
+#books::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--night),0 0 0 5px #dbb577ad;
+}
+#books .intro, #contact .intro {margin-inline: auto;text-wrap: balance}
+.shelf {text-align: left}
+.jacket {box-shadow: 0 0 0 1px #e6c3847a,0 3px #c6b08b,0 5px #654b35,0 18px 25px #0006}
+.volume strong {color: var(--ivory)}
+.volume:is(:hover,:focus-visible) strong {color: var(--gold)}
+#reader[open] {background: #06101df7;color: var(--ivory)}
+#reader.closing {background: transparent}
+#reader .spread {color: #1c2a37}
+#reader .close-book, #reader .pager {color: var(--gold)}
+#reader .pager button {padding-inline: 16px;min-width: 104px}
+#reader .pager button:disabled {opacity: .48}
+
+/* Keep the inscription above the sunlit middle of the panorama. */
+#contact {
+  --vista: clamp(300px,53vw,1000px);
+  padding-top: clamp(54px,6vw,92px);
+  padding-bottom: max(24px,env(safe-area-inset-bottom));
+  border-top: var(--rule);
+}
+#contact .panorama, #contact::after {
+  position: absolute;
+  width: 100vw;
+  max-width: none;
+  height: var(--vista);
+  inset: auto auto 0 calc(50% - 50vw);
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+#contact .panorama {z-index: -2}
+#contact::after {
+  background: linear-gradient(to bottom,var(--night),#091626ee 11%,#091626a8 25%,#09162624 48%,transparent 60%,#091626bb 77%,#091626f5 92%,var(--night));
+}
+#contact h2 {
+  font: italic clamp(52px,7.8vw,116px)/1.02 Cormorant,Georgia,serif;
+  letter-spacing: -.045em;
+  color: var(--ivory);
+}
+#contact .intro {max-width: 48ch}
+#contact .email {color: var(--gold);border-color: #e6c3848a}
+#contact .email:hover {color: var(--ivory);border-color: currentColor}
+#contact .end {
+  margin-top: calc(var(--vista) * .78);
+  padding-top: 16px;
+  position: relative;
+  border-color: #e6c38473;
+}
+#contact .end::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 11px;
+  background: var(--meander) center / 22px 11px repeat-x;
+  mask-image: linear-gradient(90deg,transparent 8%,#000 40% 60%,transparent 92%);
+}
+@media (max-width:760px) {
+  .details article {padding-block: 58px}
+  #profile,#projects {padding-top: 82px}
+  #profile .portrait {width: min(81%,320px)}
+  .details .label,.details h3 {font-size: 11px;letter-spacing: .14em}
+  .profile-quote {font-size: clamp(24px,6vw,32px);padding-inline: 1.3em}
+  .profile-quote::before,.profile-quote::after {width: 1em;height: 2em}
+  .details .vision {gap: 12px}
+  #projects h2 {font-size: clamp(36px,10vw,56px)}
+  #projects li>a {gap: 12px}
+  #books h2 {font-size: clamp(35px,9.5vw,55px)}
+  #contact h2 {font-size: clamp(39px,10.4vw,64px)}
+  #contact::after {background: linear-gradient(var(--night),#09162678 22%,transparent 42%,#091626cb 74%,var(--night) 100%)}
+  #contact .end {margin-top: calc(var(--vista) * .69);padding-top: 12px}
+  #contact .end a {gap: 6px;font-size: 10px;letter-spacing: .1em}
+  #reader .pager {gap: 7px}
+  #reader .pager button {min-width: 84px;padding-inline: 10px}
+}
+@media (max-width:380px) {
+  #profile h2,#projects h2 {font-size: 35px}
+  #contact .email {font-size: 17px}
+  #contact .end small {font-size: 12px}
+  #projects .invite {gap: 10px}
+}

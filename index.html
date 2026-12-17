@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#031719">
+<meta name="theme-color" content="#091626">
 <link rel="icon" type="image/svg+xml" href="crest.svg">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
@@ -12,10 +12,7 @@
 <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 <style>
-.water-tap{position:fixed;pointer-events:none;z-index:100}
-.scene .water-tap,.portrait .water-tap{z-index:auto}
 .scene{overflow:hidden}
-.water-wake{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101}
 #role{font-size:clamp(52px,9vw,136px)}
 #role em{display:block;font-size:1.34em;line-height:.98}
 .tag{font-size:clamp(12px,1.1vw,16px);letter-spacing:.19em;text-transform:uppercase;color:#d4e5ff;margin:22px 0 28px}
@@ -33,7 +30,6 @@
   .tag{margin:10px 0 14px}
   .hero section{margin-top:12svh}
 }
-@media(prefers-reduced-motion:reduce){.water-tap,.water-wake{display:none}}
 #profile{row-gap:clamp(38px,5vw,76px)}
 .profile-quote{
   grid-column:1/-1;margin:0 auto;max-width:36ch;text-align:center;
@@ -73,6 +69,7 @@ header .brand .crest{display:block;flex:none;width:clamp(36px,7vw,46px);height:a
   @supports (background-clip:text) or (-webkit-background-clip:text){
     .hero h1 span{animation:silver-sweep 8s ease-in-out .55s infinite}
   }
+  .hero.offscreen h1 span{animation-play-state:paused}
   .waiting{opacity:0;transform:translateY(14px)}
   main .arrived, .hero section :is(.tag,.actions,.about).arrived{animation:soft-entry 1.12s cubic-bezier(.2,.68,.24,1) var(--pause,0ms) backwards}
   .profile-quote.arrived{animation-duration:1.45s}
@@ -174,18 +171,18 @@ html:has(#reader[open]){overflow:hidden}
   #reader .close-book{top:0;right:10px}
 }
 </style>
-<link rel="stylesheet" href="atlantis.css?v=ocean">
+<link rel="stylesheet" href="olympus.css">
+<link rel="stylesheet" href="agora.css">
 </head>
 <body>
 <main id="top">
 <div class="hero">
-  <div class="scene" aria-hidden="true">
+  <div class="scene" role="img" aria-label="Athena stands with her spear and shield between Poseidon and Apollo on the sunlit steps of a temple in ancient Greece.">
     <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="temple-tall.webp">
-      <img src="temple.webp" width="1672" height="941" alt="" fetchpriority="high">
+      <source media="(max-aspect-ratio: 1/1)" srcset="olympus-tall.webp" width="1086" height="1448">
+      <img src="olympus.webp" width="1672" height="941" alt="" fetchpriority="high">
     </picture>
-    <div class="sunshafts"></div>
-    <canvas class="reef"></canvas>
+    <div class="motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <header>
     <div class="brand" role="img" aria-label="Ardygancio">
@@ -208,7 +205,7 @@ html:has(#reader[open]){overflow:hidden}
             <path d="M22 47l10-3 10 3-10 1Z"/>
           </clipPath>
         </defs>
-        <circle cx="32" cy="32" r="31" fill="#041e20" stroke="#d0a259"/>
+        <circle cx="32" cy="32" r="31" fill="#091626" stroke="#d0a259"/>
         <g class="trident" clip-path="url(#trident-shape)">
           <rect width="64" height="64" fill="url(#trident-gold)"/>
           <rect class="crest-sheen" width="44" height="64" fill="url(#sun-glint)"/>
@@ -249,6 +246,26 @@ html:has(#reader[open]){overflow:hidden}
   </header>
   <section aria-labelledby="role">
     <div>
+      <svg class="anthemion" width="180" height="44" viewBox="0 0 180 44" color="#e6c384" fill="currentColor" aria-hidden="true">
+        <g transform="translate(90 22)">
+          <circle r="3.6"/>
+          <circle r="5.6" stroke="currentColor" stroke-width=".9" fill="none"/>
+          <path d="M0-21L1.5-7H-1.5ZM21 0L7 1.5V-1.5ZM0 21L-1.5 7H1.5ZM-21 0L-7-1.5V1.5Z"/>
+          <path transform="rotate(45)" d="M0-21L1.5-7H-1.5ZM21 0L7 1.5V-1.5ZM0 21L-1.5 7H1.5ZM-21 0L-7-1.5V1.5Z"/>
+          <path transform="rotate(22.5)" d="M0-15L1.2-7H-1.2ZM15 0L7 1.2V-1.2ZM0 15L-1.2 7H1.2ZM-15 0L-7-1.2V1.2Z"/>
+          <path transform="rotate(67.5)" d="M0-15L1.2-7H-1.2ZM15 0L7 1.2V-1.2ZM0 15L-1.2 7H1.2ZM-15 0L-7-1.2V1.2Z"/>
+        </g>
+        <g>
+          <path d="M64 25Q33 31 11 15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 18Q5 18 1 8Q11 9 16 18M24 22Q15 18 15 8Q24 13 24 22M26 23Q18 27 9 21Q18 19 26 23M35 26Q26 21 27 12Q35 17 35 26M36 26Q27 33 19 27Q25 24 36 26M47 27Q38 24 38 15Q46 19 47 27M48 27Q41 36 31 32Q39 27 48 27M58 26Q51 25 49 17Q56 19 58 26M60 26Q55 34 45 33Q51 28 60 26"/>
+          <circle cx="31" cy="21" r="1.4"/><circle cx="50" cy="31" r="1.4"/>
+        </g>
+        <g transform="translate(180 0) scale(-1 1)">
+          <path d="M64 25Q33 31 11 15" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M16 18Q5 18 1 8Q11 9 16 18M24 22Q15 18 15 8Q24 13 24 22M26 23Q18 27 9 21Q18 19 26 23M35 26Q26 21 27 12Q35 17 35 26M36 26Q27 33 19 27Q25 24 36 26M47 27Q38 24 38 15Q46 19 47 27M48 27Q41 36 31 32Q39 27 48 27M58 26Q51 25 49 17Q56 19 58 26M60 26Q55 34 45 33Q51 28 60 26"/>
+          <circle cx="31" cy="21" r="1.4"/><circle cx="50" cy="31" r="1.4"/>
+        </g>
+      </svg>
       <h1 id="role"><span><b>App &amp; Web</b> <em>Developer</em></span></h1>
       <p class="tag">Web3 Enthusiast</p>
       <div class="actions">
@@ -277,7 +294,7 @@ html:has(#reader[open]){overflow:hidden}
     </div>
     <blockquote class="profile-quote">“I enjoy music, games, and learning new things.”</blockquote>
   </article>
-  <article class="vision" aria-labelledby="vision-title">
+  <article id="vision" class="vision" aria-labelledby="vision-title">
     <div>
       <p class="label">II &nbsp; / &nbsp; Vision &amp; Mission</p>
       <h2 id="vision-title">My vision</h2>
@@ -355,6 +372,7 @@ html:has(#reader[open]){overflow:hidden}
     </ul>
   </article>
   <footer id="contact" aria-labelledby="contact-title">
+    <img class="panorama" src="acropolis.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
     <p class="label">V &nbsp; / &nbsp; Contact</p>
     <h2 id="contact-title">Let’s collaborate.</h2>
     <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
@@ -379,6 +397,7 @@ html:has(#reader[open]){overflow:hidden}
   </div>
 </dialog>
 <script>
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
@@ -625,8 +644,6 @@ document.querySelectorAll('.volume').forEach((button,which) => {
     pages=[[img.alt,button.querySelector('strong').textContent],...summaries[which]];
     index=0;
     paint();
-    clearWater();
-    resetFlow();
     reader.showModal();
     if (reducedMotion.matches || !spread.animate) {
       reader.classList.add('opened');
@@ -662,22 +679,33 @@ reader.addEventListener('click',e=>{
   if(e.target===reader || closeBook.contains(e.target)) shutBook();
 });
 
-// Share one observer and release each text block as soon as it enters the viewport.
+// Pause the masthead and the landscape separately as each leaves the viewport.
 {
-  const brand = document.querySelector('header .brand');
-  let visible = true;
-  const syncBrand = () => brand.classList.toggle('paused', document.hidden || !visible);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncBrand();
-    }).observe(brand);
+  const hero = document.querySelector('.hero');
+  const brand = hero.querySelector('.brand');
+  let heroVisible = true;
+  let brandVisible = true;
+  function syncMotion() {
+    hero.classList.toggle('offscreen', document.hidden || !heroVisible);
+    brand.classList.toggle('paused', document.hidden || !brandVisible);
   }
-  document.addEventListener('visibilitychange', syncBrand);
-  syncBrand();
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === hero) heroVisible = entry.isIntersecting;
+        if (entry.target === brand) brandVisible = entry.isIntersecting;
+      }
+      syncMotion();
+    });
+    visibility.observe(hero);
+    visibility.observe(brand);
+  }
+  document.addEventListener('visibilitychange', syncMotion);
+  syncMotion();
 }
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Release each text block as soon as it enters the viewport.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const reveal = new IntersectionObserver((entries, observer) => {
     let order = 0;
     for (const entry of entries) {
@@ -694,236 +722,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   });
 }
 
-// Sample only the patch below a touch, using the same crop as object-fit: cover.
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const ripples = new Set();
-function water(x, y) {
-  if (reader.open) return;
-  const radius = Math.round(Math.min(156, Math.max(108, innerWidth * .19)));
-  const size = 2 * radius;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  canvas.className = 'water-tap';
-  canvas.setAttribute('aria-hidden','true');
-  const ctx = canvas.getContext('2d', {willReadFrequently:true});
-  if (!ctx) return;
-  let source;
-  let parent = document.body;
-  let left = x, top = y;
-  for (const img of document.querySelectorAll('.scene img, #photo')) {
-    const box = img.getBoundingClientRect();
-    if (!img.naturalWidth || x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
-    const scale = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
-    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
-    const dx = x - box.left, dy = y - box.top;
-    try {
-      ctx.drawImage(img, radius - dx + (box.width-w)/2,
-        radius - dy + (img.id === 'photo' ? (box.height-h)/2 : 0), w, h);
-      source = ctx.getImageData(0,0,size,size).data;
-      parent = img.closest('.scene, .portrait');
-      left = dx;
-      top = dy;
-      canvas.style.position = 'absolute';
-    } catch { /* A cross-origin image can still show reflected light. */ }
-    ctx.clearRect(0,0,size,size);
-    break;
-  }
-  canvas.style.left = (left-radius)+'px';
-  canvas.style.top = (top-radius)+'px';
-  if (ripples.size >= 3) ripples.values().next().value();
-  parent.insertBefore(canvas, parent.querySelector(':scope > .sunshafts'));
-  const frame = ctx.createImageData(size,size);
-  const pixels = frame.data;
-  const slope = new Float32Array(radius*2+1);
-  let request;
-  function stop() {
-    cancelAnimationFrame(request);
-    canvas.remove();
-    ripples.delete(stop);
-  }
-  ripples.add(stop);
-  const start = performance.now();
-  function render(now) {
-    const t = Math.max(0, (now-start)/1280);
-    if (t >= 1 || reducedMotion.matches) return stop();
-    const front = radius * (1-Math.pow(1-t,1.75)) * .9;
-    const amplitude = Math.min(1,t*20) * (1-t)**1.35;
-    // A sharp leading crest trails off into shorter, softer waves.
-    const spread = 2 + 4*t;
-    for (let j=0; j<slope.length; j++) {
-      const d = (front - j*.5)/spread;
-      slope[j] = amplitude * Math.min(1,j/18) * Math.cos(1.48*d + t*3)
-        * Math.exp(-d*d/(d<0 ? 2.7 : 30));
-    }
-    pixels.fill(0);
-    const limit = Math.min(radius-2,Math.ceil(front+4*spread));
-    for (let v=-limit; v<=limit; v++) {
-      for (let u=-limit; u<=limit; u++) {
-        const r = Math.sqrt(u*u+v*v);
-        if (!r || r>limit) continue;
-        const j = Math.floor(r*2);
-        const s = slope[j] + (slope[j+1]-slope[j])*(2*r-j);
-        if (Math.abs(s)<.002) continue;
-        const index = ((radius+v)*size + radius+u)*4;
-        const light = -(.45*u+.89*v)/r * s;
-        const shine = Math.max(0,light);
-        const gleam = 96*light + 140*shine*shine + 22*Math.abs(s);
-        if (!source) {
-          pixels[index] = gleam>0 ? 184 : 2;
-          pixels[index+1] = gleam>0 ? 226 : 13;
-          pixels[index+2] = gleam>0 ? 255 : 30;
-          pixels[index+3] = Math.abs(gleam)*.82;
-          continue;
-        }
-        // Bilinear refraction avoids pixel jumps as the wave slows.
-        const bend = 1 + 7*s/r;
-        const a = radius+u*bend, b = radius+v*bend;
-        const ax = Math.floor(a), by = Math.floor(b);
-        const fx = a-ax, fy = b-by;
-        const p = (by*size+ax)*4, q = p+size*4;
-        for (let c=0; c<3; c++) {
-          const upper = source[p+c]*(1-fx)+source[p+4+c]*fx;
-          const lower = source[q+c]*(1-fx)+source[q+4+c]*fx;
-          pixels[index+c] = upper*(1-fy)+lower*fy + gleam*(.68+.16*c);
-        }
-        pixels[index+3] = source[p+3]*Math.min(1,Math.abs(s)*12);
-      }
-    }
-    ctx.putImageData(frame,0,0);
-    request = requestAnimationFrame(render);
-  }
-  request = requestAnimationFrame(render);
-}
-function clearWater() { ripples.forEach(stop => stop()); }
-window.addEventListener('resize', clearWater);
-window.addEventListener('scroll', clearWater, {passive:true});
-document.addEventListener('visibilitychange', clearWater);
-let tapStart;
-document.addEventListener('pointerdown', e => {
-  tapStart = e.isPrimary && e.button === 0 && !reducedMotion.matches
-    ? {id:e.pointerId, x:e.clientX, y:e.clientY, time:e.timeStamp} : null;
-}, {passive:true});
-document.addEventListener('pointercancel', () => { tapStart = null; }, {passive:true});
-document.addEventListener('pointerup', e => {
-  const start = tapStart;
-  tapStart = null;
-  if (!start || start.id !== e.pointerId || e.timeStamp - start.time > 500 ||
-      Math.hypot(e.clientX-start.x,e.clientY-start.y) > 10 ||
-      reducedMotion.matches) return;
-
-  water(e.clientX, e.clientY);
-}, {passive:true});
-
-// One damped height field. Each stroke displaces the whole path between samples.
-const passive = {passive:true};
-let surface, pen, target, touchOrigin, raf = 0, previousTime = 0, lastInput = 0;
-function initSurface(){
-  const canvas = document.createElement('canvas');
-  const cell = Math.max(2,Math.sqrt(innerWidth*innerHeight/112000));
-  const w = canvas.width = Math.ceil(innerWidth/cell);
-  const h = canvas.height = Math.ceil(innerHeight/cell);
-  canvas.className = 'water-wake';
-  canvas.setAttribute('aria-hidden','true');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  document.body.append(canvas);
-  surface = {canvas,ctx,w,h,cell,frame:ctx.createImageData(w,h),
-    height:new Float32Array(w*h), velocity:new Float32Array(w*h)};
-}
-function stroke(a,b) {
-  const {w,h,cell,velocity} = surface;
-  const dx=b.x-a.x, dy=b.y-a.y, distance=Math.hypot(dx,dy);
-  if (distance<.08) return;
-  const width = Math.max(1.65,(b.touch ? 7 : 5.5)/cell);
-  const strength = Math.min(1,distance/width)*.68;
-  const steps = Math.ceil(distance);
-  for(let n=0;n<steps;n++){
-    const x=a.x+dx*(n+.5)/steps, y=a.y+dy*(n+.5)/steps;
-    const reach = width*2.5;
-    for(let j=Math.max(1,Math.floor(y-reach)); j<=Math.min(h-2,y+reach);j++){
-      for(let i=Math.max(1,Math.floor(x-reach)); i<=Math.min(w-2,x+reach);i++){
-        const q=((i-x)**2+(j-y)**2)/(width*width);
-        velocity[j*w+i] -= strength*(1-q)*Math.exp(-q)*distance/steps;
-      }
-    }
-  }
-}
-function flow(now) {
-  raf=0;
-  if (!surface || now-lastInput>940) return resetFlow();
-  const dt = Math.min(2,Math.max(.25,(now-previousTime)/16.67));
-  previousTime=now;
-  if(target && pen){ stroke(pen,target); pen=target; target=null; }
-  const {w,h,ctx,frame,height:z,velocity:v}=surface;
-  const pixels=frame.data;
-  const steps=Math.ceil(dt), step=dt/steps;
-  const damping=Math.pow(.917,step);
-  for(let n=0;n<steps;n++){
-    for(let y=1;y<h-1;y++) for(let i=y*w+1;i<(y+1)*w-1;i++){
-      const lap=z[i-1]+z[i+1]+z[i-w]+z[i+w]-4*z[i];
-      v[i]=(v[i]+.34*step*lap)*damping;
-    }
-    for(let i=w;i<z.length-w;i++) z[i]+=v[i]*step;
-  }
-  // Shade the surface normal, with a soft highlight along the crest.
-  const fade=Math.min(1,(940-now+lastInput)/520);
-  for(let i=w+1;i<z.length-w-1;i++){
-    if(i%w===0 || i%w===w-1) continue;
-    const x=z[i-1]-z[i+1], y=z[i-w]-z[i+w];
-    const tilt=.48*x+.88*y, edge=x*x+y*y;
-    const p=i*4;
-    if(edge<.00015){pixels[p+3]=0;continue}
-    const light=tilt+.18*edge;
-    pixels[p]=light>0?185:2;
-    pixels[p+1]=light>0?225:14;
-    pixels[p+2]=light>0?255:33;
-    pixels[p+3]=fade*Math.min(136,78*Math.abs(light)+19*edge);
-  }
-  ctx.putImageData(frame,0,0);
-  raf=requestAnimationFrame(flow);
-}
-function follow(x,y,touch){
-  if (reader.open) return;
-  if(reducedMotion.matches || document.hidden) return;
-  const now=performance.now();
-  if(!surface) initSurface();
-  if(!surface) return;
-  const pt={x:x/surface.cell,y:y/surface.cell,touch};
-  if(!pen || now-lastInput>160 || pen.touch!==touch) pen=pt;
-  lastInput=now;
-  target=pt;
-  if(!raf){previousTime=now-16;raf=requestAnimationFrame(flow)}
-}
-function resetFlow(){
-  cancelAnimationFrame(raf);
-  raf=0;
-  surface?.canvas.remove();
-  surface=pen=target=null;
-}
-document.addEventListener('pointermove',e=>{
-  if(e.isPrimary && e.pointerType!=='touch' && (e.movementX || e.movementY))
-    follow(e.clientX,e.clientY,false);
-},passive);
-document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch') pen=null},passive);
-document.addEventListener('touchstart',e=>{
-  pen=null;
-  touchOrigin=e.touches.length===1 ? e.touches[0] : null;
-  if(!touchOrigin) resetFlow();
-},passive);
-document.addEventListener('touchmove',e=>{
-  if(!touchOrigin || e.touches.length!==1) return;
-  const f=e.touches[0];
-  if(!pen) follow(touchOrigin.clientX,touchOrigin.clientY,true);
-  touchOrigin=f;
-  follow(f.clientX,f.clientY,true);
-},passive);
-document.addEventListener('touchend',()=>{touchOrigin=null},passive);
-document.addEventListener('touchcancel',resetFlow,passive);
-document.addEventListener('visibilitychange',resetFlow);
-window.addEventListener('blur',resetFlow);
-window.addEventListener('resize',()=>{if(surface && Math.abs(surface.w*surface.cell-innerWidth)>8)resetFlow()});
-reducedMotion.addEventListener('change',()=>{resetFlow();clearWater()});
 </script>
-<script defer src="reef.js"></script>
 </body>
 </html>
