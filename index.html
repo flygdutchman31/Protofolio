@@ -184,7 +184,7 @@ html:has(#reader[open]){overflow:hidden}
 <div class="veil"></div>
 <div class="bar">
 <a class="brand" href="#top"><svg width="38" height="40" viewBox="0 0 40 40" fill="#e5f8ff"><path d="M1 37L22 1 12 27 26 22 9 33Z"/><path d="M23 9L39 37 29 31 21 15Z" fill="#8ad9ff"/><path d="M1 28L38 16 17 25Z"/></svg>ARDYGANCIO</a>
-<div class="links"><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></div></div>
+<div class="links"><button id="language" type="button" aria-label="Switch to Indonesian"><span class="selected" lang="en">EN</span><span lang="id">ID</span></button><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></div></div>
 <div class="copy"><div class="kicker">Web3 Enthusiast</div>
 <div class="title" role="heading" aria-level="1">App &amp; Web<i>Developer</i></div>
 <div class="hero-links"><a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a>
@@ -201,7 +201,16 @@ html:has(#reader[open]){overflow:hidden}
     <div>
       <p class="label">01 &nbsp; / &nbsp; Profile</p>
       <h2 id="profile-title"><span>Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro">I’m an app and web developer and a Web3 enthusiast. I like exploring new ways to interact with a screen.</p>
+      <p class="intro">I’m just an ordinary guy, no one special. I love music, gaming, and learning new things. Every day, I try to be a little better than I was yesterday.</p>
+      <svg class="signature" role="img" aria-label="Ardy Gancio" viewBox="0 0 336 112" width="252" height="84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(32 12) rotate(-4 140 50) skewX(-19)" stroke-width="2.35">
+          <path d="M-4 53C-10 70 0 69 12 48S36 -3 41 1C45 4 30 59 43 64M-1 47Q19 33 62 35" />
+          <path d="M42 53Q55 45 56 34Q48 29 48 57Q52 40 64 35Q60 47 73 40M86 40C82 30 66 46 70 55Q75 63 87 38C104 10 102 2 98 6S75 80 103 37M103 37C94 69 109 54 117 35C115 60 102 95 94 87C87 77 112 57 136 43" />
+          <path d="M193 20C209 -15 153 6 143 39C134 71 169 61 189 30C190 68 162 106 154 87C148 71 189 49 212 45M155 43Q186 28 211 30" />
+          <path d="M218 39C210 30 195 55 204 55Q211 55 218 36C215 57 218 61 230 36L227 54C247 18 234 55 245 52L252 44M264 38C263 29 247 43 252 51Q257 59 274 36C267 59 278 54 285 43C288 27 303 31 295 46C289 60 278 52 286 38C293 50 305 42 320 32M275 25l1-2"/>
+          <path stroke-width="1.35" d="M13 82Q108 60 304 63Q252 64 209 71"/>
+        </g>
+      </svg>
       <h3>Areas of focus</h3>
       <ul>
         <li>App development and prototyping</li>
@@ -209,7 +218,6 @@ html:has(#reader[open]){overflow:hidden}
         <li>Digital wallets and Web3 user experience</li>
       </ul>
     </div>
-    <blockquote class="profile-quote">“I enjoy music, games, and learning new things.”</blockquote>
   </article>
   <article id="melodies" aria-labelledby="melody-title">
     <h2 id="melody-title">My Favorite <em>Melody Piano</em></h2>
@@ -364,6 +372,205 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
+const idText={
+ "Profile": "Profil",
+ "Books": "Buku",
+ "Contact ↗": "Kontak ↗",
+ "Web3 Enthusiast": "Peminat Web3",
+ "App & Web": "Pengembang",
+ "Developer": "Aplikasi & Web",
+ "Start a partnership": "Mulai kolaborasi",
+ "Scroll Down": "Gulir ke bawah",
+ "“Without strength, you cannot protect anything.”": "“Tanpa kekuatan, kau tak bisa melindungi apa pun.”",
+ "01 / Profile": "01 / Profil",
+ "Hi, I’m": "Halo, saya",
+ "I’m just an ordinary guy, no one special. I love music, gaming, and learning new things. Every day, I try to be a little better than I was yesterday.": "Saya hanya manusia biasa, bukan siapa-siapa. Saya suka musik, bermain gim, dan mempelajari hal baru. Setiap hari, saya berusaha menjadi sedikit lebih baik dari kemarin.",
+ "Areas of focus": "Bidang yang saya tekuni",
+ "App development and prototyping": "Pengembangan aplikasi dan pembuatan prototipe",
+ "Responsive websites and interactive animation": "Situs responsif dan animasi interaktif",
+ "Digital wallets and Web3 user experience": "Dompet digital dan pengalaman pengguna Web3",
+ "My Favorite": "Melodi Piano",
+ "Melody Piano": "Favorit Saya",
+ "02 / Vision & Mission": "02 / Visi & Misi",
+ "My vision": "Visi saya",
+ "I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.": "Saya ingin membuat aplikasi dan situs yang mudah digunakan sejak pertama kali dibuka, bahkan oleh orang yang baru mengenal teknologi digital.",
+ "My mission": "Misi saya",
+ "Test app prototypes with potential users and simplify the steps they find confusing.": "Menguji prototipe aplikasi bersama calon pengguna dan menyederhanakan langkah yang membingungkan.",
+ "Build websites and apps that stay fast on slow mobile connections.": "Membuat situs dan aplikasi yang tetap cepat saat koneksi seluler lambat.",
+ "Explore ways to help newcomers understand Web3 transactions before they sign.": "Mencari cara agar pengguna baru memahami transaksi Web3 sebelum menandatanganinya.",
+ "Current": "Kontribusi",
+ "Contributions": "Saat Ini",
+ "I’m currently contributing to these two Web3 projects.": "Saat ini saya berkontribusi dalam dua proyek Web3 berikut.",
+ "@KinIdentity on X": "@KinIdentity di X",
+ "@SibleNetworkAI on X": "@SibleNetworkAI di X",
+ "Kin Identity is building a way for apps to check that a user is human without learning who they are.": "Kin Identity membantu aplikasi memastikan penggunanya manusia tanpa mengungkap identitas mereka.",
+ "Sible Network develops AI tools for organizations. Its community app lets members start daily sessions and track their SIBLE rewards.": "Sible Network mengembangkan alat AI untuk organisasi. Lewat aplikasi komunitasnya, anggota bisa memulai sesi harian dan memantau imbalan SIBLE.",
+ "Join": "Gabung",
+ "Referral link": "Tautan rujukan",
+ "04 / Bookshelf": "04 / Rak Buku",
+ "Favorite": "Buku",
+ "Open a book and swipe through the summary, or tap either page to turn it.": "Buka buku dan geser untuk membaca ringkasannya, atau ketuk salah satu halaman untuk membaliknya.",
+ "Edited by Lawrence A. Cunningham": "Disunting oleh Lawrence A. Cunningham",
+ "05 / Contact": "05 / Kontak",
+ "Let’s collaborate.": "Mari berkolaborasi.",
+ "Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.": "Punya ide aplikasi, situs, atau eksperimen Web3? Mari mulai dengan prototipe sederhana.",
+ "Social Media": "Media Sosial",
+ "Back to top": "Kembali ke atas",
+ "Close": "Tutup",
+ "Previous": "Sebelumnya",
+ "Next": "Berikutnya"
+}
+const summariesID=[
+ [
+  [
+   "Kepemilikan",
+   "Menurut Graham, investor menelaah kemampuan bisnis menghasilkan laba. Spekulan mencoba menebak harga yang kelak bersedia dibayar orang lain."
+  ],
+  [
+   "Dua pendekatan",
+   "Investor defensif memilih rutinitas sederhana. Investor aktif bersedia meneliti tiap perusahaan. Keduanya perlu disiplin."
+  ],
+  [
+   "Mr. Market",
+   "Bayangkan mitra bisnis yang menawarkan jual beli setiap hari. Suasana hatinya sering berubah. Anda bisa mendengarkan tawarannya tanpa harus menerimanya."
+  ],
+  [
+   "Nilai",
+   "Saham perusahaan yang bagus pun bisa terlalu mahal. Graham membandingkan harga dengan aset, utang, dan laba selama beberapa tahun."
+  ],
+  [
+   "Ruang untuk keliru",
+   "Margin pengaman adalah selisih antara taksiran nilai yang hati-hati dan harga beli. Selisih ini memberi ruang jika perhitungan meleset."
+  ],
+  [
+   "Diversifikasi",
+   "Analisis yang teliti pun bisa melewatkan risiko. Memiliki saham di berbagai bisnis membatasi dampak satu keputusan yang keliru."
+  ],
+  [
+   "Pengendalian diri",
+   "Graham menekankan perilaku investor. Rencana paling dibutuhkan ketika kenaikan pasar memicu rasa percaya diri berlebihan atau penurunan memicu kepanikan."
+  ]
+ ],
+ [
+  [
+   "Gagasan dasar",
+   "Sitchin menafsirkan kisah Mesopotamia kuno sebagai catatan kunjungan dari luar angkasa. Tafsir itu menjadi dasar sejarah alternatif dalam bukunya."
+  ],
+  [
+   "Cara menghitung",
+   "Sitchin menghitung Matahari, Bulan, dan sembilan planet termasuk Pluto. Ia menambahkan dunia rekaan bernama Nibiru sehingga jumlahnya dua belas."
+  ],
+  [
+   "Orbit panjang",
+   "Menurut dugaan Sitchin, Nibiru kembali ke bagian dalam tata surya setiap 3.600 tahun. Ia menyusun urutan peristiwa berdasarkan siklus ini."
+  ],
+  [
+   "Para pengunjung",
+   "Dalam versi Sitchin, Anunnaki dalam mitologi Mesopotamia adalah pengelana yang datang ke Bumi untuk mencari sumber daya, terutama emas."
+  ],
+  [
+   "Asal usul manusia",
+   "Sitchin membaca kisah penciptaan sebagai gambaran rekayasa genetika. Ia membayangkan para pendatang mengubah manusia purba untuk dijadikan pekerja."
+  ],
+  [
+   "Membaca simbol",
+   "Ia mengaitkan gambar pada segel silinder dengan kisah dewa dan langit. Argumennya bergantung pada tafsir karya simbolis sebagai diagram teknis."
+  ],
+  [
+   "Bukti",
+   "Klaim ini spekulatif. Naskah kuno mencatat kepercayaan masyarakat, tetapi tidak membuktikan kontak dengan makhluk luar angkasa. Astronomi dan arkeologi tidak mendukung kisah Sitchin."
+  ]
+ ],
+ [
+  [
+   "Seattle",
+   "Gates mengawali kisah dari masa kecilnya di Seattle. Keluarga yang kompetitif, kegemaran membaca, dan kebiasaan mempertanyakan aturan membentuk dirinya."
+  ],
+  [
+   "Lakeside",
+   "Di sekolah, sebuah terminal menghubungkan siswa ke komputer di tempat lain. Gates menemukan bahwa perubahan kecil pada instruksi bisa langsung mengubah hasil."
+  ],
+  [
+   "Waktu komputer",
+   "Akses komputer mahal. Dengan mencari kesalahan program sebagai imbalan atas waktu pemakaian komputer, Gates dan kawan-kawan mendapat pelajaran praktis yang menantang."
+  ],
+  [
+   "Kent Evans",
+   "Gates mengenang persahabatan dan cita-citanya bersama Kent Evans. Kematian Kent dalam kecelakaan pendakian mengubah makna rencana mereka."
+  ],
+  [
+   "Masalah nyata",
+   "Menyusun jadwal sekolah mengharuskan Gates memikirkan kebutuhan manusia dalam pemrograman. Ia harus mengatur guru, ruangan, dan permintaan yang berbenturan."
+  ],
+  [
+   "Altair",
+   "Paul Allen melihat Altair 8800 di sampul majalah. Keduanya melihat peluang untuk membawa bahasa BASIC ke komputer baru itu."
+  ],
+  [
+   "Langkah pertama",
+   "Mereka mengembangkan penerjemah BASIC sebelum mengujinya pada komputer asli. Demonstrasi yang berhasil menjadi awal perjalanan Microsoft."
+  ]
+ ],
+ [
+  [
+   "Kemitraan",
+   "Lawrence Cunningham mengelompokkan surat Buffett kepada pemegang saham berdasarkan tema. Kumpulan itu dibuka dengan hubungan antara pengelola dan pemilik bisnis."
+  ],
+  [
+   "Per saham",
+   "Perusahaan bisa membesar sementara pemegang saham justru merugi. Buffett mengukur kemajuan dari perubahan nilai bisnis per saham."
+  ],
+  [
+   "Alokasi modal",
+   "Pengelola bisa menanam kembali laba, membeli bisnis lain, atau mengembalikan dana kepada pemilik. Setiap pilihan perlu dibandingkan dengan potensi hasil di tempat lain."
+  ],
+  [
+   "Laba pemilik",
+   "Laba dalam laporan belum menunjukkan berapa banyak uang tunai yang tersisa. Peralatan bisa aus dan menjaga operasional membutuhkan biaya nyata."
+  ],
+  [
+   "Keunggulan jangka panjang",
+   "Merek tepercaya atau biaya operasional rendah bisa melindungi perusahaan dari pesaing. Buffett menilai berapa lama keunggulan itu dapat bertahan."
+  ],
+  [
+   "Akuisisi",
+   "Membayar dengan saham berarti menyerahkan sebagian kepemilikan bisnis. Buffett membandingkan nilai yang dilepas dengan nilai yang diperoleh."
+  ],
+  [
+   "Keterbukaan",
+   "Surat-surat itu membahas kesalahan dan keberhasilan. Buffett menyampaikan informasi yang ia sendiri ingin ketahui jika berada di posisi pemegang saham."
+  ]
+ ]
+]
+const languageButton=document.querySelector('#language')
+const translatedText=[]
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+while(walker.nextNode()){
+  const node=walker.currentNode
+  const key=node.data.trim().replace(/\s+/g,' ')
+  const value=node.parentElement.matches('#books-title em')?'Favorit':idText[key]
+  if(typeof value==='string')translatedText.push([node,node.data,node.data.replace(node.data.trim(),value)])
+}
+const labels=[...document.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')])
+const enTitle=document.title
+const meta=document.querySelector('meta[name="description"]')
+const enMeta=meta.content
+languageButton.addEventListener('click',()=>{
+  const id=document.documentElement.lang==='en'
+  document.documentElement.lang=id?'id':'en'
+  document.title=id?'Ardygancio — Pengembang Aplikasi dan Web · Peminat Web3':enTitle
+  meta.content=id?'Saya Ardygancio, pengembang aplikasi dan web serta peminat Web3. Saya bereksperimen dengan antarmuka interaktif dan prototipe digital.':enMeta
+  for(const [node,en,local] of translatedText)node.data=id?local:en
+  for(const [el,en] of labels){
+    if(el.closest('#melodies'))continue
+    el.setAttribute('aria-label',id?en.replace(/^Open /,'Buka ').replace(' by ',' karya ').replace(/^Join /,'Gabung ').replace('Social media','Media sosial').replace('opens in a new tab','terbuka di tab baru').replace('Book summary','Ringkasan buku').replace('Vergil edit with original sound','Video Vergil dengan suara asli'):en)
+  }
+  languageButton.setAttribute('aria-label',id?'Ganti ke bahasa Inggris':'Switch to Indonesian')
+  languageButton.querySelectorAll('span').forEach(span=>span.classList.toggle('selected',span.lang===document.documentElement.lang))
+  document.querySelectorAll('#melodies audio').forEach(a=>a.dispatchEvent(new Event('languagechange')))
+  document.querySelector('#melodies [role=status]').textContent=''
+})
+
 const summaries = [
   [
     [
@@ -603,8 +810,8 @@ document.querySelectorAll('.volume').forEach((button,which) => {
   button.addEventListener('click', () => {
     const img = button.querySelector('img');
     reader.querySelector('.outside img').src = img.src;
-    reader.setAttribute('aria-label',img.alt+' — Book summary');
-    pages=[[img.alt,button.querySelector('strong').textContent],...summaries[which]];
+    reader.setAttribute('aria-label',img.alt+(document.documentElement.lang==='id'?' — Ringkasan buku':' — Book summary'));
+    pages=[[img.alt,button.querySelector('strong').textContent],...(document.documentElement.lang==='id'?summariesID:summaries)[which]];
     index=0;
     paint();
     reader.showModal();
@@ -678,7 +885,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
    function updateButton(){
      const playing=!track.paused&&!track.ended
      row.classList.toggle('playing',playing)
-     button.setAttribute('aria-label',(playing?'Pause ':'Play ')+title)
+     button.setAttribute('aria-label',(document.documentElement.lang==='id'?(playing?'Jeda ':'Putar '):(playing?'Pause ':'Play '))+title)
    }
    button.addEventListener('click',async()=>{
      message.textContent=''
@@ -686,10 +893,10 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
      pauseOthers(track)
      try{await track.play()}
      catch(error){
-       if(error.name!=='AbortError')message.textContent='Unable to play '+title+'. Please try again.'
+       if(error.name!=='AbortError')message.textContent=document.documentElement.lang==='id'?'Gagal memutar '+title+'. Coba lagi.':'Unable to play '+title+'. Please try again.'
      }
    })
-   for(const event of ['play','pause','ended','error'])track.addEventListener(event,updateButton)
+   for(const event of ['play','pause','ended','error','languagechange'])track.addEventListener(event,updateButton)
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let inside=false, high=0, stoppedAt=null, attempt=0

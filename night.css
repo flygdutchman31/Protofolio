@@ -157,3 +157,26 @@
  #melodies th{padding-left:16px}
  #melodies strong{font-size:15px}
 }
+
+#profile .intro{margin-bottom:10px}
+#profile .signature{display:block;width:min(100%,clamp(202px,19vw,264px));height:auto;margin:0 0 26px;color:#c8eaff;filter:drop-shadow(0 0 7px #4dafff44)}
+#language{order:1;display:flex;align-items:center;gap:6px;min-height:42px;background:transparent;border:0;color:#b7c8dc;cursor:pointer;font:700 12px 'DM Sans',sans-serif;letter-spacing:.06em;padding:0}
+#language span{padding-block:5px;border-bottom:1px solid transparent}
+#language .selected{color:#aee8ff;border-color:currentColor}
+#language:focus-visible{outline:2px solid #aee8ff;outline-offset:3px}
+html[lang=id] .night .title{font-size:min(7vw,13svh)}
+html[lang=id] .night .title i{font-size:1em}
+@media(max-aspect-ratio:1/1){html[lang=id] .night .title{font-size:min(12vw,8svh)}}
+@media(max-width:600px){
+ .night .links{gap:2.6vw}
+ .night .bar a.brand{font-size:12px;letter-spacing:.1em;gap:5px}
+ .night .brand svg{width:22px}
+ #language{font-size:11px}
+}
+@media(max-width:370px){
+ .night .links{gap:7px!important;font-size:11px!important}
+ .night .bar a.brand{font-size:10px;letter-spacing:.07em;gap:3px}
+ .night .brand svg{width:18px}
+ #language{font-size:10px;gap:4px}
+ html[lang=id] .hero-links a.scroll-link{letter-spacing:0;gap:2px}
+}
