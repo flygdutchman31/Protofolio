@@ -71,11 +71,17 @@
 #reader .paper,#reader .turning .paper:last-child{background:linear-gradient(115deg,#e9f5ff,#c0d8ef);color:#0e203b}
 #reader .paper:after{background:#518bc2}
 @media(max-width:760px){.details article::after,#profile::after{background-position:25% center}.details .vision::after{background-position:center}#contact .panorama{object-position:75% center}}
-#contact .contact-social{position:relative;z-index:1;margin:1.35rem auto 0}
-#contact .contact-social ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:0;padding:0}
-#contact .contact-social li{margin:0;padding:0;min-width:0;max-width:100%}
-#contact .contact-social a{display:inline-flex;align-items:center;justify-content:center;gap:.53rem;min-height:44px;max-width:100%;padding:.55rem .85rem;border:1px solid #8ccfff64;border-radius:4px;background:#0c2340bf;color:#edf7ff;font:700 .85rem/1.2 'DM Sans',sans-serif;text-decoration:none;text-transform:none;letter-spacing:.015em}
-#contact .contact-social .social-handle{color:#b8deff;font-size:.78rem;font-weight:400;overflow-wrap:anywhere}
-#contact .contact-social .social-arrow{color:#a4e8ff;font-size:.95em}
-#contact .contact-social a:hover,#contact .contact-social a:focus-visible{border-color:#a5d9ff;background:#132f53}
-#contact .contact-social a:focus-visible{outline:2px solid #a5d9ff;outline-offset:3px}
+#contact .contact-social{position:relative;z-index:1;margin:2.6rem auto 0;width:min(100%,360px)}
+#contact .contact-social .label{justify-content:center;margin:0 0 16px;gap:14px}
+#contact .contact-social .label:before,#contact .contact-social .label:after{content:"";display:block;width:42px;height:1px;background:linear-gradient(90deg,#afe2ff99,transparent)}
+#contact .contact-social .label:before{transform:rotate(180deg)}
+#contact .contact-social ul,#contact .contact-social li{list-style:none;display:block;padding:0;margin:0;border:0}
+#contact .contact-social a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;text-align:left;padding:16px 20px;border:1px solid #8ccfff64;border-radius:12px;background:linear-gradient(115deg,#102745ed,#061223ed);color:#edf7ff;font:400 18px/1.3 'DM Sans',sans-serif;text-decoration:none;text-transform:none;letter-spacing:normal;transition:background-color .2s,border-color .2s}
+#contact .contact-social .app-icon{background:#020406;border-radius:14px;box-shadow:0 0 16px #258dff44}
+#contact .contact-social small{display:block;margin-top:4px;color:#bacfe3;font-size:14px;overflow-wrap:anywhere}
+#contact .contact-social svg:last-child{color:#afe2ff}
+#contact .contact-social a:is(:hover,:focus-visible){border-color:#afe2ff;background-color:#1866aa}
+#contact .contact-social a:focus-visible{outline:2px solid #afe2ff;outline-offset:4px}
+#contact .app-icon use{animation:none}
+#contact .contact-social{padding-bottom:20px}
+#contact .contact-social a:after{display:none}
