@@ -180,3 +180,21 @@ html[lang=id] .night .title i{font-size:1em}
  #language{font-size:10px;gap:4px}
  html[lang=id] .hero-links a.scroll-link{letter-spacing:0;gap:2px}
 }
+
+/* Editorial typography and a one-shot handwritten signature */
+.night .title {font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.037em;text-shadow:0 2px 20px #0309119c}
+.night .title i {color:#d4eaff;text-shadow:0 2px 22px #4f7ca65c}
+.night .kicker,.night .hero-links .go,.night .hero-links .scroll-link {letter-spacing:.145em}
+.details {font-family:'DM Sans',system-ui,sans-serif}
+.details h2 {text-wrap:balance;letter-spacing:-.038em}
+.details h3,.details .label {letter-spacing:.15em}
+.details :is(.intro,.vision p,li) {line-height:1.67}
+.details .intro {max-width:56ch}
+.vergil-quote blockquote {color:#eef4ff;text-shadow:0 1px 12px #7292b363}
+.vergil-quote figcaption::before {background:linear-gradient(90deg,#803344,#d3a0aa)}
+#profile .signature {width:min(100%,clamp(210px,20vw,284px));color:#d0e7fa;filter:drop-shadow(0 0 5px #70a0c649)}
+@media (prefers-reduced-motion:no-preference) {
+  #profile .signature.ink-ready path {stroke-dasharray:1 1;stroke-dashoffset:1}
+  #profile .signature.ink-ready.ink-written path {animation:write-profile-ink var(--ink-time) cubic-bezier(.38,.02,.58,1) var(--ink-delay) both}
+}
+@keyframes write-profile-ink {to {stroke-dashoffset:0}}

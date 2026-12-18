@@ -202,13 +202,19 @@ html:has(#reader[open]){overflow:hidden}
       <p class="label">01 &nbsp; / &nbsp; Profile</p>
       <h2 id="profile-title"><span>Hi, I’m</span> <em>Ardygancio.</em></h2>
       <p class="intro">I’m just an ordinary guy, no one special. I love music, gaming, and learning new things. Every day, I try to be a little better than I was yesterday.</p>
-      <svg class="signature" role="img" aria-label="Ardy Gancio" viewBox="0 0 336 112" width="252" height="84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="signature" role="img" aria-label="Ardy Gancio" viewBox="0 0 356 112" width="267" height="84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <g transform="translate(32 12) rotate(-4 140 50) skewX(-19)" stroke-width="2.35">
-          <path d="M-4 53C-10 70 0 69 12 48S36 -3 41 1C45 4 30 59 43 64M-1 47Q19 33 62 35" />
-          <path d="M42 53Q55 45 56 34Q48 29 48 57Q52 40 64 35Q60 47 73 40M86 40C82 30 66 46 70 55Q75 63 87 38C104 10 102 2 98 6S75 80 103 37M103 37C94 69 109 54 117 35C115 60 102 95 94 87C87 77 112 57 136 43" />
-          <path d="M193 20C209 -15 153 6 143 39C134 71 169 61 189 30C190 68 162 106 154 87C148 71 189 49 212 45M155 43Q186 28 211 30" />
-          <path d="M218 39C210 30 195 55 204 55Q211 55 218 36C215 57 218 61 230 36L227 54C247 18 234 55 245 52L252 44M264 38C263 29 247 43 252 51Q257 59 274 36C267 59 278 54 285 43C288 27 303 31 295 46C289 60 278 52 286 38C293 50 305 42 320 32M275 25l1-2"/>
-          <path stroke-width="1.35" d="M13 82Q108 60 304 63Q252 64 209 71"/>
+          <path pathLength="1" style="--ink-time:340ms;--ink-delay:0ms" d="M-4 53C-10 70 0 69 12 48S36 -3 41 1C45 4 30 59 43 64" />
+          <path pathLength="1" style="--ink-time:110ms;--ink-delay:310ms" d="M-1 47Q19 33 62 35" />
+          <path pathLength="1" style="--ink-time:215ms;--ink-delay:385ms" d="M42 53Q55 45 56 34Q48 29 48 57Q52 40 64 35Q60 47 73 40" />
+          <path pathLength="1" style="--ink-time:220ms;--ink-delay:570ms" d="M86 40C82 30 66 46 70 55Q75 63 87 38C104 10 102 2 98 6S75 80 103 37" />
+          <path pathLength="1" style="--ink-time:285ms;--ink-delay:775ms" d="M103 37C94 69 109 54 117 35C115 60 102 95 94 87C87 77 112 57 136 43" />
+          <path pathLength="1" style="--ink-time:340ms;--ink-delay:1035ms" d="M193 20C209 -15 153 6 143 39C134 71 169 61 189 30C190 68 162 106 154 87C148 71 189 49 212 45" />
+          <path pathLength="1" style="--ink-time:120ms;--ink-delay:1340ms" d="M155 43Q186 28 211 30" />
+          <path pathLength="1" style="--ink-time:300ms;--ink-delay:1430ms" d="M218 39C210 30 195 55 204 55Q211 55 218 36C215 57 218 61 230 36L227 54C247 18 234 55 245 52L252 44" />
+          <path pathLength="1" style="--ink-time:320ms;--ink-delay:1705ms" d="M264 38C263 29 247 43 252 51Q257 59 274 36C267 59 278 54 285 43C288 27 303 31 295 46C289 60 278 52 286 38C293 50 305 42 320 32" />
+          <path pathLength="1" style="--ink-time:90ms;--ink-delay:1995ms" d="M275 25l1-2" />
+          <path stroke-width="1.35" pathLength="1" style="--ink-time:330ms;--ink-delay:2060ms" d="M13 82Q108 60 304 63Q252 64 209 71" />
         </g>
       </svg>
       <h3>Areas of focus</h3>
@@ -848,6 +854,18 @@ reader.addEventListener('cancel',e=>{e.preventDefault();shutBook()});
 reader.addEventListener('click',e=>{
   if(e.target===reader || closeBook.contains(e.target)) shutBook();
 });
+
+// Progressive enhancement: the existing signature is visible without JS or motion.
+const profileSignature = document.querySelector('#profile .signature');
+if (profileSignature && 'IntersectionObserver' in window && !reducedMotion.matches) {
+  const inkObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry?.isIntersecting) return;
+    profileSignature.classList.add('ink-written');
+    observer.disconnect();
+  }, { threshold: 0.28 });
+  inkObserver.observe(profileSignature);
+  profileSignature.classList.add('ink-ready');
+}
 
 // Release each text block as soon as it enters the viewport.
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
