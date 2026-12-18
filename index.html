@@ -289,6 +289,21 @@ html:has(#reader[open]){overflow:hidden}
       </li>
     </ul>
   </article>
+  <article id="cinema" aria-labelledby="cinema-title">
+   <div class="film-copy">
+    <h2 id="cinema-title">Vergil <em>in Motion</em></h2>
+    <div class="film-list" role="group" aria-label="Choose a Vergil edit">
+     <button type="button" aria-pressed="true" aria-controls="edit-one" aria-label="Play first video without sound"><img loading="lazy" alt="" src="vergil-01.webp"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l4-4v12l-4-4H1Z"/><path d="M10 6l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+     <button type="button" aria-pressed="false" aria-controls="edit-two" aria-label="Play second video with sound"><img loading="lazy" alt="" src="vergil-02.webp"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l4-4v12l-4-4H1Z"/><path d="M10 5q3 3 0 6m2-8q5 5 0 10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    </div>
+   </div>
+   <figure>
+    <div class="screen">
+     <video id="edit-one" aria-label="Silent Vergil edit by cycooz" muted playsinline controls preload="none" poster="vergil-01.webp" src="vergil-01.mp4"></video>
+     <video id="edit-two" aria-label="Vergil edit with original sound by gr6yvfx" hidden playsinline controls preload="none" poster="vergil-02.webp" src="vergil-02.mp4"></video>
+    </div>
+   </figure>
+  </article>
   <footer id="contact" aria-labelledby="contact-title">
     <img class="panorama" src="rift.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
     <p class="label">05 &nbsp; / &nbsp; Contact</p>
@@ -641,7 +656,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   for(const event of ['timeupdate','playing','pause','ended'])voice.addEventListener(event,syncLine)
   voice.volume=.85
   let started=false
-  function playOnce(){
+  function playOnce(event){
+    if(event?.target?.closest?.("#cinema"))return
     if(started||document.hidden)return
     started=true
     voice.play().catch(error=>{
@@ -656,5 +672,52 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     if(document.hidden&&!voice.paused)voice.pause()
   })
 })()
-</script></body>
+</script><script>
+(() => {
+ const area=document.getElementById('cinema')
+ const films=[...area.querySelectorAll('video')]
+ const buttons=area.querySelectorAll('button')
+ const intro=document.getElementById('vergil-line')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let selected=0, visible=false, firstVisit=true, resume=false
+ function play(){
+   const film=films[selected]
+   if(selected===1)intro.pause()
+   film.play().catch(()=>{})
+ }
+ buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+   firstVisit=false
+   resume=false
+   films[selected].pause()
+   selected=i
+   area.querySelector(".screen").classList.toggle("square",i===1)
+   films.forEach((film,j)=>{
+     film.hidden=j!==i
+     buttons[j].setAttribute('aria-pressed',String(i===j))
+   })
+   films[i].muted=i===0
+   play()
+ }))
+ films.forEach((film,i)=>film.addEventListener('play',()=>{
+   if(i!==selected){film.pause();return}
+   firstVisit=false
+   if(i===1)intro.pause()
+ }))
+ function update(){
+   const film=films[selected]
+   if(!visible||document.hidden){
+     if(!film.paused){resume=true;film.pause()}
+   }else if((firstVisit&&!reduce.matches)||resume){
+     firstVisit=resume=false
+     play()
+   }
+ }
+ new IntersectionObserver(([entry])=>{
+   visible=entry.intersectionRatio>=.45
+   update()
+ },{threshold:[0,.45]}).observe(area.querySelector('.screen'))
+ document.addEventListener('visibilitychange',update)
+})()
+</script>
+</body>
 </html>
