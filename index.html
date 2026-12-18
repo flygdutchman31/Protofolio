@@ -187,8 +187,12 @@ html:has(#reader[open]){overflow:hidden}
 <div class="links"><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></div></div>
 <div class="copy"><div class="kicker">Web3 Enthusiast</div>
 <div class="title" role="heading" aria-level="1">App &amp; Web<i>Developer</i></div>
-<a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a></div>
-<div class="base"><a href="#profile">↓ &nbsp; Scroll to explore</a><div class="hint" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="#a4eaff"><path d="M0 23L26 3 14 15ZM8 27L28 9 19 19ZM4 1L26 25 13 13Z"/></svg></div></div>
+<div class="hero-links"><a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a>
+<a class="scroll-link" href="#profile">Scroll Down <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v15m-6-6 6 6 6-6"/></svg></a></div>
+<figure class="vergil-quote"><blockquote><span>“Without strength,</span> <span>you cannot protect</span> <span>anything.”</span></blockquote><figcaption>Vergil
+<audio id="vergil-line" preload="none" src="vergil-nocturne.mp3"></audio></figcaption></figure>
+</div>
+<div class="base"><div class="hint" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="#a4eaff"><path d="M0 23L26 3 14 15ZM8 27L28 9 19 19ZM4 1L26 25 13 13Z"/></svg></div></div>
 </div><canvas id="slashes" aria-hidden="true"></canvas>
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
@@ -625,7 +629,32 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 </script>
-<script src="aura.js" defer></script><script src="cut.js"></script></body>
+<script src="aura.js" defer></script><script src="cut.js"></script><script>
+(() => {
+  const voice=document.getElementById('vergil-line')
+  const words=document.querySelectorAll('.vergil-quote blockquote span')
+  function syncLine(){
+    const t=voice.currentTime-.65
+    const part=voice.paused||voice.ended||t<.12||t>4.2?-1:t<1.44?0:t<3.03?1:2
+    words.forEach((word,i)=>word.classList.toggle('voiced',part===i))
+  }
+  for(const event of ['timeupdate','playing','pause','ended'])voice.addEventListener(event,syncLine)
+  voice.volume=.85
+  let started=false
+  function playOnce(){
+    if(started||document.hidden)return
+    started=true
+    voice.play().catch(error=>{
+      if(error.name!=='NotAllowedError')return
+      started=false
+      document.addEventListener('click',playOnce,{once:true})
+    })
+  }
+  if(document.hidden)document.addEventListener('visibilitychange',playOnce,{once:true})
+  else playOnce()
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden&&!voice.paused)voice.pause()
+  })
+})()
+</script></body>
 </html>
-
-

@@ -85,3 +85,38 @@
 #contact .app-icon use{animation:none}
 #contact .contact-social{padding-bottom:20px}
 #contact .contact-social a:after{display:none}
+
+.night .vergil-quote{margin:clamp(22px,5svh,64px) 0 0;color:#e1edfa;max-width:40vw}
+.vergil-quote blockquote{margin:0;font:italic clamp(20px,1.8vw,34px)/1.16 Cormorant,serif;text-wrap:balance}
+.vergil-quote figcaption{display:flex;align-items:center;gap:12px;margin-top:10px;color:#a6dcfa;font:700 10px/1.3 'DM Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase}
+.vergil-quote figcaption:before{content:"";width:32px;height:1px;background:linear-gradient(90deg,#5695d1,#b9eaff)}
+@media(max-aspect-ratio:1/1){
+ .night .vergil-quote{max-width:86vw;margin-top:2.6svh}
+ .vergil-quote blockquote{font-size:clamp(18px,4.9vw,26px)}
+ .vergil-quote figcaption{margin-top:7px;font-size:9px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .night{min-height:360px}
+ .night .vergil-quote{margin-top:14px;max-width:48vw}
+ .vergil-quote blockquote{font-size:17px}
+ .vergil-quote figcaption{margin-top:4px;font-size:8px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.night{min-height:690px}.night .art{height:80%;top:-15%}}
+@media(max-aspect-ratio:1/1) and (max-height:720px){.night .veil{background:linear-gradient(#01061bec,transparent 18%,transparent 36%,#01091980 46%,#030b14 65%,#030916)}}
+.night .base{justify-content:flex-end;pointer-events:none}
+.hero-links{display:flex;align-items:center;gap:clamp(16px,2.5vw,44px)}
+.night .hero-links a.scroll-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:#c0deef;font:700 clamp(10px,.8vw,13px)/1.3 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.scroll-link svg{color:#9bdeff}
+.night .hero-links a.scroll-link:hover{color:white}
+@media(max-width:480px),(orientation:landscape) and (max-height:540px){
+ .night .hero-links .go{padding:13px 12px;gap:10px;font-size:10px;letter-spacing:.1em;white-space:nowrap}
+ .night .hero-links a.scroll-link{font-size:10px;letter-spacing:.08em;gap:5px}
+}
+@media(max-width:360px){
+ .night .hero-links{gap:10px}
+ .night .hero-links .go{padding:13px 9px;gap:6px;font-size:9px}
+ .night .hero-links a.scroll-link{font-size:9px}
+}
+.vergil-quote blockquote span{transition:color .26s ease,text-shadow .3s ease}
+.vergil-quote blockquote .voiced{color:#c0edff;text-shadow:0 0 8px #50bbffcc,0 0 21px #1475df99}
+@media(prefers-reduced-motion:reduce){.vergil-quote blockquote span{transition:none}}
