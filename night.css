@@ -137,10 +137,8 @@
 #melodies table{width:100%;border-spacing:0;border:1px solid #88caff48;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#0c2039cc,#040c1bd9);font:400 14px/1.35 'DM Sans',sans-serif}
 #melodies :is(td,th){padding:15px 6px;vertical-align:middle;text-align:left}
 #melodies tr+tr>*{border-top:1px solid #a2d4ff26}
-#melodies .track-number{padding-left:clamp(14px,2vw,28px);width:13%;font:italic 24px Cormorant,serif;color:#a2d7ff}
+#melodies th{padding-left:clamp(16px,2vw,28px)}
 #melodies strong{font-size:clamp(15px,1.25vw,18px);color:#f6faff}
-#melodies small{display:block;color:#9cb6ce;font-size:13px;margin-top:4px;font-weight:400}
-#melodies .track-time{font-variant-numeric:tabular-nums;text-align:right;color:#b1c7dd;width:15%}
 #melodies td:last-child{width:1%;padding-inline:12px 20px}
 #melodies button{display:grid;place-items:center;cursor:pointer;color:#c0e6ff;border:1px solid #87ccff75;background:#10315088;width:44px;height:44px;border-radius:50%;padding:0}
 #melodies button:hover,#melodies .playing button{background:#b1e1ff;color:#041126}
@@ -155,8 +153,7 @@
 }
 @media(max-width:460px){
  #melodies :is(td,th){padding:12px 3px}
- #melodies .track-number{padding-left:11px;font-size:19px;width:12%}
  #melodies td:last-child{padding-inline:6px 10px}
- #melodies .track-time,#melodies small{font-size:12px}
- #melodies strong{font-size:14px}
+ #melodies th{padding-left:16px}
+ #melodies strong{font-size:15px}
 }
