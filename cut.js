@@ -1,17 +1,19 @@
 // Independent pointer feedback. Only draw during a strike.
 (() => {
- const fx=document.getElementById('slashes'),c=fx.getContext('2d')
+ const fx=document.getElementById('slashes'),c=fx?.getContext('2d')
  if(!c||!window.PointerEvent)return
- const art=document.querySelector('.night .art')
+ const art=document.querySelector('.night .art'),hero=art?.closest('.night')
+ const tile=document.createElement('canvas')
+ tile.width=tile.height=256
+ const tileCtx=tile.getContext('2d')
  function sample(x,y,r){
-  if(!art?.naturalWidth)return null
+  if(!art?.naturalWidth||!tileCtx||r<=0)return null
   const b=art.getBoundingClientRect()
-  if(y<b.top||y>b.bottom||y>document.querySelector('.night').getBoundingClientRect().bottom)return null
+  if(!b.width||!b.height||y<b.top||y>b.bottom||y>hero.getBoundingClientRect().bottom)return null
   const [px,py]=getComputedStyle(art).objectPosition.split(' ').map(v=>parseFloat(v)/100)
   const scale=Math.max(b.width/art.naturalWidth,b.height/art.naturalHeight)
-  const tile=document.createElement('canvas')
-  tile.width=tile.height=256
-  tile.getContext('2d').drawImage(art,(x-b.left-(b.width-art.naturalWidth*scale)*px-r)/scale,
+  tileCtx.clearRect(0,0,256,256)
+  tileCtx.drawImage(art,(x-b.left-(b.width-art.naturalWidth*scale)*px-r)/scale,
    (y-b.top-(b.height-art.naturalHeight*scale)*py-r)/scale,2*r/scale,2*r/scale,0,0,256,256)
   return tile
  }
@@ -25,11 +27,11 @@
   c.globalAlpha=alpha;c.drawImage(flare,x-w,y-h,w*2,h*2)
  }
  const low=matchMedia('(prefers-reduced-motion: reduce)'),rand=Math.random
- let strikes=[],start,frame=0,side=0,R=0
+ let strikes=[],start,frame=0,side=0,R=0,prevLeft=-1,prevTop=-1
  function reset(){
    cancelAnimationFrame(frame)
    frame=0;strikes=[];start=null
-   fx.width=fx.height=1;side=0;fx.hidden=true
+   fx.width=fx.height=1;side=0;fx.hidden=true;prevLeft=prevTop=-1
  }
  function run(){if(!frame&&!document.hidden)frame=requestAnimationFrame(draw)}
  function draw(t){
@@ -45,8 +47,8 @@
   side=w;fx.width=Math.ceil(w*d);fx.height=Math.ceil(h*d)
   fx.style.width=w+'px';fx.style.height=h+'px'
  }
- fx.style.transform='translate('+left+'px,'+top+'px)'
- fx.hidden=false
+ if(left!==prevLeft||top!==prevTop){fx.style.transform='translate('+left+'px,'+top+'px)';prevLeft=left;prevTop=top}
+ if(fx.hidden)fx.hidden=false
  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h)
  for(const s of strikes){
  const a=Math.max(0,t-s.t)
@@ -119,7 +121,7 @@
   start=null
  },{passive:true})
  addEventListener('resize',reset)
- addEventListener('scroll',()=>{start=null},{passive:true})
+ addEventListener('scroll',()=>{start=null;if(strikes[0])strikes[0].tile=null},{passive:true})
  document.addEventListener('visibilitychange',reset)
  low.onchange=reset
  reset()
