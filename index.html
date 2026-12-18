@@ -188,13 +188,41 @@ html:has(#reader[open]){overflow:hidden}
 <div class="copy"><div class="kicker">Web3 Enthusiast</div>
 <div class="title" role="heading" aria-level="1">App &amp; Web<i>Developer</i></div>
 <div class="hero-links"><a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a>
-<a class="scroll-link" href="#profile">Scroll Down <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v15m-6-6 6 6 6-6"/></svg></a></div>
-<figure class="vergil-quote"><blockquote><span>“Without strength,</span> <span>you cannot protect</span> <span>anything.”</span></blockquote><figcaption>Vergil
-<audio id="vergil-line" preload="none" src="vergil-nocturne.mp3"></audio></figcaption></figure>
+<a class="scroll-link" href="#melodies">Scroll Down <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v15m-6-6 6 6 6-6"/></svg></a></div>
+<figure class="vergil-quote"><blockquote>“Without strength, you cannot protect anything.”</blockquote><figcaption>Vergil</figcaption></figure>
 </div>
 <div class="base"><div class="hint" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="#a4eaff"><path d="M0 23L26 3 14 15ZM8 27L28 9 19 19ZM4 1L26 25 13 13Z"/></svg></div></div>
 </div><canvas id="slashes" aria-hidden="true"></canvas>
 <div class="details">
+  <article id="melodies" aria-labelledby="melody-title">
+    <h2 id="melody-title">My Favorite <em>Melody Piano</em></h2>
+    <div class="music-panel">
+     <table aria-labelledby="melody-title"><tbody>
+      <tr>
+        <td class="track-number">01</td>
+        <th scope="row"><strong>River Flows in You</strong><small>Yiruma</small></th>
+        <td class="track-time">1:01</td>
+        <td><audio preload="none" src="river-flows-in-you.m4a"></audio>
+         <button type="button" aria-label="Play River Flows in You"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
+      </tr>
+      <tr>
+        <td class="track-number">02</td>
+        <th scope="row"><strong>Davy Jones</strong><small>Hans Zimmer</small></th>
+        <td class="track-time">0:35</td>
+        <td><audio preload="none" src="davy-jones.m4a"></audio>
+         <button type="button" aria-label="Play Davy Jones"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
+      </tr>
+      <tr>
+        <td class="track-number">03</td>
+        <th scope="row"><strong>Interstellar</strong><small>Hans Zimmer</small></th>
+        <td class="track-time">1:05</td>
+        <td><audio preload="none" src="interstellar.m4a"></audio>
+         <button type="button" aria-label="Play Interstellar"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
+      </tr>
+     </tbody></table>
+     <div role="status"></div>
+    </div>
+  </article>
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
       <img id="photo" src="profile.webp" width="752" height="1376" alt="Ardygancio" loading="lazy" decoding="async">
@@ -292,15 +320,10 @@ html:has(#reader[open]){overflow:hidden}
   <article id="cinema" aria-labelledby="cinema-title">
    <div class="film-copy">
     <h2 id="cinema-title">Vergil <em>in Motion</em></h2>
-    <div class="film-list" role="group" aria-label="Choose a Vergil edit">
-     <button type="button" aria-pressed="true" aria-controls="edit-one" aria-label="Play first video without sound"><img loading="lazy" alt="" src="vergil-01.webp"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l4-4v12l-4-4H1Z"/><path d="M10 6l5 5m0-5-5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
-     <button type="button" aria-pressed="false" aria-controls="edit-two" aria-label="Play second video with sound"><img loading="lazy" alt="" src="vergil-02.webp"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l4-4v12l-4-4H1Z"/><path d="M10 5q3 3 0 6m2-8q5 5 0 10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-    </div>
    </div>
    <figure>
     <div class="screen">
-     <video id="edit-one" aria-label="Silent Vergil edit by cycooz" muted playsinline controls preload="none" poster="vergil-01.webp" src="vergil-01.mp4"></video>
-     <video id="edit-two" aria-label="Vergil edit with original sound by gr6yvfx" hidden playsinline controls preload="none" poster="vergil-02.webp" src="vergil-02.mp4"></video>
+     <video id="edit-two" aria-label="Vergil edit with original sound by gr6yvfx" playsinline controls preload="none" poster="vergil-02.webp" src="vergil-02.mp4"></video>
     </div>
    </figure>
   </article>
@@ -646,77 +669,81 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 </script>
 <script src="aura.js" defer></script><script src="cut.js"></script><script>
 (() => {
-  const voice=document.getElementById('vergil-line')
-  const words=document.querySelectorAll('.vergil-quote blockquote span')
-  function syncLine(){
-    const t=voice.currentTime-.65
-    const part=voice.paused||voice.ended||t<.12||t>4.2?-1:t<1.44?0:t<3.03?1:2
-    words.forEach((word,i)=>word.classList.toggle('voiced',part===i))
-  }
-  for(const event of ['timeupdate','playing','pause','ended'])voice.addEventListener(event,syncLine)
-  voice.volume=.85
-  let started=false
-  function playOnce(event){
-    if(event?.target?.closest?.("#cinema"))return
-    if(started||document.hidden)return
-    started=true
-    voice.play().catch(error=>{
-      if(error.name!=='NotAllowedError')return
-      started=false
-      document.addEventListener('click',playOnce,{once:true})
-    })
-  }
-  if(document.hidden)document.addEventListener('visibilitychange',playOnce,{once:true})
-  else playOnce()
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden&&!voice.paused)voice.pause()
-  })
-})()
-</script><script>
-(() => {
- const area=document.getElementById('cinema')
- const films=[...area.querySelectorAll('video')]
- const buttons=area.querySelectorAll('button')
- const intro=document.getElementById('vergil-line')
- const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let selected=0, visible=false, firstVisit=true, resume=false
- function play(){
-   const film=films[selected]
-   if(selected===1)intro.pause()
-   film.play().catch(()=>{})
- }
- buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-   firstVisit=false
-   resume=false
-   films[selected].pause()
-   selected=i
-   area.querySelector(".screen").classList.toggle("square",i===1)
-   films.forEach((film,j)=>{
-     film.hidden=j!==i
-     buttons[j].setAttribute('aria-pressed',String(i===j))
-   })
-   films[i].muted=i===0
-   play()
- }))
- films.forEach((film,i)=>film.addEventListener('play',()=>{
-   if(i!==selected){film.pause();return}
-   firstVisit=false
-   if(i===1)intro.pause()
- }))
- function update(){
-   const film=films[selected]
-   if(!visible||document.hidden){
-     if(!film.paused){resume=true;film.pause()}
-   }else if((firstVisit&&!reduce.matches)||resume){
-     firstVisit=resume=false
-     play()
+ const film=document.getElementById('edit-two')
+ const tracks=[...document.querySelectorAll('#melodies audio')]
+ const message=document.querySelector('#melodies [role=status]')
+ function pauseOthers(current){
+   for(const player of [...tracks,film]){
+     if(player!==current&&!player.paused)player.pause()
    }
  }
+ for(const track of tracks){
+   const row=track.closest('tr')
+   const button=row.querySelector('button')
+   const title=row.querySelector('strong').textContent
+   function updateButton(){
+     const playing=!track.paused&&!track.ended
+     row.classList.toggle('playing',playing)
+     button.setAttribute('aria-label',(playing?'Pause ':'Play ')+title)
+   }
+   button.addEventListener('click',async()=>{
+     message.textContent=''
+     if(!track.paused){track.pause();return}
+     pauseOthers(track)
+     try{await track.play()}
+     catch(error){
+       if(error.name!=='AbortError')message.textContent='Unable to play '+title+'. Please try again.'
+     }
+   })
+   for(const event of ['play','pause','ended','error'])track.addEventListener(event,updateButton)
+ }
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let inside=false, high=0, stoppedAt=null, attempt=0
+ function stop(){
+   ++attempt
+   film.pause()
+   if(film.currentTime>0)film.currentTime=0
+ }
+ async function start(){
+   if(document.hidden||reduced.matches)return
+   const id=++attempt
+   try{await film.play()}
+   catch(error){
+     if(id!==attempt||error.name!=='NotAllowedError'||film.muted)return
+     film.muted=true
+     try{await film.play()}catch{/* Native controls remain available. */}
+   }
+ }
+ function scrollCheck(){
+   if(!inside)return
+   const y=window.scrollY
+   if(stoppedAt!==null){
+     stoppedAt=Math.min(stoppedAt,y)
+     if(y-stoppedAt>=16){
+       stoppedAt=null
+       high=y
+       start()
+     }
+   }else if(high-y>=12){
+     stoppedAt=y
+     stop()
+   }else high=Math.max(high,y)
+ }
+ film.addEventListener('play',()=>{if(!film.paused)pauseOthers(film);stoppedAt=null;high=window.scrollY})
  new IntersectionObserver(([entry])=>{
-   visible=entry.intersectionRatio>=.45
-   update()
- },{threshold:[0,.45]}).observe(area.querySelector('.screen'))
- document.addEventListener('visibilitychange',update)
+   const shown=entry.intersectionRatio>=.5
+   if(shown===inside)return
+   inside=shown
+   high=window.scrollY
+   stoppedAt=null
+   if(inside)start()
+   else stop()
+ },{threshold:[0,.5]}).observe(film)
+ window.addEventListener('scroll',scrollCheck,{passive:true})
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden)stop()
+   else if(inside&&stoppedAt===null)start()
+ })
 })()
 </script>
 </body>
