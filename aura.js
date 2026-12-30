@@ -2,7 +2,7 @@
  const hero=document.querySelector('.night'),img=hero.querySelector('.art'),canvas=document.getElementById('aura')
  const c=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
  if(!c||!window.Path2D||!window.IntersectionObserver)return
- let visible=false,frame=0,scale=0,clock=0,stamp=null,nextPaint=0
+ let ready=false,visible=false,frame=0,scale=0,clock=0,stamp=null,nextPaint=0
  let tier=1,slow=0,sized='',pendingSize=true,sourceX=1,sourceY=1
  const budget=()=>innerWidth>=980&&(navigator.hardwareConcurrency||4)>=4&&(navigator.deviceMemory||4)>=4?2:1
  const sin=Math.sin,cos=Math.cos
@@ -15,7 +15,7 @@
   const css=getComputedStyle(img),[px,py]=css.objectPosition.split(' ').map(v=>parseFloat(v)/100)
   const w=img.offsetWidth,h=img.offsetHeight
   scale=Math.max(w/1920,h/1080)
-  const d=Math.min(tier===2?2.52:tier===1?1.22:.96,scale*devicePixelRatio)
+  const d=Math.min(tier===2?1.65:tier===1?1:.78,scale*devicePixelRatio)
   const cw=Math.max(1,Math.round(680*d)),ch=Math.max(1,Math.round(740*d))
   const left=img.offsetLeft+(w-1920*scale)*px+660*scale
   const top=img.offsetTop+(h-1080*scale)*py+275*scale
@@ -76,7 +76,7 @@
  }
  const glass=[[796,489,35,-.8],[853,554,16,.5],[1120,427,30,-.52],[1173,535,46,-1.05],[1098,605,13,.25],[758,715,24,-.5],[844,786,17,1],[1232,680,24,.67],[886,346,15,.23],[1135,884,20,-1]]
  function drift(t){
-  for(let i=0;i<(tier?glass.length:7);i++){
+  for(let i=0;i<(tier===2?glass.length:4);i++){
    const [x,y,w,angle]=glass[i],phase=t*(.00053+.00005*(i%4))+i*4.3
    c.save();c.translate(x+10*cos(phase),y+21*sin(phase))
    c.rotate(angle+.31*sin(phase*.8));c.scale(1,.78+.29*cos(phase*1.6))
@@ -114,7 +114,7 @@
    points.push({x:extent,y:-side*(2.4+rand(seed,j+263)*2.2)*lean})
    return {start,extent,side,behind,points,depth,
     delay:28+start*.29+35*rand(seed,500+j),
-    span:275+115*rand(seed,600+j),fork:7.5+7.5*rand(seed,133+j),
+    span:345+115*rand(seed,600+j),fork:7.5+7.5*rand(seed,133+j),
     twig:5.0+4.0*rand(seed,154+j),tilt:signed(seed,199+j)}
   })
  }
@@ -123,7 +123,7 @@
   if(a>=620)return
   const seed=Math.floor(cycle/2000)
   if(seed!==yamatoCharge){yamatoCharge=seed;sparkPlan(seed)}
-  const k=smooth01(a/61)*(1-smooth01((a-145)/475))**1.18
+  const k=smooth01(a/145)*(1-smooth01((a-145)/475))**1.18
   if(k<.005)return
   const far=new Path2D(),quiet=new Path2D(),front=new Path2D(),hot=new Path2D()
   const forks=new Path2D(),hairs=new Path2D()
@@ -176,13 +176,13 @@
   }
   c.save();c.translate(901,664);c.rotate(.642)
   c.lineCap='round';c.lineJoin='round'
-  c.globalAlpha=k*.56;c.strokeStyle='#a82b3fb6';c.lineWidth=1.20;c.stroke(far)
-  c.globalAlpha=k*.60;c.strokeStyle='#b21c3a85';c.lineWidth=4.3;c.stroke(front)
-  c.globalAlpha=k*.83;c.strokeStyle='#e84b62f0';c.lineWidth=1.68;c.stroke(front)
-  c.globalAlpha=k*.44;c.strokeStyle='#ce3956c5';c.lineWidth=1.12;c.stroke(quiet)
-  c.globalAlpha=k*.94;c.strokeStyle='#ff8b95f5';c.lineWidth=1.77+.20*smooth01((k-.58)/.39);c.stroke(hot)
-  c.globalAlpha=k*.74;c.strokeStyle='#e24a65de';c.lineWidth=1.31;c.stroke(forks)
-  c.globalAlpha=k*.52;c.strokeStyle='#f76f81d5';c.lineWidth=.91;c.stroke(hairs)
+  c.globalAlpha=k*.56;c.strokeStyle='#924bffb6';c.lineWidth=1.20;c.stroke(far)
+  c.globalAlpha=k*.60;c.strokeStyle='#924bff85';c.lineWidth=6.3;c.stroke(front)
+  c.globalAlpha=k*.83;c.strokeStyle='#b47cfff0';c.lineWidth=1.68;c.stroke(front)
+  c.globalAlpha=k*.44;c.strokeStyle='#b47cffc5';c.lineWidth=1.12;c.stroke(quiet)
+  c.globalAlpha=k*.94;c.strokeStyle='#fffffff5';c.lineWidth=1.77+.20*smooth01((k-.58)/.39);c.stroke(hot)
+  c.globalAlpha=k*.74;c.strokeStyle='#ded1ffde';c.lineWidth=1.31;c.stroke(forks)
+  c.globalAlpha=k*.52;c.strokeStyle='#ffffffd5';c.lineWidth=.91;c.stroke(hairs)
   c.restore()
  }
  function draw(ts){
@@ -190,30 +190,38 @@
   if(stamp!==null)clock+=Math.min(54,Math.max(0,ts-stamp))
   stamp=ts
   if(ts+1<nextPaint&&!pendingSize)return
-  const started=performance.now(),step=1000/(tier?60:30)
+  const started=performance.now(),step=1000/(tier===2?60:tier?30:24)
   nextPaint=nextPaint?nextPaint+step:ts+step
   if(nextPaint<ts-1)nextPaint=ts+step
   if(pendingSize)size()
   const t=clock
   c.clearRect(660,275,680,740)
-  drift(t);breathe(t)
+  if(tier===2){drift(t);breathe(t)}
   c.save();c.globalCompositeOperation='lighter'
   for(let i=0;i<(tier?24:15);i++){
    const x=692+i*131%585+14*sin(i+t*.001),y=987-(t*(.019+.004*(i%6))+i*174)%630
    c.globalAlpha=Math.min(1,(987-y)/65,(y-357)/65)*(.48+.45*sin(t*.002+i))
-   c.fillStyle='#99dfff';c.fillRect(x,y,1+i%3,2+i%3)
+   c.fillStyle='#ded1ff';c.fillRect(x,y,1+i%3,2+i%3)
   }
   lightning(t);c.restore()
-  slow=Math.max(0,slow+(performance.now()-started>15?1:-.35))
-  if(tier>0&&slow>34){tier--;slow=0;pendingSize=true}
+  slow=Math.max(0,slow+(performance.now()-started>11?1:-.35))
+  if(tier>0&&slow>10){tier--;slow=0;pendingSize=true}
  }
  function sync(){
-  const on=visible&&!document.hidden&&!reduce.matches&&img.complete&&img.naturalWidth
+  const on=ready&&visible&&!document.hidden&&!reduce.matches&&img.complete&&img.naturalWidth
   canvas.hidden=!on
   if(!on){cancelAnimationFrame(frame);frame=0;stamp=null;nextPaint=0;return}
   if(!frame){pendingSize=true;frame=requestAnimationFrame(draw)}
  }
  tier=budget()
+ // Leave the first paint and image decoding free of canvas work.
+ const init=()=>{ready=true;sync()}
+ function afterPaint(){requestAnimationFrame(()=>{
+   if(window.requestIdleCallback)requestIdleCallback(init,{timeout:500})
+   else requestAnimationFrame(init)
+ })}
+ if(document.readyState==="complete")afterPaint()
+ else addEventListener("load",afterPaint,{once:true})
  img.addEventListener('load',()=>{pendingSize=true;sync()})
  document.addEventListener('visibilitychange',sync)
  reduce.addEventListener?.('change',sync)

@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#091626">
+<meta name="theme-color" content="#050509">
 <link rel="icon" type="image/svg+xml" href="crest.svg">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
+<link rel="preload" as="image" href="vergil-small.webp" media="(max-width:720px)" fetchpriority="high">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
@@ -71,8 +72,8 @@ header .brand .crest{display:block;flex:none;width:clamp(36px,7vw,46px);height:a
   }
   .hero.offscreen h1 span{animation-play-state:paused}
   .waiting{opacity:0;transform:translateY(14px)}
-  main .arrived, .hero section :is(.tag,.actions,.about).arrived{animation:soft-entry 1.12s cubic-bezier(.2,.68,.24,1) var(--pause,0ms) backwards}
-  .profile-quote.arrived{animation-duration:1.45s}
+  main .arrived, .hero section :is(.tag,.actions,.about).arrived{animation:soft-entry .68s cubic-bezier(.22,1,.36,1) var(--pause,0ms) backwards}
+  .profile-quote.arrived{animation-duration:.75s}
   .waiting:focus-within,.arrived:focus-within{opacity:1;transform:none;animation:none}
   @keyframes soft-entry{
     from{opacity:0;transform:translateY(14px)}
@@ -171,11 +172,17 @@ html:has(#reader[open]){overflow:hidden}
   #reader .close-book{top:0;right:10px}
 }
 </style>
-<link rel="stylesheet" href="olympus.css">
 <link rel="stylesheet" href="agora.css">
 <link rel="stylesheet" href="night.css">
+<link rel="stylesheet" href="violet.css">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Ardygancio — Independent Developer">
+<meta property="og:image" content="vergil.webp">
 </head>
 <body>
+<canvas id="energy" aria-hidden="true"></canvas><div id="progress"></div>
+<nav id="dock" hidden><a href="#profile">Profile</a><a href="#building">Regalia</a><a href="#melodies">Music</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#top" aria-label="Back to top">↑</a></nav>
 <main id="top">
 
 <div class="night">
@@ -184,9 +191,9 @@ html:has(#reader[open]){overflow:hidden}
 <div class="veil"></div>
 <div class="bar">
 <a class="brand" href="#top"><svg width="38" height="40" viewBox="0 0 40 40" fill="#e5f8ff"><path d="M1 37L22 1 12 27 26 22 9 33Z"/><path d="M23 9L39 37 29 31 21 15Z" fill="#8ad9ff"/><path d="M1 28L38 16 17 25Z"/></svg>ARDYGANCIO</a>
-<div class="links"><button id="language" type="button" aria-label="Switch to Indonesian"><span class="selected" lang="en">EN</span><span lang="id">ID</span></button><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></div></div>
+<nav class="links"><button id="language" type="button" aria-label="ENID · Switch to Indonesian"><span class="selected" lang="en">EN</span><span lang="id">ID</span></button><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></nav></div>
 <div class="copy"><div class="kicker">Web3 Enthusiast</div>
-<div class="title" role="heading" aria-level="1">App &amp; Web<i>Developer</i></div>
+<h1 class="title">App &amp; Web<i>Developer</i></h1>
 <div class="hero-links"><a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a>
 <a class="scroll-link" href="#profile">Scroll Down <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v15m-6-6 6 6 6-6"/></svg></a></div>
 <figure class="vergil-quote"><blockquote>“Without strength, you cannot protect anything.”</blockquote><figcaption>Vergil</figcaption></figure>
@@ -196,12 +203,14 @@ html:has(#reader[open]){overflow:hidden}
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
-      <img id="photo" src="profile.webp" width="752" height="1376" alt="Ardygancio" loading="lazy" decoding="async">
+      <img fetchpriority="low" id="photo" src="profile.webp" width="752" height="1376" alt="Ardygancio" loading="lazy" decoding="async">
     </div>
     <div>
       <p class="label">01 &nbsp; / &nbsp; Profile</p>
       <h2 id="profile-title"><span>Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro">I’m just an ordinary guy, no one special. I love music, gaming, and learning new things. Every day, I try to be a little better than I was yesterday.</p>
+      <p class="intro">I'm Ardygancio, an independent developer and Web3 enthusiast with a passion for technology, music, gaming, and the art of building things.</p>
+      <p class="intro">I'm currently building Regalia Terminal while continuing to explore new ideas, improve my craft, and turn curiosity into meaningful digital products.</p>
+      <p class="motto">Quiet ambition. Relentless improvement.</p>
       <svg class="signature" role="img" aria-label="Ardy Gancio" viewBox="0 0 356 112" width="267" height="84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <g transform="translate(32 12) rotate(-4 140 50) skewX(-19)" stroke-width="2.35">
           <path pathLength="1" style="--ink-time:340ms;--ink-delay:0ms" d="M-4 53C-10 70 0 69 12 48S36 -3 41 1C45 4 30 59 43 64" />
@@ -225,28 +234,31 @@ html:has(#reader[open]){overflow:hidden}
       </ul>
     </div>
   </article>
-  <article id="melodies" aria-labelledby="melody-title">
-    <h2 id="melody-title">My Favorite <em>Melody Piano</em></h2>
-    <div class="music-panel">
-     <table aria-labelledby="melody-title"><tbody>
-      <tr>
-        <th scope="row"><strong>River Flows in You</strong></th>
-        <td><audio preload="none" src="river-flows-in-you.m4a"></audio>
-         <button type="button" aria-label="Play River Flows in You"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
-      </tr>
-      <tr>
-        <th scope="row"><strong>Davy Jones</strong></th>
-        <td><audio preload="none" src="davy-jones.m4a"></audio>
-         <button type="button" aria-label="Play Davy Jones"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
-      </tr>
-      <tr>
-        <th scope="row"><strong>Interstellar</strong></th>
-        <td><audio preload="none" src="interstellar.m4a"></audio>
-         <button type="button" aria-label="Play Interstellar"><svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path class="start-note" d="M5 2.5v15L17 10Z"/><path class="hold-note" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button></td>
-      </tr>
-     </tbody></table>
-     <div role="status"></div>
+
+  <article id="building">
+    <div class="glass">
+      <div>
+        <p class="label">Currently Building</p>
+        <img src="regalia.svg" alt="" loading="lazy" width="86" height="71">
+        <h2>Regalia Terminal</h2>
+        <p class="status"><span>In Development</span> · <span>Private Beta</span></p>
+        <p class="intro">An independent risk intelligence and monitoring platform for Hyperliquid traders. Built to make portfolio exposure, liquidation risk, and market activity easier to understand.</p>
+      </div>
+      <div class="features">
+        <h3>Available in beta</h3>
+        <ul><li>Portfolio Monitoring</li><li>Liquidation Risk Alerts <small>Local</small></li><li>Read-Only Wallet Tracking</li><li>Risk Intelligence</li></ul>
+        <h3>In Development</h3>
+        <ul><li>Telegram Notifications</li><li>Cloud-Based Monitoring</li></ul>
+      </div>
     </div>
+  </article>
+  <article id="melodies">
+    <h2>My Favorite Music</h2>
+    <p class="intro">Some songs feel like memories I never want to lose.</p>
+    <div id="genres"></div>
+    <div id="albums"></div>
+    <div id="player" hidden><strong></strong><button id="priorTrack">←</button><audio controls preload="none"></audio><button id="nextTrack">→</button></div>
+    <div role="status"></div>
   </article>
   <article id="vision" class="vision" aria-labelledby="vision-title">
     <div>
@@ -267,11 +279,11 @@ html:has(#reader[open]){overflow:hidden}
     <div>
       <p class="label">03 &nbsp; / &nbsp; Web3</p>
       <h2 id="projects-title">Current <em>Contributions</em></h2>
-      <p class="intro">I’m currently contributing to these two Web3 projects.</p>
+      <p class="intro">I participate in both communities independently. The links below are my personal referrals.</p>
     </div>
     <ul>
       <li><a href="https://x.com/KinIdentity" target="_blank" rel="noopener noreferrer">
-        <img src="data:image/webp;base64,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" width="74" height="74" alt="" loading="lazy">
+        <img src="kin.webp" width="74" height="74" alt="" loading="lazy">
         <span><strong>Kin Identity</strong><small>@KinIdentity on X</small></span>
         <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
       </a>
@@ -282,7 +294,7 @@ html:has(#reader[open]){overflow:hidden}
         </div>
       </li>
       <li><a href="https://x.com/SibleNetworkAI" target="_blank" rel="noopener noreferrer">
-        <img src="data:image/webp;base64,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" width="74" height="74" alt="" loading="lazy">
+        <img src="sible.webp" width="74" height="74" alt="" loading="lazy">
         <span><strong>Sible Network</strong><small>@SibleNetworkAI on X</small></span>
         <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
       </a>
@@ -325,22 +337,13 @@ html:has(#reader[open]){overflow:hidden}
       </li>
     </ul>
   </article>
-  <article id="cinema" aria-labelledby="cinema-title">
-   <div class="film-copy">
-    <h2 id="cinema-title">Vergil <em>in Motion</em></h2>
-   </div>
-   <figure>
-    <div class="screen">
-     <video id="edit-two" aria-label="Vergil edit with original sound by gr6yvfx" playsinline controls preload="none" poster="vergil-02.webp" src="vergil-02.mp4"></video>
-    </div>
-   </figure>
-  </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <img class="panorama" src="rift.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
+    <img class="panorama" fetchpriority="low" src="rift.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
     <p class="label">05 &nbsp; / &nbsp; Contact</p>
     <h2 id="contact-title">Let’s collaborate.</h2>
     <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+    <div class="tools"><button aria-live="polite" id="copyEmail">Copy email</button><time id="jakarta"></time></div>
     <nav class="contact-social" aria-label="Social media">
       <p class="label">Social Media</p>
       <ul>
@@ -379,6 +382,27 @@ const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
 const idText={
+  "I'm Ardygancio, an independent developer and Web3 enthusiast with a passion for technology, music, gaming, and the art of building things.": "Saya Ardygancio, pengembang independen dan penggemar Web3. Saya menyukai teknologi, musik, gim, dan seni menciptakan sesuatu.",
+  "I'm currently building Regalia Terminal while continuing to explore new ideas, improve my craft, and turn curiosity into meaningful digital products.": "Saat ini saya mengembangkan Regalia Terminal sambil menjelajahi ide baru, mengasah keterampilan, dan mengubah rasa ingin tahu menjadi produk digital yang bermakna.",
+  "Quiet ambition. Relentless improvement.": "Berambisi dalam diam. Terus menjadi lebih baik.",
+  "An independent risk intelligence and monitoring platform for Hyperliquid traders. Built to make portfolio exposure, liquidation risk, and market activity easier to understand.": "Platform independen untuk analisis dan pemantauan risiko bagi trader Hyperliquid. Dirancang agar eksposur portofolio, risiko likuidasi, dan aktivitas pasar lebih mudah dipahami.",
+  "Some songs feel like memories I never want to lose.": "Ada lagu yang terasa seperti kenangan yang tak ingin saya lupakan.",
+  "I participate in both communities independently. The links below are my personal referrals.": "Saya berpartisipasi secara mandiri di kedua komunitas ini. Tautan di bawah adalah tautan referal pribadi saya.",
+  "Currently Building": "Sedang Saya Kembangkan",
+  "In Development": "Dalam Pengembangan",
+  "Private Beta": "Beta Terbatas",
+  "Available in beta": "Tersedia di versi beta",
+  "Portfolio Monitoring": "Pemantauan Portofolio",
+  "Liquidation Risk Alerts": "Peringatan Risiko Likuidasi",
+  "Local": "Lokal",
+  "Read-Only Wallet Tracking": "Pelacakan Dompet Hanya Baca",
+  "Risk Intelligence": "Analisis Risiko",
+  "Telegram Notifications": "Notifikasi Telegram",
+  "Cloud-Based Monitoring": "Pemantauan Berbasis Cloud",
+  "Music": "Musik",
+  "Copy email": "Salin email",
+  "My Favorite Music": "Musik Favorit Saya"
+,
  "Profile": "Profil",
  "Books": "Buku",
  "Contact ↗": "Kontak ↗",
@@ -390,13 +414,10 @@ const idText={
  "“Without strength, you cannot protect anything.”": "“Tanpa kekuatan, kau tak bisa melindungi apa pun.”",
  "01 / Profile": "01 / Profil",
  "Hi, I’m": "Halo, saya",
- "I’m just an ordinary guy, no one special. I love music, gaming, and learning new things. Every day, I try to be a little better than I was yesterday.": "Saya hanya manusia biasa, bukan siapa-siapa. Saya suka musik, bermain gim, dan mempelajari hal baru. Setiap hari, saya berusaha menjadi sedikit lebih baik dari kemarin.",
  "Areas of focus": "Bidang yang saya tekuni",
  "App development and prototyping": "Pengembangan aplikasi dan pembuatan prototipe",
  "Responsive websites and interactive animation": "Situs responsif dan animasi interaktif",
  "Digital wallets and Web3 user experience": "Dompet digital dan pengalaman pengguna Web3",
- "My Favorite": "Melodi Piano",
- "Melody Piano": "Favorit Saya",
  "02 / Vision & Mission": "02 / Visi & Misi",
  "My vision": "Visi saya",
  "I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.": "Saya ingin membuat aplikasi dan situs yang mudah digunakan sejak pertama kali dibuka, bahkan oleh orang yang baru mengenal teknologi digital.",
@@ -406,7 +427,6 @@ const idText={
  "Explore ways to help newcomers understand Web3 transactions before they sign.": "Mencari cara agar pengguna baru memahami transaksi Web3 sebelum menandatanganinya.",
  "Current": "Kontribusi",
  "Contributions": "Saat Ini",
- "I’m currently contributing to these two Web3 projects.": "Saat ini saya berkontribusi dalam dua proyek Web3 berikut.",
  "@KinIdentity on X": "@KinIdentity di X",
  "@SibleNetworkAI on X": "@SibleNetworkAI di X",
  "Kin Identity is building a way for apps to check that a user is human without learning who they are.": "Kin Identity membantu aplikasi memastikan penggunanya manusia tanpa mengungkap identitas mereka.",
@@ -550,18 +570,22 @@ const summariesID=[
 ]
 const languageButton=document.querySelector('#language')
 const translatedText=[]
+function collectTranslations(){
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 while(walker.nextNode()){
   const node=walker.currentNode
+  if(!node.data.trim()||node.parentElement.closest('script,#albums,#genres,#player'))continue
   const key=node.data.trim().replace(/\s+/g,' ')
   const value=node.parentElement.matches('#books-title em')?'Favorit':idText[key]
   if(typeof value==='string')translatedText.push([node,node.data,node.data.replace(node.data.trim(),value)])
+}
 }
 const labels=[...document.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')])
 const enTitle=document.title
 const meta=document.querySelector('meta[name="description"]')
 const enMeta=meta.content
 languageButton.addEventListener('click',()=>{
+  if(!translatedText.length)collectTranslations()
   const id=document.documentElement.lang==='en'
   document.documentElement.lang=id?'id':'en'
   document.title=id?'Ardygancio — Pengembang Aplikasi dan Web · Peminat Web3':enTitle
@@ -569,11 +593,10 @@ languageButton.addEventListener('click',()=>{
   for(const [node,en,local] of translatedText)node.data=id?local:en
   for(const [el,en] of labels){
     if(el.closest('#melodies'))continue
-    el.setAttribute('aria-label',id?en.replace(/^Open /,'Buka ').replace(' by ',' karya ').replace(/^Join /,'Gabung ').replace('Social media','Media sosial').replace('opens in a new tab','terbuka di tab baru').replace('Book summary','Ringkasan buku').replace('Vergil edit with original sound','Video Vergil dengan suara asli'):en)
+    el.setAttribute('aria-label',id?en.replace('Back to top','Kembali ke atas').replace(/^Open /,'Buka ').replace(' by ',' karya ').replace(/^Join /,'Gabung ').replace('Social media','Media sosial').replace('opens in a new tab','terbuka di tab baru').replace('Book summary','Ringkasan buku').replace('Vergil edit with original sound','Video Vergil dengan suara asli'):en)
   }
-  languageButton.setAttribute('aria-label',id?'Ganti ke bahasa Inggris':'Switch to Indonesian')
+  languageButton.setAttribute('aria-label',id?'ENID · Ganti ke bahasa Inggris':'ENID · Switch to Indonesian')
   languageButton.querySelectorAll('span').forEach(span=>span.classList.toggle('selected',span.lang===document.documentElement.lang))
-  document.querySelectorAll('#melodies audio').forEach(a=>a.dispatchEvent(new Event('languagechange')))
   document.querySelector('#melodies [role=status]').textContent=''
 })
 
@@ -761,7 +784,7 @@ function settle(dir,progress=0,commit=true){
   if(!sheet) prepare(dir);
   const target=commit?1:0;
   motion=sheet.animate([{transform:rotation(dir,progress)},{transform:rotation(dir,target)}],
-    {duration:160+420*Math.abs(target-progress),easing:'cubic-bezier(.2,.65,.27,1)',fill:'forwards'});
+    {duration:150+320*Math.abs(target-progress),easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
   motion.onfinish=finish;
 }
 function step(dir){
@@ -794,7 +817,7 @@ spread.addEventListener('pointermove',e=>{
     spread.classList.add('dragging');
     if(!reducedMotion.matches) prepare(dir);
   }
-  g.progress=Math.max(0,Math.min(1,dx*g.dir/(1.45*g.width)));
+  g.progress=Math.max(0,Math.min(1,dx*g.dir/(1.08*g.width)));
   if(sheet) sheet.style.transform=rotation(g.dir,g.progress);
 });
 function release(e){
@@ -808,7 +831,7 @@ function release(e){
     return;
   }
   const fast=e.timeStamp-g.t<320 && (g.x-e.clientX)*g.dir>27;
-  settle(g.dir,g.progress,up && (fast || g.progress>.26));
+  settle(g.dir,g.progress,up && (fast || g.progress>.21));
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture']) spread.addEventListener(type,release);
 let expanding;
@@ -879,91 +902,15 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(item);
     }
   });
-  document.querySelectorAll('header, h1, .tag, .actions, .about, .details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
+  document.querySelectorAll('header, .tag, .actions, .about, .details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
     item.classList.add('waiting');
     reveal.observe(item);
   });
 }
 
 </script>
-<script src="aura.js" defer></script><script src="cut.js"></script><script>
-(() => {
- const film=document.getElementById('edit-two')
- const tracks=[...document.querySelectorAll('#melodies audio')]
- const message=document.querySelector('#melodies [role=status]')
- function pauseOthers(current){
-   for(const player of [...tracks,film]){
-     if(player!==current&&!player.paused)player.pause()
-   }
- }
- for(const track of tracks){
-   const row=track.closest('tr')
-   const button=row.querySelector('button')
-   const title=row.querySelector('strong').textContent
-   function updateButton(){
-     const playing=!track.paused&&!track.ended
-     row.classList.toggle('playing',playing)
-     button.setAttribute('aria-label',(document.documentElement.lang==='id'?(playing?'Jeda ':'Putar '):(playing?'Pause ':'Play '))+title)
-   }
-   button.addEventListener('click',async()=>{
-     message.textContent=''
-     if(!track.paused){track.pause();return}
-     pauseOthers(track)
-     try{await track.play()}
-     catch(error){
-       if(error.name!=='AbortError')message.textContent=document.documentElement.lang==='id'?'Gagal memutar '+title+'. Coba lagi.':'Unable to play '+title+'. Please try again.'
-     }
-   })
-   for(const event of ['play','pause','ended','error','languagechange'])track.addEventListener(event,updateButton)
- }
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let inside=false, high=0, stoppedAt=null, attempt=0
- function stop(){
-   ++attempt
-   film.pause()
-   if(film.currentTime>0)film.currentTime=0
- }
- async function start(){
-   if(document.hidden||reduced.matches)return
-   const id=++attempt
-   try{await film.play()}
-   catch(error){
-     if(id!==attempt||error.name!=='NotAllowedError'||film.muted)return
-     film.muted=true
-     try{await film.play()}catch{/* Native controls remain available. */}
-   }
- }
- function scrollCheck(){
-   if(!inside)return
-   const y=window.scrollY
-   if(stoppedAt!==null){
-     stoppedAt=Math.min(stoppedAt,y)
-     if(y-stoppedAt>=16){
-       stoppedAt=null
-       high=y
-       start()
-     }
-   }else if(high-y>=12){
-     stoppedAt=y
-     stop()
-   }else high=Math.max(high,y)
- }
- film.addEventListener('play',()=>{if(!film.paused)pauseOthers(film);stoppedAt=null;high=window.scrollY})
- new IntersectionObserver(([entry])=>{
-   const shown=entry.intersectionRatio>=.5
-   if(shown===inside)return
-   inside=shown
-   high=window.scrollY
-   stoppedAt=null
-   if(inside)start()
-   else stop()
- },{threshold:[0,.5]}).observe(film)
- window.addEventListener('scroll',scrollCheck,{passive:true})
- document.addEventListener('visibilitychange',()=>{
-   if(document.hidden)stop()
-   else if(inside&&stoppedAt===null)start()
- })
-})()
-</script>
-</body>
-</html>
+<script src="aura.js" defer></script>
+<script src="cut.js" defer></script>
+<script src="music.js" defer></script>
+<script src="violet.js" defer></script>
+</body></html>

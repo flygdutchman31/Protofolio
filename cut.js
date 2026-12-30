@@ -21,7 +21,7 @@
  const flare=document.createElement('canvas')
  flare.width=flare.height=128
  const g=flare.getContext('2d'),light=g.createRadialGradient(64,64,0,64,64,64)
- ;['#ffffff','#99efffcc','#529eff68','#393eff25','#101aae00'].forEach((v,i)=>light.addColorStop([0,.055,.23,.55,1][i],v))
+ ;['#ffffff','#ded1ffcc','#b47cff68','#924bff25','#40117d00'].forEach((v,i)=>light.addColorStop([0,.055,.23,.55,1][i],v))
  g.fillStyle=light;g.fillRect(0,0,128,128)
  function glow(x,y,w,h,alpha){
   c.globalAlpha=alpha;c.drawImage(flare,x-w,y-h,w*2,h*2)
@@ -95,9 +95,9 @@
   const weight=(j?.86:1)*Math.min(1.28,.62+r/220)
   edge(3.6*weight,'#020c25',.78,1.1)
   c.globalCompositeOperation='lighter'
-  edge(10*weight,'#216aff',.16)
-  edge(3.6*weight,'#2799ff',.65)
-  edge(1.38*weight,'#d6faff',.98)
+  edge(10*weight,'#40117d',.16)
+  edge(3.6*weight,'#924bff',.65)
+  edge(1.38*weight,'#ffffff',.98)
   if(u<1)glow(x(end),y(end),r*.25,r*.078,Math.sin(Math.PI*u))
   c.restore()
  }
@@ -106,7 +106,7 @@
  run()
  }
  addEventListener('pointerdown',e=>{
-  start=e.isPrimary&&e.button===0&&!low.matches&&!e.target.closest('a,button,dialog,input,textarea,select,[contenteditable]')?e:null
+  start=e.pointerType==="mouse"&&e.target.closest(".night")&&e.isPrimary&&e.button===0&&!low.matches&&!e.target.closest('a,button,dialog,input,textarea,select,[contenteditable]')?e:null
  },{passive:true})
  addEventListener('pointermove',e=>{
   if(start&&Math.hypot(start.clientX-e.clientX,start.clientY-e.clientY)>10)start=null
