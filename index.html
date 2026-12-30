@@ -257,6 +257,10 @@ html:has(#reader[open]){overflow:hidden}
     <p class="intro">Some songs feel like memories I never want to lose.</p>
     <div id="genres"></div>
     <div id="albums"></div>
+    <div id="pianoPanel" hidden>
+      <h2 id="pianoTitle"></h2>
+      <div id="pianoList" role="list" aria-labelledby="pianoTitle"></div>
+    </div>
     <div id="player" hidden><strong></strong><button id="priorTrack">←</button><audio controls preload="none"></audio><button id="nextTrack">→</button></div>
     <div role="status"></div>
   </article>
