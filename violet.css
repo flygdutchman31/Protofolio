@@ -1,10 +1,10 @@
 :root {
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --gold: #ded1ff;
+  --gold: #dce3ec;
   --night: #050509;
 }
 :focus-visible {
-  outline: 2px solid #ded1ff;
+  outline: 2px solid #dce3ec;
   outline-offset: 3px;
 }
 #energy,
@@ -18,8 +18,8 @@
   z-index: 110;
 }
 #progress {
-  height: 2px;
-  background: linear-gradient(90deg, #924bff, #ded1ff);
+  height: 1px;
+  background: linear-gradient(90deg, #aab4c244, #edf2f799);
   transform-origin: left;
 }
 .night .links a,
@@ -35,9 +35,9 @@
   transform: translateX(-50%);
   z-index: 80;
   display: flex;
-  background: #090918eb;
+  background: #080b10eb;
   backdrop-filter: blur(10px);
-  border: 1px solid #ded1ff40;
+  border: 1px solid #dce3ec40;
   border-radius: 32px;
   padding: 3px;
   box-shadow: 0 6px 24px #0006;
@@ -55,13 +55,13 @@
 }
 #dock a[aria-current],
 #dock a:hover {
-  background: #924bff38;
-  color: #eee6ff;
+  background: #dce3ec21;
+  color: #ffffff;
 }
 #dock a:last-child {
   background:
-    radial-gradient(circle, #100e20 62%, transparent 65%),
-    conic-gradient(#b47cff var(--angle), #ffffff20 0);
+    radial-gradient(circle, #10151d 62%, transparent 65%),
+    conic-gradient(#cad3df var(--angle), #ffffff20 0);
   font-size: 19px;
   padding: 0;
 }
@@ -70,7 +70,7 @@
 }
 #profile .motto {
   font: italic 19px/1.4 Georgia;
-  color: #ded1ff;
+  color: #dce3ec;
   margin: 22px 0 10px;
 }
 #building,
@@ -86,7 +86,7 @@
 #projects li {
   position: relative;
   border-radius: 22px;
-  border: 1px solid #ded1ff38;
+  border: 1px solid #dce3ec38;
   transition:
     transform 0.26s var(--ease),
     border-color 0.25s;
@@ -147,7 +147,7 @@
   margin-left: 6px;
 }
 #melodies:after {
-  background: radial-gradient(ellipse at 32% 60%, #40117d55, transparent 70%);
+  background: radial-gradient(ellipse at 32% 60%, #23304244, transparent 70%);
 }
 #genres,
 .tools,
@@ -164,16 +164,16 @@
 .tools {
   justify-content: center;
   gap: 20px;
-  color: #ded1ff;
+  color: #dce3ec;
 }
 #melodies button,
 #copyEmail {
   min-height: 44px;
   min-width: 44px;
   cursor: pointer;
-  color: #eee9ff;
-  border: 1px solid #ded1ff45;
-  background: #ded1ff09;
+  color: #f0f3f7;
+  border: 1px solid #dce3ec45;
+  background: #dce3ec09;
   border-radius: 30px;
   padding: 0 16px;
   transition: background 0.2s;
@@ -184,7 +184,7 @@
 #melodies button[aria-pressed="true"],
 #melodies button:hover,
 #copyEmail:hover {
-  background: #553686;
+  background: #374453;
   color: white;
 }
 #albums {
@@ -194,7 +194,7 @@
   gap: 16px;
   padding: 10px 0 20px;
   scrollbar-width: thin;
-  scrollbar-color: #7954a0 transparent;
+  scrollbar-color: #718092 transparent;
 }
 .record {
   scroll-snap-align: start;
@@ -203,7 +203,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: linear-gradient(155deg, var(--tint), #10101c 72%);
+  background: linear-gradient(155deg, var(--tint), #0c1016 72%);
 }
 .cover {
   margin: 6px auto 16px;
@@ -226,20 +226,20 @@
   line-height: 1.2;
 }
 .record span {
-  color: #ded1ff;
+  color: #dce3ec;
   margin-bottom: 12px;
 }
 #melodies .heart {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #0c091ce8;
+  background: #090d12e8;
   padding: 0;
   font-size: 19px;
 }
 #melodies .heart[aria-pressed="true"] {
-  color: #deaaff;
-  background: #40117d;
+  color: #ffffff;
+  background: #394757;
 }
 #melodies .record a {
   margin-top: auto;
@@ -254,7 +254,7 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 16px;
-  background: #191429;
+  background: #141a22;
   border-radius: 16px;
   margin-top: 16px;
 }
@@ -263,7 +263,7 @@ audio {
 }
 #projects li {
   padding: 18px;
-  background: #12152a80;
+  background: #121a2480;
 }
 #reader .paper {
   overflow: auto;
@@ -308,7 +308,7 @@ audio {
   @media (hover: hover) {
     :is(.glass, .record, #projects li):hover {
       transform: translateY(-4px);
-      border-color: #ded1ff80;
+      border-color: #dce3ec80;
     }
     :is(.glass, .record, #projects li):hover:before {
       content: "";
@@ -347,8 +347,8 @@ audio {
     linear-gradient(
       90deg,
       #050509fa,
-      #090718da 26%,
-      #13082a93 45%,
+      #06090eda 26%,
+      #0b101893 45%,
       transparent 66%
     ),
     linear-gradient(#050509ee, transparent 23%, transparent 73%, #050509);
@@ -357,11 +357,11 @@ audio {
   .night .veil {
     background: linear-gradient(
       #050509f5,
-      #09061799 9%,
+      #070a0e99 9%,
       transparent 20%,
       transparent 36%,
-      #110921a8 48%,
-      #080611 69%,
+      #090e15a8 48%,
+      #06080c 69%,
       #050509
     );
   }
@@ -370,11 +370,11 @@ audio {
   .night .veil {
     background: linear-gradient(
       #050509f5,
-      #09061799 10%,
+      #070a0e99 10%,
       transparent 20%,
       transparent 31%,
-      #110921c9 43%,
-      #080611 64%,
+      #090e15c9 43%,
+      #06080c 64%,
       #050509
     );
   }
@@ -385,11 +385,11 @@ audio {
 #language .selected,
 .details .label,
 .details h2 em {
-  color: #ded1ff;
+  color: #dce3ec;
 }
 .night .hero-links .go {
-  background: linear-gradient(120deg, #40117d66, #19153199);
-  border-color: #b47cffaa;
+  background: linear-gradient(120deg, #bcc9d826, #131b2699);
+  border-color: #cad3df80;
 }
 #building .features h3 {
   margin: 0;
@@ -548,7 +548,7 @@ html {
   color: #aabacf;
 }
 #pianoList .heart[aria-pressed="true"] {
-  color: #deaaff;
+  color: #ffffff;
 }
 #pianoList .play {
   display: grid;

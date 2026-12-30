@@ -101,15 +101,15 @@
       ctx.globalAlpha = (1 - age) ** 2;
       if (p.kind === "glow") {
         const g = ctx.createRadialGradient(x, y, 0, x, y, 82);
-        g.addColorStop(0, "#ded1ff30");
-        g.addColorStop(0.35, "#924bff20");
+        g.addColorStop(0, "#ded1ff20");
+        g.addColorStop(0.35, "#924bff10");
         g.addColorStop(1, "#40117d00");
         ctx.fillStyle = g;
         ctx.fillRect(x - 82, y - 82, 164, 164);
       } else if (p.kind === "ring") {
         ctx.beginPath();
-        ctx.arc(x, y, 6 + age * 42, 0, Math.PI * 2);
-        ctx.strokeStyle = "#ded1ff";
+        ctx.arc(x, y, 6 + age * 34, 0, Math.PI * 2);
+        ctx.strokeStyle = "#ded1ff99";
         ctx.stroke();
       } else {
         ctx.fillStyle = p.color;
