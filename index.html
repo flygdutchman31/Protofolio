@@ -4,71 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="crest.svg">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
-<link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="vergil-ultra.webp" fetchpriority="high">
+<link rel="preload" href="mist-small.webp" as="image" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" href="mist.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="display-v3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="figure-480.webp 480w, figure-800.webp 800w" imagesizes="(max-width:760px) 60vw, 36vw" fetchpriority="high">
 <link rel="stylesheet" href="reader.css">
 <link rel="stylesheet" href="storm.css">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Ardygancio — Independent Developer">
-<meta property="og:image" content="mist.webp">
+<meta property="og:image" content="https://ardyganciosites.vercel.app/brand/social.png">
 </head>
 <body id="top">
-<div id="progress"></div>
-<nav id="dock" hidden><a href="#profile">Profile</a><a href="#building">Regalia</a><a href="#melodies">Piano</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#top" aria-label="Back to top"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a></nav>
 <header>
-<a class="brand" href="#top"><img src="crest.svg" width="44" alt="">ARDYGANCIO</a>
+<a class="brand" href="#top" aria-label="Ardygancio"><img class="mark" src="brand/monogram.svg" width="106" height="56" alt=""><img class="word" src="brand/wordmark.svg" width="234" height="24" alt=""></a>
 <nav id="menu"><a href="#top">Home</a><a href="#profile">About</a><a href="#building">Projects</a><a href="#melodies">Piano</a><a href="#books">Books</a><a class="mobile-contact" href="#contact">Contact</a></nav>
-<button id="language" aria-label="Switch to Indonesian"><span class="selected" lang="en">EN</span> / <span lang="id">ID</span></button>
+<button id="language" aria-label="EN / ID · Switch to Indonesian"><span class="selected" lang="en">EN</span> / <span lang="id">ID</span></button>
 <a class="cta" href="#contact">Contact <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
 <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
 </header>
 <main>
-<section class="hero">
+<section class="hero" aria-labelledby="headline">
 <div class="stage" aria-hidden="true">
-<img id="moon" src="moon.webp" alt="">
+<picture><source media="(max-width:760px)" srcset="moon-small.webp"><img id="moon" src="moon.webp" alt="" width="768" height="768"></picture>
 <div class="mist"></div>
 <!-- Static artwork © CAPCOM, DMC5SE_Vergil02, https://cdn.capcom-unity.com/2020/09/DMC5SE_Vergil02.jpg -->
-<canvas id="aura"></canvas>
+<div class="scene">
+<img id="figure" alt="" width="800" height="1280" src="figure-800.webp" srcset="figure-480.webp 480w, figure-800.webp 800w" sizes="(max-width:760px) 60vw, 36vw" fetchpriority="high">
+<canvas id="aura" hidden></canvas>
+</div>
 </div>
 <div class="copy">
 <div class="eyebrow">Independent Developer <b>·</b> Web3 Enthusiast</div>
-<h1 aria-label="Design. Develop. Evolve.">
-<svg viewBox="0 0 438 193" aria-hidden="true" fill-rule="evenodd"><defs>
-<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="-54" x2="15" y2="143"><stop stop-color="#35353b"/><stop offset=".23" stop-color="#87878e"/><stop offset=".4" stop-color="#42424a"/><stop offset=".68" stop-color="#aaaab2"/><stop offset="1" stop-color="#45454d"/></linearGradient>
-<path id="glyphD" d="M0 0H50L59 9V42L50 51H0Z M14 12V39H43L45 37V14L43 12Z"/>
-<path id="glyphE" d="M0 0H54V12H14V20H49V31H14V39H54V51H0Z"/>
-<path id="glyphS" d="M9 0H48L57 9V14H43V12H15V20H49L57 28V43L49 51H8L0 43V38H14V40H43V31H8L0 23V9Z"/>
-<path id="glyphI" d="M0 0H14V51H0Z"/>
-<path id="glyphG" d="M9 0H50L59 9V13H16L14 15V37L16 39H45V31H29V20H59V43L51 51H8L0 43V9Z"/>
-<path id="glyphN" d="M0 0H13L46 31V0H60V51H47L14 20V51H0Z"/>
-<path id="glyphV" d="M0 0H17L33 35 49 0H65L40 51H25Z"/>
-<path id="glyphL" d="M0 0H14V39H48V51H0Z"/>
-<path id="glyphO" d="M9 0H51L60 9V42L51 51H9L0 42V9Z M16 12L14 14V37L16 39H44L46 37V14L44 12Z"/>
-<path id="glyphP" d="M0 0H46L55 9V29L46 38H14V51H0Z M14 12V26H39L41 24V14L39 12Z"/>
-<path id="glyphdot" d="M0 36H15V51H0Z"/>
-</defs><g fill="#09090B" transform="translate(0 0) scale(1.01149 1)"><use href="#glyphD" x="0"/><use href="#glyphE" x="64"/><use href="#glyphS" x="123"/><use href="#glyphI" x="185"/><use href="#glyphG" x="204"/><use href="#glyphN" x="268"/><use href="#glyphdot" x="333"/></g>
-<g fill="#6200e8" transform="translate(0 66) scale(0.98427 1)"><use href="#glyphD" x="0"/><use href="#glyphE" x="64"/><use href="#glyphV" x="123"/><use href="#glyphE" x="193"/><use href="#glyphL" x="252"/><use href="#glyphO" x="305"/><use href="#glyphP" x="370"/><use href="#glyphdot" x="430"/></g>
-<g fill="url(#metal)" transform="translate(27 141) skewX(-31) scale(1.04 1)"><use href="#glyphE" x="0"/><use href="#glyphV" x="59"/><use href="#glyphO" x="129"/><use href="#glyphL" x="194"/><use href="#glyphV" x="229"/><use href="#glyphE" x="299"/><use href="#glyphdot" x="358"/></g>
-<path d="M0 129H438" stroke="#6200e8" stroke-width="2"/></svg></h1>
-<p>I’m Ardygancio, an independent developer building digital experiences across web, applications, and Web3.</p>
+<h1 id="headline" lang="en"><span>DESIGN.</span> <span>DEVELOP.</span> <span class="evolve">EVOLVE.</span></h1>
+<p>I'm Ardygancio, an independent developer crafting thoughtful digital experiences across web, applications, and Web3.</p>
 <div class="actions">
 <a class="cta" href="#building">Explore My Work <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
-<a class="cta secondary" href="#contact">Get In Touch <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+<a class="cta secondary" href="#contact">Get in Touch <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
 </div>
 <ul class="skills">
-<li><svg viewBox="0 0 32 32"><path d="M10 8 2 16l8 8M22 8l8 8-8 8M19 4l-6 24"/></svg><span>Web Dev<span>elopment</span></span></li>
-<li><svg viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="3"/><path d="M15 26h2M13 5h6"/></svg><span>App Dev<span>elopment</span></span></li>
-<li><svg viewBox="0 0 34 32"><defs><path id="cube" d="m7 1 6 3v7l-6 3-6-3V4zM1 4l6 3 6-3M7 7v7"/></defs><use href="#cube" x="10"/><use href="#cube" x="2" y="15"/><use href="#cube" x="18" y="15"/></svg><span>Web3<span> Exploration</span></span></li>
+<li><svg viewBox="0 0 32 32"><path d="M10 8 2 16l8 8M22 8l8 8-8 8M19 4l-6 24"/></svg><span>Web Development</span></li>
+<li><svg viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="3"/><path d="M15 26h2M13 5h6"/></svg><span>App Development</span></li>
+<li><svg viewBox="0 0 34 32"><defs><path id="cube" d="m7 1 6 3v7l-6 3-6-3V4zM1 4l6 3 6-3M7 7v7"/></defs><use href="#cube" x="10"/><use href="#cube" x="2" y="15"/><use href="#cube" x="18" y="15"/></svg><span>Web3 Exploration</span></li>
 </ul>
 </div>
 </section>
-<div class="ticker" aria-hidden="true"><div><span>Ardygancio</span><span>Creative Development</span><span class="wide">Web Applications</span><span>Web3</span><span class="wide">Regalia Terminal</span><span class="wide">Digital Experiences</span></div></div>
+<div class="ticker"><div><span>Ardygancio</span><span>Creative Development</span><span class="wide">Web Applications</span><span>Web3</span><span class="wide">Regalia Terminal</span><span class="wide">Digital Experiences</span></div></div>
+<figure class="quotation" lang="en">
+<blockquote>“Without strength, you cannot protect anything.”</blockquote>
+<figcaption>— VERGIL</figcaption>
+</figure>
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
@@ -77,8 +67,8 @@
     <div>
       <p class="label">01 &nbsp; / &nbsp; Profile</p>
       <h2 id="profile-title"><span>Hi, I’m</span> <em>Ardygancio.</em></h2>
-      <p class="intro">I'm Ardygancio, an independent developer and Web3 enthusiast with a passion for technology, music, gaming, and the art of building things.</p>
-      <p class="intro">I'm currently building Regalia Terminal while continuing to explore new ideas, improve my craft, and turn curiosity into meaningful digital products.</p>
+      <p class="intro">I'm an independent developer driven by curiosity, creativity, and the desire to build meaningful digital products. My interests span web development, applications, emerging technologies, and Web3.</p>
+      <p class="intro">Currently, I'm building Regalia Terminal while continuing to explore new ideas, refine my skills, and turn concepts into functional experiences.</p>
       <p class="motto">Quiet ambition. Relentless improvement.</p>
       <svg class="signature" role="img" aria-label="Ardy Gancio" viewBox="0 0 356 112" width="267" height="84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <g transform="translate(32 12) rotate(-4 140 50) skewX(-19)" stroke-width="2.35">
@@ -104,27 +94,34 @@
     </div>
   </article>
 
-  <article id="building">
-    <div class="glass">
+  <article id="building" aria-labelledby="selected">
+    <p class="label" id="selected">Selected work</p>
+    <div class="work">
       <div>
-        <p class="label">Currently Building</p>
-        <img src="regalia.svg" alt="" loading="lazy" width="86" height="71">
+        <img src="regalia.svg" alt="" loading="lazy" width="76" height="63">
         <h2>Regalia Terminal</h2>
-        <p class="status"><span>In Development</span> · <span>Private Beta</span></p>
-        <p class="intro">An independent risk intelligence and monitoring platform for Hyperliquid traders. Built to make portfolio exposure, liquidation risk, and market activity easier to understand.</p>
+        <p class="status">Private Beta</p>
+        <p class="intro">I’m building a read-only risk terminal for Hyperliquid traders. It brings portfolio exposure, market activity and liquidation risk into one view, without asking for a wallet signature.</p>
+        <p class="intro">I’m testing scheduled checks and Telegram alerts in a private pilot.</p>
+        <small>JavaScript · Node.js · Cloudflare Workers</small>
       </div>
-      <div class="features">
-        <h3>Available in beta</h3>
-        <ul><li>Portfolio Monitoring</li><li>Liquidation Risk Alerts <small>Local</small></li><li>Read-Only Wallet Tracking</li><li>Risk Intelligence</li></ul>
-        <h3>In Development</h3>
-        <ul><li>Telegram Notifications</li><li>Cloud-Based Monitoring</li></ul>
-      </div>
+      <figure><img src="regalia-demo.webp" loading="lazy" decoding="async" width="1440" height="900" alt="Regalia Terminal demo dashboard"><figcaption>Demo workspace with simulated portfolio data</figcaption></figure>
+    </div>
+    <div class="orbit">
+      <div><h3>Orbit Invoice</h3><p class="status">Stellar Testnet prototype</p></div>
+      <p class="intro">I built a prototype for small sellers to match invoices with verified Stellar Testnet payments using the exact XLM amount and a unique memo. No real funds are involved.</p>
     </div>
   </article>
-  <article id="melodies">
-<p class="label">Piano</p><h2 id="pianoTitle">Favorite Piano Melodies</h2>
+  <article id="melodies" aria-labelledby="pianoTitle">
+<div><p class="label">Piano</p><h2 id="pianoTitle">Favorite Piano Melodies</h2></div>
+    <div class="music">
       <div id="pianoList" role="list" aria-labelledby="pianoTitle"></div>
-    <div id="player" hidden><strong></strong><button id="priorTrack"><svg class="arrow prev" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button><audio controls preload="none"></audio><button id="nextTrack"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button></div>
+      <div id="player"><audio preload="none"></audio>
+        <div class="transport"></div>
+        <div class="timeline"><span id="elapsed">0:00</span><div class="wave"><svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path/></svg><input type="range" value="0" min="0" step=".1" disabled></div><span id="length">1:01</span></div>
+      </div>
+    </div>
+    <aside id="mini" hidden><strong></strong><div class="transport"></div><button id="dismiss"></button></aside>
     <div role="status"></div>
   </article>
   <article id="vision" class="vision" aria-labelledby="vision-title">
@@ -206,17 +203,18 @@
   </article>
   <footer id="contact" aria-labelledby="contact-title">
     <p class="label">05 &nbsp; / &nbsp; Contact</p>
-    <h2 id="contact-title">Let’s collaborate.</h2>
+    <h2 id="contact-title">Let's build something meaningful.</h2>
     <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
     <a class="email" href="mailto:ardyjustiin1@gmail.com">ardyjustiin1@gmail.com <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
     <div class="tools"><button aria-live="polite" id="copyEmail">Copy email</button><time id="jakarta"></time></div>
     <nav class="contact-social" aria-label="Social media">
       <p class="label">Social Media</p>
       <ul>
+        <li><a href="https://github.com/flygdutchman31" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><small>@flygdutchman31</small></a></li>
         <li><a href="https://www.tiktok.com/@ardygancio_" target="_blank" rel="noopener noreferrer" aria-label="TikTok @ardygancio_ (opens in a new tab)"> 
           <svg class="app-icon" aria-hidden="true" width="54" height="54" viewBox="-6 -6 36 36">
             <defs><path id="note-tiktok" d="M13 1h3.9c.3 3.2 2.2 5.3 5.5 5.6v4a10 10 0 0 1-5.5-1.8V16a7.3 7.3 0 1 1-8.6-7.2V13a3.25 3.25 0 1 0 4.7 3Z"/></defs>
-            <use href="#note-tiktok" fill="white"/>
+            <use href="#note-tiktok" fill="currentColor"/>
           </svg>
           <span><strong>TikTok</strong><small>@ardygancio_</small></span>
           <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
@@ -248,64 +246,71 @@ const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
 const idText={
- "Home":"Beranda","About":"Profil","Projects":"Proyek","Independent Developer":"Pengembang Independen","Contact":"Kontak",
- "I’m Ardygancio, an independent developer building digital experiences across web, applications, and Web3.":"Saya Ardygancio, pengembang independen yang membangun pengalaman digital untuk web, aplikasi, dan Web3.",
- "Explore My Work":"Lihat Karya","Get In Touch":"Hubungi Saya",
- "Development":"Development","Exploration":"Eksplorasi","Favorite Piano Melodies":"Melodi Piano Favorit",
-  "I'm Ardygancio, an independent developer and Web3 enthusiast with a passion for technology, music, gaming, and the art of building things.": "Saya Ardygancio, pengembang independen dan penggemar Web3. Saya menyukai teknologi, musik, gim, dan seni menciptakan sesuatu.",
-  "I'm currently building Regalia Terminal while continuing to explore new ideas, improve my craft, and turn curiosity into meaningful digital products.": "Saat ini saya mengembangkan Regalia Terminal sambil menjelajahi ide baru, mengasah keterampilan, dan mengubah rasa ingin tahu menjadi produk digital yang bermakna.",
+  "I'm Ardygancio, an independent developer crafting thoughtful digital experiences across web, applications, and Web3.": "Saya Ardygancio, pengembang independen yang merancang pengalaman digital untuk web, aplikasi, dan Web3.",
+  "Get in Touch": "Hubungi Saya",
+  "I'm an independent developer driven by curiosity, creativity, and the desire to build meaningful digital products. My interests span web development, applications, emerging technologies, and Web3.": "Saya pengembang independen yang senang bereksperimen dan menciptakan produk digital yang bermanfaat. Saya mendalami web, aplikasi, teknologi baru, dan Web3.",
+  "Currently, I'm building Regalia Terminal while continuing to explore new ideas, refine my skills, and turn concepts into functional experiences.": "Saat ini saya mengembangkan Regalia Terminal sambil menggali ide baru, mengasah keterampilan, dan mewujudkan gagasan menjadi produk yang bisa digunakan.",
+  "Let's build something meaningful.": "Mari ciptakan sesuatu yang berarti.",
+  "Selected work": "Karya pilihan",
+  "Web Development": "Pengembangan Web",
+  "App Development": "Pengembangan Aplikasi",
+  "Web3 Exploration": "Eksplorasi Web3",
+  "Creative Development": "Pengembangan Kreatif",
+  "Web Applications": "Aplikasi Web",
+  "Digital Experiences": "Pengalaman Digital",
+  "Stellar Testnet prototype": "Prototipe Stellar Testnet",
+  "Demo workspace with simulated portfolio data": "Tampilan demo dengan data portofolio simulasi",
+  "I’m building a read-only risk terminal for Hyperliquid traders. It brings portfolio exposure, market activity and liquidation risk into one view, without asking for a wallet signature.": "Saya mengembangkan terminal analisis risiko hanya baca untuk trader Hyperliquid. Eksposur portofolio, aktivitas pasar, dan risiko likuidasi terlihat dalam satu tampilan tanpa perlu tanda tangan dompet.",
+  "I’m testing scheduled checks and Telegram alerts in a private pilot.": "Saya sedang menguji pemantauan terjadwal dan notifikasi Telegram secara terbatas.",
+  "I built a prototype for small sellers to match invoices with verified Stellar Testnet payments using the exact XLM amount and a unique memo. No real funds are involved.": "Saya membuat prototipe bagi penjual kecil untuk mencocokkan tagihan dengan pembayaran terverifikasi di Stellar Testnet berdasarkan nominal XLM dan memo unik. Tidak ada dana sungguhan yang digunakan.",
+  "Home": "Beranda",
+  "About": "Profil",
+  "Projects": "Proyek",
+  "Independent Developer": "Pengembang Independen",
+  "Contact": "Kontak",
+  "Explore My Work": "Lihat Karya",
+  "Development": "Development",
+  "Exploration": "Eksplorasi",
+  "Favorite Piano Melodies": "Melodi Piano Favorit",
   "Quiet ambition. Relentless improvement.": "Berambisi dalam diam. Terus menjadi lebih baik.",
-  "An independent risk intelligence and monitoring platform for Hyperliquid traders. Built to make portfolio exposure, liquidation risk, and market activity easier to understand.": "Platform independen untuk analisis dan pemantauan risiko bagi trader Hyperliquid. Dirancang agar eksposur portofolio, risiko likuidasi, dan aktivitas pasar lebih mudah dipahami.",
   "I participate in both communities independently. The links below are my personal referrals.": "Saya berpartisipasi secara mandiri di kedua komunitas ini. Tautan di bawah adalah tautan referal pribadi saya.",
-  "Currently Building": "Sedang Saya Kembangkan",
-  "In Development": "Dalam Pengembangan",
   "Private Beta": "Beta Terbatas",
-  "Available in beta": "Tersedia di versi beta",
-  "Portfolio Monitoring": "Pemantauan Portofolio",
-  "Liquidation Risk Alerts": "Peringatan Risiko Likuidasi",
-  "Local": "Lokal",
-  "Read-Only Wallet Tracking": "Pelacakan Dompet Hanya Baca",
-  "Risk Intelligence": "Analisis Risiko",
-  "Telegram Notifications": "Notifikasi Telegram",
-  "Cloud-Based Monitoring": "Pemantauan Berbasis Cloud",
-  "Music": "Musik",
   "Copy email": "Salin email",
- "Profile": "Profil",
- "Books": "Buku",
- "Web3 Enthusiast": "Peminat Web3",
- "01 / Profile": "01 / Profil",
- "Hi, I’m": "Halo, saya",
- "Areas of focus": "Bidang yang saya tekuni",
- "App development and prototyping": "Pengembangan aplikasi dan pembuatan prototipe",
- "Responsive websites and interactive animation": "Situs responsif dan animasi interaktif",
- "Digital wallets and Web3 user experience": "Dompet digital dan pengalaman pengguna Web3",
- "02 / Vision & Mission": "02 / Visi & Misi",
- "My vision": "Visi saya",
- "I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.": "Saya ingin membuat aplikasi dan situs yang mudah digunakan sejak pertama kali dibuka, bahkan oleh orang yang baru mengenal teknologi digital.",
- "My mission": "Misi saya",
- "Test app prototypes with potential users and simplify the steps they find confusing.": "Menguji prototipe aplikasi bersama calon pengguna dan menyederhanakan langkah yang membingungkan.",
- "Build websites and apps that stay fast on slow mobile connections.": "Membuat situs dan aplikasi yang tetap cepat saat koneksi seluler lambat.",
- "Explore ways to help newcomers understand Web3 transactions before they sign.": "Mencari cara agar pengguna baru memahami transaksi Web3 sebelum menandatanganinya.",
- "Current": "Kontribusi",
- "Contributions": "Saat Ini",
- "@KinIdentity on X": "@KinIdentity di X",
- "@SibleNetworkAI on X": "@SibleNetworkAI di X",
- "Kin Identity is building a way for apps to check that a user is human without learning who they are.": "Kin Identity membantu aplikasi memastikan penggunanya manusia tanpa mengungkap identitas mereka.",
- "Sible Network develops AI tools for organizations. Its community app lets members start daily sessions and track their SIBLE rewards.": "Sible Network mengembangkan alat AI untuk organisasi. Lewat aplikasi komunitasnya, anggota bisa memulai sesi harian dan memantau imbalan SIBLE.",
- "Join": "Gabung",
- "Referral link": "Tautan rujukan",
- "04 / Bookshelf": "04 / Rak Buku",
- "Favorite": "Buku",
- "Open a book and swipe through the summary, or tap either page to turn it.": "Buka buku dan geser untuk membaca ringkasannya, atau ketuk salah satu halaman untuk membaliknya.",
- "Edited by Lawrence A. Cunningham": "Disunting oleh Lawrence A. Cunningham",
- "05 / Contact": "05 / Kontak",
- "Let’s collaborate.": "Mari berkolaborasi.",
- "Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.": "Punya ide aplikasi, situs, atau eksperimen Web3? Mari mulai dengan prototipe sederhana.",
- "Social Media": "Media Sosial",
- "Back to top": "Kembali ke atas",
- "Close": "Tutup",
- "Previous": "Sebelumnya",
- "Next": "Berikutnya"
+  "Profile": "Profil",
+  "Books": "Buku",
+  "Web3 Enthusiast": "Peminat Web3",
+  "01 / Profile": "01 / Profil",
+  "Hi, I’m": "Halo, saya",
+  "Areas of focus": "Bidang yang saya tekuni",
+  "App development and prototyping": "Pengembangan aplikasi dan pembuatan prototipe",
+  "Responsive websites and interactive animation": "Situs responsif dan animasi interaktif",
+  "Digital wallets and Web3 user experience": "Dompet digital dan pengalaman pengguna Web3",
+  "02 / Vision & Mission": "02 / Visi & Misi",
+  "My vision": "Visi saya",
+  "I want to build apps and websites that feel intuitive from the first visit, even for people who are new to digital tools.": "Saya ingin membuat aplikasi dan situs yang mudah digunakan sejak pertama kali dibuka, bahkan oleh orang yang baru mengenal teknologi digital.",
+  "My mission": "Misi saya",
+  "Test app prototypes with potential users and simplify the steps they find confusing.": "Menguji prototipe aplikasi bersama calon pengguna dan menyederhanakan langkah yang membingungkan.",
+  "Build websites and apps that stay fast on slow mobile connections.": "Membuat situs dan aplikasi yang tetap cepat saat koneksi seluler lambat.",
+  "Explore ways to help newcomers understand Web3 transactions before they sign.": "Mencari cara agar pengguna baru memahami transaksi Web3 sebelum menandatanganinya.",
+  "Current": "Kontribusi",
+  "Contributions": "Saat Ini",
+  "@KinIdentity on X": "@KinIdentity di X",
+  "@SibleNetworkAI on X": "@SibleNetworkAI di X",
+  "Kin Identity is building a way for apps to check that a user is human without learning who they are.": "Kin Identity membantu aplikasi memastikan penggunanya manusia tanpa mengungkap identitas mereka.",
+  "Sible Network develops AI tools for organizations. Its community app lets members start daily sessions and track their SIBLE rewards.": "Sible Network mengembangkan alat AI untuk organisasi. Lewat aplikasi komunitasnya, anggota bisa memulai sesi harian dan memantau imbalan SIBLE.",
+  "Join": "Gabung",
+  "Referral link": "Tautan rujukan",
+  "04 / Bookshelf": "04 / Rak Buku",
+  "Favorite": "Buku",
+  "Open a book and swipe through the summary, or tap either page to turn it.": "Buka buku dan geser untuk membaca ringkasannya, atau ketuk salah satu halaman untuk membaliknya.",
+  "Edited by Lawrence A. Cunningham": "Disunting oleh Lawrence A. Cunningham",
+  "05 / Contact": "05 / Kontak",
+  "Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.": "Punya ide aplikasi, situs, atau eksperimen Web3? Mari mulai dengan prototipe sederhana.",
+  "Social Media": "Media Sosial",
+  "Back to top": "Kembali ke atas",
+  "Close": "Tutup",
+  "Previous": "Sebelumnya",
+  "Next": "Berikutnya"
 }
 const summariesID=[
  [
@@ -435,7 +440,7 @@ function collectTranslations(){
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 while(walker.nextNode()){
   const node=walker.currentNode
-  if(!node.data.trim()||node.parentElement.closest('script,#player'))continue
+  if(!node.data.trim()||node.parentElement.closest('script,#player,#mini,#pianoList,.quotation,h1'))continue
   const key=node.data.trim().replace(/\s+/g,' ')
   const value=node.parentElement.matches('#books-title em')?'Favorit':idText[key]
   if(typeof value==='string')translatedText.push([node,node.data,node.data.replace(node.data.trim(),value)])
@@ -454,9 +459,10 @@ languageButton.addEventListener('click',()=>{
   for(const [node,en,local] of translatedText)node.data=id?local:en
   for(const [el,en] of labels){
     if(el.closest('#melodies'))continue
-    el.setAttribute('aria-label',id?en.replace('Back to top','Kembali ke atas').replace(/^Open /,'Buka ').replace(' by ',' karya ').replace(/^Join /,'Gabung ').replace('Social media','Media sosial').replace('opens in a new tab','terbuka di tab baru').replace('Book summary','Ringkasan buku').replace('Vergil edit with original sound','Video Vergil dengan suara asli'):en)
+    el.setAttribute('aria-label',id?en.replace('Back to top','Kembali ke atas').replace(/^Open /,'Buka ').replace(' by ',' karya ').replace(/^Join /,'Gabung ').replace('Social media','Media sosial').replace('opens in a new tab','terbuka di tab baru').replace('Book summary','Ringkasan buku'):en)
   }
-  languageButton.setAttribute('aria-label',id?'ENID · Ganti ke bahasa Inggris':'ENID · Switch to Indonesian')
+  document.querySelector('.work figure img').alt=id?'Dasbor demo Regalia Terminal':'Regalia Terminal demo dashboard'
+  languageButton.setAttribute('aria-label',id?'EN / ID · Ganti ke bahasa Inggris':'EN / ID · Switch to Indonesian')
   languageButton.querySelectorAll('span').forEach(span=>span.classList.toggle('selected',span.lang===document.documentElement.lang))
   document.querySelector('#melodies [role=status]').textContent=''
 })
@@ -763,7 +769,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(item);
     }
   });
-  document.querySelectorAll('.details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
+  document.querySelectorAll('.quotation, .details :is(p,h2,h3,li,.email,.end)').forEach(item => {
     item.classList.add('waiting');
     reveal.observe(item);
   });

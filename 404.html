@@ -3,37 +3,32 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>404 · Ardygancio</title
-  ><link rel="icon" href="/crest.svg" /><style>
-    body {
-      background: #fff;
-      color: #09090b;
+  /><title>404 · Ardygancio</title>
+  <link rel="icon" href="/brand/favicon.svg" /><link
+    rel="stylesheet"
+    href="/storm.css"
+  />
+  <main
+    style="
       display: grid;
       place-content: center;
+      min-height: 100svh;
+      gap: 28px;
       text-align: center;
-      margin: 0;
-      height: 100svh;
-    }
-    h1 {
-      font: normal 6rem Georgia;
-      margin: 1rem;
-    }
-    a {
-      color: #6200e8;
-      padding: 18px;
-    }
-  </style>
-  <main>
-    <img src="/crest.svg" width="56" alt="" /> ARDYGANCIO
-    <h1>404</h1>
+    "
+  >
+    <img src="/brand/ardygancio.svg" alt="Ardygancio" width="225" />
+    <h2>404</h2>
     <p>Page not found</p>
-    <a href="/">← Back home</a>
+    <a class="cta" href="/">Back home</a>
   </main>
   <script>
-    if (localStorage.language === "id") {
-      document.documentElement.lang = "id";
-      document.querySelector("p").textContent = "Halaman tidak ditemukan";
-      document.querySelector("a").textContent = "← Kembali ke beranda";
-    }
+    try {
+      if (localStorage.getItem("language") === "id") {
+        document.documentElement.lang = "id";
+        document.querySelector("p").textContent = "Halaman tidak ditemukan";
+        document.querySelector("a").textContent = "Kembali ke beranda";
+      }
+    } catch {}
   </script>
 </html>

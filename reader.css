@@ -141,7 +141,7 @@ html:has(#reader[open]) {
   perspective: 1600px;
   position: relative;
   color: #152437;
-  font-family: Georgia, serif;
+  font-family: Manrope, sans-serif;
   transform: translateX(0);
   transition: transform 0.85s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
@@ -208,7 +208,7 @@ html:has(#reader[open]) {
 }
 .paper small {
   font:
-    700 clamp(9px, 1.3vw, 12px) "DM Sans",
+    700 clamp(9px, 1.3vw, 12px) Manrope,
     sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
