@@ -2,204 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050509">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="crest.svg">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
-<link rel="preload" as="image" href="vergil-small.webp" media="(max-width:720px)" fetchpriority="high">
 <link rel="preload" href="dm-700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="dm-400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
-<style>
-.scene{overflow:hidden}
-#role{font-size:clamp(52px,9vw,136px)}
-#role em{display:block;font-size:1.34em;line-height:.98}
-.tag{font-size:clamp(12px,1.1vw,16px);letter-spacing:.19em;text-transform:uppercase;color:#d4e5ff;margin:22px 0 28px}
-.about{border:0;padding:0;max-width:35ch}
-.about:before,li:before,footer:before{display:none}
-.label:after{width:40px}
-.end{margin-top:clamp(42px,7vw,88px)}
-@media(max-aspect-ratio:1/1),(max-width:680px){
-  #role{font-size:min(15.6vw,10.2svh,112px)}
-  .tag{margin:18px 0 22px}
-  .about{display:none}
-}
-@media(orientation:landscape) and (max-height:560px){
-  #role{font-size:min(8vw,13svh)}
-  .tag{margin:10px 0 14px}
-  .hero section{margin-top:12svh}
-}
-#profile{row-gap:clamp(38px,5vw,76px)}
-.profile-quote{
-  grid-column:1/-1;margin:0 auto;max-width:36ch;text-align:center;
-  font:italic clamp(26px,3.1vw,46px)/1.22 Cormorant,Georgia,serif;
-  color:#d5e5ff;letter-spacing:-.02em;text-wrap:balance;
-}
-header .brand{
-  position:relative;isolation:isolate;background:none;padding:0;margin:0;gap:clamp(9px,1vw,13px);
-  filter:drop-shadow(0 2px 5px #001029);
-}
-
-header .brand .crest{display:block;flex:none;width:clamp(36px,7vw,46px);height:auto}
-.trident{transform-origin:32px 32px}
-.crest-sheen{transform:translateX(-44px)}
-.glint{transform:translateX(-110px)}
-@keyframes trident-float{
-  0%,100%{transform:translateY(1.8px) rotate(-3deg)}
-  50%{transform:translateY(-1.8px) rotate(3deg)}
-}
-@keyframes gold-sheen{
-  0%{transform:translateX(-44px)}
-  24%,100%{transform:translateX(64px)}
-}
-@keyframes silver-light{
-  0%{transform:translateX(-110px)}
-  44%,100%{transform:translateX(328px)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .trident{animation:trident-float 5.6s ease-in-out infinite}
-  .crest-sheen{animation:gold-sheen 7s ease-in-out infinite}
-  .glint{animation:silver-light 7s ease-in-out .7s infinite}
-  .brand.paused :is(.trident,.crest-sheen,.glint){animation-play-state:paused}
-}
-.wordmark{width:clamp(110px,35vw,202px);height:auto}
-@media(prefers-reduced-motion:no-preference){
-  .hero section :is(.tag,.actions,.about), .hero h1 span{animation:none}
-  @supports (background-clip:text) or (-webkit-background-clip:text){
-    .hero h1 span{animation:silver-sweep 8s ease-in-out .55s infinite}
-  }
-  .hero.offscreen h1 span{animation-play-state:paused}
-  .waiting{opacity:0;transform:translateY(14px)}
-  main .arrived, .hero section :is(.tag,.actions,.about).arrived{animation:soft-entry .68s cubic-bezier(.22,1,.36,1) var(--pause,0ms) backwards}
-  .profile-quote.arrived{animation-duration:.75s}
-  .waiting:focus-within,.arrived:focus-within{opacity:1;transform:none;animation:none}
-  @keyframes soft-entry{
-    from{opacity:0;transform:translateY(14px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-}
-@media print{.waiting,.arrived{opacity:1;transform:none;animation:none}}
-/* Keep the sky visible behind the entire masthead. */
-.hero:before{content:"";position:absolute;inset:0 0 auto;height:clamp(125px,19vh,205px);z-index:0;pointer-events:none;background:linear-gradient(#020b1a59,#020b1a96 37%,transparent 89%)}
-header,.hero section{position:relative}
-header .brand,header .books-link{filter:drop-shadow(0 1px 2px #000d) drop-shadow(0 0 6px #00142ce6)}
-header .books-link,header .books-link:hover{background:transparent;border:0;border-radius:0;gap:8px;padding:0 0 0 10px;min-height:44px;color:white}
-header .books-link:hover{color:#c7e3ff}
-#books{display:block}
-#books h2 em{display:inline}
-.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,54px);margin:clamp(34px,4vw,65px) 0 0}
-.shelf li{display:block;padding:0;border:0;min-width:0}
-.volume,.close-book{appearance:none;border:none;cursor:pointer;background:none;color:inherit;padding:0;font:inherit;touch-action:manipulation}
-.volume{display:block;width:100%;text-align:left}
-.jacket{display:block;position:relative;aspect-ratio: .65;border-radius:2px 5px 5px 2px;box-shadow:0 2px #cfcbc0,0 4px #575555,0 15px 24px #0007}
-.jacket img,.outside img{display:block;width:100%;height:100%;border-radius:inherit}
-.jacket:after,.outside:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004,transparent 1%,#0003 3%,#fff3 4%,transparent 6%);border-radius:inherit}
-.volume strong{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:clamp(15px,1.34vw,21px);font-weight:400;line-height:1.35;color:#f1f6ff}
-.volume strong svg{flex:none;width:17px;margin-left:5px}
-.shelf small{display:block;margin-top:6px;font-size:13px;color:#adc5df;line-height:1.4}
-@media(max-width:840px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 5vw}.volume strong{margin-top:18px}}
-@media(max-width:380px){header .books-link{font-size:10px;letter-spacing:.1em;gap:4px}.volume strong svg{display:none}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .jacket{transition:transform .4s ease}
-  .volume:hover .jacket{transform:translateY(-5px)}
-}
-html:has(#reader[open]){overflow:hidden}
-#reader{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:0;background:transparent;color:white;overflow:auto;overscroll-behavior:contain}
-#reader::backdrop{background:transparent}
-#reader[open]{display:grid;place-items:center;background:#010714ec;transition:background-color .34s}
-#reader.closing{background:transparent}
-.close-book{position:absolute;top:max(12px,env(safe-area-inset-top));right:5vw;min-height:44px;display:flex;align-items:center;gap:10px;font-size:15px}
-.spread{width:min(45vw,39vh,350px);aspect-ratio:.65;perspective:1600px;position:relative;color:#152437;font-family:Georgia,serif;transform:translateX(0);transition:transform .85s cubic-bezier(.22,.7,.2,1)}
-.opened .spread{transform:translateX(49%)}
-.leaf,.paper,.outside{position:absolute;inset:0;border-radius:2px 6px 6px 2px}
-.paper{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1em;text-align:center;padding:8%;background:linear-gradient(90deg,#b8ad9b,#e8e1d4 6%,#fbf7ed 21%,#f8f3e7);box-shadow:1px 1px #c6bdab,2px 2px #eee9dc,3px 4px #71685c,0 18px 42px #0005}
-.leaf{transform-style:preserve-3d;transform-origin:left center;transition:transform .84s cubic-bezier(.4,.04,.2,1)}
-.opened .leaf{transform:rotateY(-180deg)}
-.outside,.inside{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.outside{background:#142238;transform:translateZ(1px)}
-.inside{transform:rotateY(180deg);background:linear-gradient(270deg,#ada18e,#eee6d9 9%,#fffaf0 35%,#f3ecdd);border-radius:6px 2px 2px 6px}
-.inside cite{font-size:clamp(18px,min(3.2vw,5vh),38px);line-height:1.12;text-wrap:balance}
-.inside span{font-size:clamp(13px,min(1.9vw,3vh),20px)}
-.paper small{font:700 clamp(9px,1.3vw,12px) "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#745534}
-.paper p{font-size:clamp(14px,min(2.1vw,3.1vh),22px);line-height:1.45;text-wrap:pretty}
-.paper:after{content:"";width:24%;height:1px;background:#a58a61}
-@media(max-width:600px) and (orientation:portrait){.spread{aspect-ratio:.57;width:45vw}.paper{padding:6%}.paper p{font-size:clamp(13px,3.65vw,18px)}}
-@media(max-height:500px){.spread{width:48vh}.paper{gap:.5em}.paper p{font-size:13px;line-height:1.3}.close-book{top:2px;right:12px}}
-@media(prefers-reduced-motion:reduce){#reader[open],.spread,.leaf{transition:none}}
-#projects{align-items:start;gap:clamp(24px,5vw,78px)}
-#projects h2{margin-bottom:0}#projects .intro{margin-bottom:0}
-#projects li{display:block;padding:0}
-#projects li>a{width:100%;gap:16px;padding:22px 0;text-transform:none;letter-spacing:0;font-weight:400}
-#projects img{width:clamp(52px,6vw,74px);height:auto;border-radius:24%;box-shadow:0 6px 22px #0003}
-#projects strong{font-size:clamp(19px,2vw,30px);font-weight:400;letter-spacing:-.035em}
-#projects small{display:block;margin-top:4px;color:#b4caeb;font-size:14px}
-#projects svg{margin-left:auto}
-#projects .summary{max-width:52ch;font-size:clamp(16px,1.2vw,18px);line-height:1.55;color:#d6e2f5}
-.invite{display:flex;align-items:center;gap:14px;margin:18px 0 26px}
-#projects .invite small{margin:0;font-size:13px}
-#projects .join{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border:1px solid #b7d4ff59;border-radius:24px;background:#a8cdff12;color:#c7daf3;font:700 13px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:none;opacity:1;-webkit-text-fill-color:currentColor}
-#projects a.join{background:#dfedff;color:#08172b}
-#projects a.join:hover{background:white}
-#reader .spread{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
-#reader .spread.dragging{cursor:grabbing}
-#reader .paper{gap:.85em;padding:7%;overflow:auto;overscroll-behavior:contain}
-#reader .paper p{font-size:clamp(14px,min(2vw,2.65vh),21px);line-height:1.4}
-#reader .paper small{letter-spacing:.085em}
-#reader .paper:after{flex:none}
-#reader .paper>*{flex:none}
-#reader .paper{justify-content:safe center}
-#reader .paper{touch-action:pan-y pinch-zoom}
-#reader .turning{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:left center;pointer-events:none}
-.turning .paper{backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:1px 2px 12px #28140644}
-.turning .paper:first-child{transform:translateZ(.5px)}
-.turning .paper:last-child{transform:rotateY(180deg) translateZ(.5px);background:linear-gradient(270deg,#b9af9f,#f5efe1 12%,#fffaf1)}
-.pager{position:absolute;bottom:max(5vh,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;width:100%;font-size:14px;color:#d4e2f5}
-.pager button{font:inherit;min-height:44px;min-width:80px;border:1px solid #aec9ed52;background:#112039;color:white;border-radius:25px;cursor:pointer}
-.pager button:disabled{opacity:.38;cursor:default}
-.pager output{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-width:600px) and (orientation:portrait){
-  #reader .spread{aspect-ratio:.51;width:46vw}
-  #reader .paper{gap:.7em;padding:6%}
-  #reader .paper p{font-size:clamp(13px,3.65vw,18px)}
-}
-@media(max-height:550px){
-  #reader .spread{width:min(43vw,61vh);aspect-ratio:.88}
-  #reader .paper{gap:.45em;padding:5%}
-  #reader .paper p{font-size:clamp(12px,3.65vh,16px);line-height:1.26}
-  .pager{bottom:1px}
-  #reader .close-book{top:0;right:10px}
-}
-</style>
-<link rel="stylesheet" href="agora.css">
-<link rel="stylesheet" href="night.css">
-<link rel="stylesheet" href="violet.css">
+<link rel="preload" href="montserrat-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="vergil-ultra.webp" fetchpriority="high">
+<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="storm.css">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Ardygancio — Independent Developer">
-<meta property="og:image" content="vergil.webp">
+<meta property="og:image" content="mist.webp">
 </head>
-<body>
-<canvas id="energy" aria-hidden="true"></canvas><div id="progress"></div>
-<nav id="dock" hidden><a href="#profile">Profile</a><a href="#building">Regalia</a><a href="#melodies">Music</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#top" aria-label="Back to top">↑</a></nav>
-<main id="top">
-
-<div class="night">
+<body id="top">
+<div id="progress"></div>
+<nav id="dock" hidden><a href="#profile">Profile</a><a href="#building">Regalia</a><a href="#melodies">Piano</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#top" aria-label="Back to top"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a></nav>
+<header>
+<a class="brand" href="#top"><img src="crest.svg" width="44" alt="">ARDYGANCIO</a>
+<nav id="menu"><a href="#top">Home</a><a href="#profile">About</a><a href="#building">Projects</a><a href="#melodies">Piano</a><a href="#books">Books</a><a class="mobile-contact" href="#contact">Contact</a></nav>
+<button id="language" aria-label="Switch to Indonesian"><span class="selected" lang="en">EN</span> / <span lang="id">ID</span></button>
+<a class="cta" href="#contact">Contact <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+<button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+</header>
+<main>
+<section class="hero">
+<div class="stage" aria-hidden="true">
+<img id="moon" src="moon.webp" alt="">
+<div class="mist"></div>
 <!-- Static artwork © CAPCOM, DMC5SE_Vergil02, https://cdn.capcom-unity.com/2020/09/DMC5SE_Vergil02.jpg -->
-<picture><source media="(min-width: 1400px) and (min-resolution: 1.5dppx), (min-width: 2200px)" srcset="vergil-ultra.webp"><source media="(max-width: 720px)" srcset="vergil-small.webp"><img class="art" src="vergil.webp" fetchpriority="high" width="1920" height="1080" alt="Vergil holding Yamato against blue light and shattered glass"></picture><canvas id="aura" aria-hidden="true" style="position:absolute;pointer-events:none"></canvas>
-<div class="veil"></div>
-<div class="bar">
-<a class="brand" href="#top"><svg width="38" height="40" viewBox="0 0 40 40" fill="#e5f8ff"><path d="M1 37L22 1 12 27 26 22 9 33Z"/><path d="M23 9L39 37 29 31 21 15Z" fill="#8ad9ff"/><path d="M1 28L38 16 17 25Z"/></svg>ARDYGANCIO</a>
-<nav class="links"><button id="language" type="button" aria-label="ENID · Switch to Indonesian"><span class="selected" lang="en">EN</span><span lang="id">ID</span></button><a href="#profile">Profile</a><a href="#projects">Web3</a><a href="#books">Books</a><a href="#contact">Contact ↗</a></nav></div>
-<div class="copy"><div class="kicker">Web3 Enthusiast</div>
-<h1 class="title">App &amp; Web<i>Developer</i></h1>
-<div class="hero-links"><a class="go" href="#contact">Start a partnership <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 15L15 2M3 2H15V14"/></svg></a>
-<a class="scroll-link" href="#profile">Scroll Down <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 1v15m-6-6 6 6 6-6"/></svg></a></div>
-<figure class="vergil-quote"><blockquote>“Without strength, you cannot protect anything.”</blockquote><figcaption>Vergil</figcaption></figure>
+<canvas id="aura"></canvas>
 </div>
-<div class="base"><div class="hint" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 28 28" fill="#a4eaff"><path d="M0 23L26 3 14 15ZM8 27L28 9 19 19ZM4 1L26 25 13 13Z"/></svg></div></div>
-</div><canvas id="slashes" aria-hidden="true"></canvas>
+<div class="copy">
+<div class="eyebrow">Independent Developer <b>·</b> Web3 Enthusiast</div>
+<h1 aria-label="Design. Develop. Evolve.">
+<svg viewBox="0 0 438 193" aria-hidden="true" fill-rule="evenodd"><defs>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" y1="-54" x2="15" y2="143"><stop stop-color="#35353b"/><stop offset=".23" stop-color="#87878e"/><stop offset=".4" stop-color="#42424a"/><stop offset=".68" stop-color="#aaaab2"/><stop offset="1" stop-color="#45454d"/></linearGradient>
+<path id="glyphD" d="M0 0H50L59 9V42L50 51H0Z M14 12V39H43L45 37V14L43 12Z"/>
+<path id="glyphE" d="M0 0H54V12H14V20H49V31H14V39H54V51H0Z"/>
+<path id="glyphS" d="M9 0H48L57 9V14H43V12H15V20H49L57 28V43L49 51H8L0 43V38H14V40H43V31H8L0 23V9Z"/>
+<path id="glyphI" d="M0 0H14V51H0Z"/>
+<path id="glyphG" d="M9 0H50L59 9V13H16L14 15V37L16 39H45V31H29V20H59V43L51 51H8L0 43V9Z"/>
+<path id="glyphN" d="M0 0H13L46 31V0H60V51H47L14 20V51H0Z"/>
+<path id="glyphV" d="M0 0H17L33 35 49 0H65L40 51H25Z"/>
+<path id="glyphL" d="M0 0H14V39H48V51H0Z"/>
+<path id="glyphO" d="M9 0H51L60 9V42L51 51H9L0 42V9Z M16 12L14 14V37L16 39H44L46 37V14L44 12Z"/>
+<path id="glyphP" d="M0 0H46L55 9V29L46 38H14V51H0Z M14 12V26H39L41 24V14L39 12Z"/>
+<path id="glyphdot" d="M0 36H15V51H0Z"/>
+</defs><g fill="#09090B" transform="translate(0 0) scale(1.01149 1)"><use href="#glyphD" x="0"/><use href="#glyphE" x="64"/><use href="#glyphS" x="123"/><use href="#glyphI" x="185"/><use href="#glyphG" x="204"/><use href="#glyphN" x="268"/><use href="#glyphdot" x="333"/></g>
+<g fill="#6200e8" transform="translate(0 66) scale(0.98427 1)"><use href="#glyphD" x="0"/><use href="#glyphE" x="64"/><use href="#glyphV" x="123"/><use href="#glyphE" x="193"/><use href="#glyphL" x="252"/><use href="#glyphO" x="305"/><use href="#glyphP" x="370"/><use href="#glyphdot" x="430"/></g>
+<g fill="url(#metal)" transform="translate(27 141) skewX(-31) scale(1.04 1)"><use href="#glyphE" x="0"/><use href="#glyphV" x="59"/><use href="#glyphO" x="129"/><use href="#glyphL" x="194"/><use href="#glyphV" x="229"/><use href="#glyphE" x="299"/><use href="#glyphdot" x="358"/></g>
+<path d="M0 129H438" stroke="#6200e8" stroke-width="2"/></svg></h1>
+<p>I’m Ardygancio, an independent developer building digital experiences across web, applications, and Web3.</p>
+<div class="actions">
+<a class="cta" href="#building">Explore My Work <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+<a class="cta secondary" href="#contact">Get In Touch <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></a>
+</div>
+<ul class="skills">
+<li><svg viewBox="0 0 32 32"><path d="M10 8 2 16l8 8M22 8l8 8-8 8M19 4l-6 24"/></svg><span>Web Dev<span>elopment</span></span></li>
+<li><svg viewBox="0 0 32 32"><rect x="7" y="2" width="18" height="28" rx="3"/><path d="M15 26h2M13 5h6"/></svg><span>App Dev<span>elopment</span></span></li>
+<li><svg viewBox="0 0 34 32"><defs><path id="cube" d="m7 1 6 3v7l-6 3-6-3V4zM1 4l6 3 6-3M7 7v7"/></defs><use href="#cube" x="10"/><use href="#cube" x="2" y="15"/><use href="#cube" x="18" y="15"/></svg><span>Web3<span> Exploration</span></span></li>
+</ul>
+</div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>Ardygancio</span><span>Creative Development</span><span class="wide">Web Applications</span><span>Web3</span><span class="wide">Regalia Terminal</span><span class="wide">Digital Experiences</span></div></div>
 <div class="details">
   <article id="profile" aria-labelledby="profile-title">
     <div class="portrait">
@@ -253,15 +122,9 @@ html:has(#reader[open]){overflow:hidden}
     </div>
   </article>
   <article id="melodies">
-    <h2>My Favorite Music</h2>
-    <p class="intro">Some songs feel like memories I never want to lose.</p>
-    <div id="genres"></div>
-    <div id="albums"></div>
-    <div id="pianoPanel" hidden>
-      <h2 id="pianoTitle"></h2>
+<p class="label">Piano</p><h2 id="pianoTitle">Favorite Piano Melodies</h2>
       <div id="pianoList" role="list" aria-labelledby="pianoTitle"></div>
-    </div>
-    <div id="player" hidden><strong></strong><button id="priorTrack">←</button><audio controls preload="none"></audio><button id="nextTrack">→</button></div>
+    <div id="player" hidden><strong></strong><button id="priorTrack"><svg class="arrow prev" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button><audio controls preload="none"></audio><button id="nextTrack"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16" fill="none" stroke="currentColor" stroke-width="2.3"/></svg></button></div>
     <div role="status"></div>
   </article>
   <article id="vision" class="vision" aria-labelledby="vision-title">
@@ -342,7 +205,6 @@ html:has(#reader[open]){overflow:hidden}
     </ul>
   </article>
   <footer id="contact" aria-labelledby="contact-title">
-    <img class="panorama" fetchpriority="low" src="rift.webp" width="1672" height="941" alt="" loading="lazy" decoding="async">
     <p class="label">05 &nbsp; / &nbsp; Contact</p>
     <h2 id="contact-title">Let’s collaborate.</h2>
     <p class="intro">Have an idea for an app, a website, or a Web3 experiment? Let’s start with a simple prototype.</p>
@@ -354,7 +216,7 @@ html:has(#reader[open]){overflow:hidden}
         <li><a href="https://www.tiktok.com/@ardygancio_" target="_blank" rel="noopener noreferrer" aria-label="TikTok @ardygancio_ (opens in a new tab)"> 
           <svg class="app-icon" aria-hidden="true" width="54" height="54" viewBox="-6 -6 36 36">
             <defs><path id="note-tiktok" d="M13 1h3.9c.3 3.2 2.2 5.3 5.5 5.6v4a10 10 0 0 1-5.5-1.8V16a7.3 7.3 0 1 1-8.6-7.2V13a3.25 3.25 0 1 0 4.7 3Z"/></defs>
-            <use href="#note-tiktok" fill="#25f4ee" x="-1" y="-.8"/><use href="#note-tiktok" fill="#fe2c55" x="1" y=".8"/><use href="#note-tiktok" fill="white"/>
+            <use href="#note-tiktok" fill="white"/>
           </svg>
           <span><strong>TikTok</strong><small>@ardygancio_</small></span>
           <svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
@@ -386,11 +248,14 @@ const reader = document.querySelector('#reader');
 const spread = reader.querySelector('.spread');
 const closeBook = reader.querySelector('.close-book');
 const idText={
+ "Home":"Beranda","About":"Profil","Projects":"Proyek","Independent Developer":"Pengembang Independen","Contact":"Kontak",
+ "I’m Ardygancio, an independent developer building digital experiences across web, applications, and Web3.":"Saya Ardygancio, pengembang independen yang membangun pengalaman digital untuk web, aplikasi, dan Web3.",
+ "Explore My Work":"Lihat Karya","Get In Touch":"Hubungi Saya",
+ "Development":"Development","Exploration":"Eksplorasi","Favorite Piano Melodies":"Melodi Piano Favorit",
   "I'm Ardygancio, an independent developer and Web3 enthusiast with a passion for technology, music, gaming, and the art of building things.": "Saya Ardygancio, pengembang independen dan penggemar Web3. Saya menyukai teknologi, musik, gim, dan seni menciptakan sesuatu.",
   "I'm currently building Regalia Terminal while continuing to explore new ideas, improve my craft, and turn curiosity into meaningful digital products.": "Saat ini saya mengembangkan Regalia Terminal sambil menjelajahi ide baru, mengasah keterampilan, dan mengubah rasa ingin tahu menjadi produk digital yang bermakna.",
   "Quiet ambition. Relentless improvement.": "Berambisi dalam diam. Terus menjadi lebih baik.",
   "An independent risk intelligence and monitoring platform for Hyperliquid traders. Built to make portfolio exposure, liquidation risk, and market activity easier to understand.": "Platform independen untuk analisis dan pemantauan risiko bagi trader Hyperliquid. Dirancang agar eksposur portofolio, risiko likuidasi, dan aktivitas pasar lebih mudah dipahami.",
-  "Some songs feel like memories I never want to lose.": "Ada lagu yang terasa seperti kenangan yang tak ingin saya lupakan.",
   "I participate in both communities independently. The links below are my personal referrals.": "Saya berpartisipasi secara mandiri di kedua komunitas ini. Tautan di bawah adalah tautan referal pribadi saya.",
   "Currently Building": "Sedang Saya Kembangkan",
   "In Development": "Dalam Pengembangan",
@@ -405,17 +270,9 @@ const idText={
   "Cloud-Based Monitoring": "Pemantauan Berbasis Cloud",
   "Music": "Musik",
   "Copy email": "Salin email",
-  "My Favorite Music": "Musik Favorit Saya"
-,
  "Profile": "Profil",
  "Books": "Buku",
- "Contact ↗": "Kontak ↗",
  "Web3 Enthusiast": "Peminat Web3",
- "App & Web": "Pengembang",
- "Developer": "Aplikasi & Web",
- "Start a partnership": "Mulai kolaborasi",
- "Scroll Down": "Gulir ke bawah",
- "“Without strength, you cannot protect anything.”": "“Tanpa kekuatan, kau tak bisa melindungi apa pun.”",
  "01 / Profile": "01 / Profil",
  "Hi, I’m": "Halo, saya",
  "Areas of focus": "Bidang yang saya tekuni",
@@ -578,7 +435,7 @@ function collectTranslations(){
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 while(walker.nextNode()){
   const node=walker.currentNode
-  if(!node.data.trim()||node.parentElement.closest('script,#albums,#genres,#player'))continue
+  if(!node.data.trim()||node.parentElement.closest('script,#player'))continue
   const key=node.data.trim().replace(/\s+/g,' ')
   const value=node.parentElement.matches('#books-title em')?'Favorit':idText[key]
   if(typeof value==='string')translatedText.push([node,node.data,node.data.replace(node.data.trim(),value)])
@@ -906,7 +763,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(item);
     }
   });
-  document.querySelectorAll('header, .tag, .actions, .about, .details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
+  document.querySelectorAll('.details :is(p,h2,h3,li,blockquote,.email,.end)').forEach(item => {
     item.classList.add('waiting');
     reveal.observe(item);
   });
@@ -914,7 +771,6 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
 </script>
 <script src="aura.js" defer></script>
-<script src="cut.js" defer></script>
 <script src="music.js" defer></script>
 <script src="violet.js" defer></script>
 </body></html>

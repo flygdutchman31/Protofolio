@@ -1,231 +1,394 @@
-(()=>{
- const hero=document.querySelector('.night'),img=hero.querySelector('.art'),canvas=document.getElementById('aura')
- const c=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
- if(!c||!window.Path2D||!window.IntersectionObserver)return
- let ready=false,visible=false,frame=0,scale=0,clock=0,stamp=null,nextPaint=0
- let tier=1,slow=0,sized='',pendingSize=true,sourceX=1,sourceY=1
- const budget=()=>innerWidth>=980&&(navigator.hardwareConcurrency||4)>=4&&(navigator.deviceMemory||4)>=4?2:1
- const sin=Math.sin,cos=Math.cos
- const mantle=new Path2D('M1035 667 Q1090 746 1198 756 L1202 836 L1140 811 L1037 730 Z')
- const hem=new Path2D('M987 775 L1099 850 L1099 872 L987 855 Z')
- const head=new Path2D('M894 603 L890 410 L920 340 L1009 338 L1080 468 L1062 603 Z')
- const hair=Array.from({length:30},(_,i)=>[930+i*1.6,384-21*sin(.26+i*.076)+3*sin(i*7),i]);
- const colors=['#caf0ff9c','#8bc2ff9c','#c4dfff8c','#557bbf99']
- function size(){
-  const css=getComputedStyle(img),[px,py]=css.objectPosition.split(' ').map(v=>parseFloat(v)/100)
-  const w=img.offsetWidth,h=img.offsetHeight
-  scale=Math.max(w/1920,h/1080)
-  const d=Math.min(tier===2?1.65:tier===1?1:.78,scale*devicePixelRatio)
-  const cw=Math.max(1,Math.round(680*d)),ch=Math.max(1,Math.round(740*d))
-  const left=img.offsetLeft+(w-1920*scale)*px+660*scale
-  const top=img.offsetTop+(h-1080*scale)*py+275*scale
-  const key=[cw,ch,left,top,scale].join('/')
-  if(key!==sized){
-   sized=key
-   if(canvas.width!==cw)canvas.width=cw
-   if(canvas.height!==ch)canvas.height=ch
-   Object.assign(canvas.style,{left:left+'px',top:top+'px',width:680*scale+'px',height:740*scale+'px'})
-   c.setTransform(cw/680,0,0,ch/740,-660*cw/680,-275*ch/740)
-   c.imageSmoothingEnabled=true
+(() => {
+  const canvas = document.querySelector("#aura"),
+    c = canvas.getContext("2d");
+  const stage = canvas.parentNode,
+    hero = stage.parentNode;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const { sin, cos, PI } = Math;
+  const rand = Math.random;
+  // Deterministic noise keeps the lunar surface fixed across orientation changes.
+  function noise(n) {
+    const x = sin(n * 37.17 + 1.4) * 18932.714;
+    return x - Math.floor(x);
   }
-  sourceX=img.naturalWidth/1920;sourceY=img.naturalHeight/1080
-  pendingSize=false
- }
- function piece(x,y,w,h,dx,dy){
-  c.drawImage(img,x*sourceX,y*sourceY,w*sourceX,h*sourceY,x+dx,y+dy,w,h)
- }
- function breathe(t){
-  const lift=1.6-1.55*cos(t*.00152)
-  c.save()
-  c.clip(head)
-  c.translate(980,603);c.scale(1+lift*.002,1+lift*.005);c.translate(-980,-603)
-  piece(881,320,220,290,0,0);c.restore()
-  // Short swept hair follows the head. The tips respond later than the roots.
-  const phase=t*.00275,wind=.68+.23*sin(phase)+.12*sin(phase*1.71)
-  const stride=tier===2?4:tier===1?7:9
-  c.save();c.translate(980,603);c.scale(1+lift*.002,1+lift*.005);c.translate(-980,-603)
-  const hairStep=tier===2?2:3
-  for(let y=341;y<383;y+=hairStep){
-   const tip=(383-y)/34
-   const sway=tip*tip*(wind+.13*sin(phase-tip*1.65))
-   piece(921,y,85,hairStep+.55,sway*7,-sway*3)
+  // Coordinates relative to the 800 x 1280 region at (1600,660) of the supplied 4K image.
+  const outline =
+    new Path2D(`M256 118 Q235 64 309 43 L326 39 321 43 351 46 344 49 367 49 361 54 Q410 83 390 122 L394 129 389 132 397 148 392 152 399 159 394 161 398 187 408 210 Q470 221 482 246 L489 289 496 294 514 357 519 378 518 405 525 449 518 483 522 489 516 495 518 512 510 515 515 536 507 539 509 561 502 574 495 611 486 619 490 640 476 664 Q478 729 552 823 Q618 892 722 961 L665 944 Q603 922 557 902 L659 985 Q663 1002 641 1016 L569 956 546 960 522 945 584 1005 540 979 554 1010 575 1022 566 1035 536 1033 528 1010 502 1012 510 1043 504 1049 513 1082 507 1090 515 1115 508 1150 520 1155 514 1159 500 1216 506 1237 449 1236 454 1110 439 1040 357 1033 327 1038 336 1113 331 1120 340 1161 336 1166 337 1241 177 1241 180 1229 238 1216 245 1190 263 1176 252 1104 241 1035 230 964 229 890 237 879 222 831 222 769 220 699 189 685 166 691 160 676 152 692 138 674 143 648 39 596 44 569 155 624 174 610 177 620 188 607 182 593 190 567 201 555 205 537 205 515 221 495 220 474 225 460 221 436 234 419 228 398 247 367 Q208 314 235 293 L232 273 Q241 231 279 218 L283 195 264 193 267 164 257 151 Z
+M458 438 L465 456 485 477 470 495 479 539 464 547 470 665 457 531 Z
+M259 589 L216 657 225 662 250 634 Z
+M473 813 L558 888 475 830 Z M401 740 L408 779 402 773 Z M372 684 L378 689 372 702 Z`);
+  const tail = new Path2D(
+    "M474 664 Q478 729 552 823 Q618 892 722 961 L665 944 Q603 922 557 902 L473 813 Z",
+  );
+  const source = new Image(),
+    figure = document.createElement("canvas");
+  figure.width = 800;
+  figure.height = 1280;
+  const f = figure.getContext("2d");
+  let visible = false,
+    ready = false,
+    frame = 0,
+    clock = 0,
+    last = 0,
+    slow = 0,
+    detail = 1;
+  function resize() {
+    const d = Math.min(devicePixelRatio, 1440 / canvas.clientHeight);
+    canvas.width = Math.round(canvas.clientHeight * d * 1.1);
+    canvas.height = Math.round(canvas.clientHeight * d);
+    c.setTransform(
+      canvas.width / 1584,
+      0,
+      0,
+      canvas.height / 1440,
+      (canvas.width * 432) / 1584,
+      (canvas.height * 52) / 1440,
+    );
+    schedule();
   }
-  for(let n=0;n<hair.length;n+=tier===2?1:2){
-   const [x,y,i]=hair[n]
-   const sway=wind*9+3*sin(phase*1.9-i*.16),end=x+12+i%7+sway
-   c.beginPath();c.moveTo(x,y+6)
-   c.quadraticCurveTo(x+5,y-9,end,y-7-i%5-4*sin(phase-i*.11))
-   c.quadraticCurveTo(x+7,y-7,x,y+6)
-   c.fillStyle=colors[i%4];c.fill()
-  }
-  c.restore()
-  // Propagate the gust from the hip to the free edges, leaving the scabbard fixed.
-  c.save();c.clip(mantle)
-  for(let x=1024;x<1206;x+=stride){
-   const q=(x-1024)/182,wave=sin(phase-4.8*q)+.29*sin(phase*1.67-7.1*q)
-   const tension=q*q*(3-2*q)
-   piece(x,637,stride+.68,214,0,tension*(16*wave-7*wind))
-  }
-  c.restore()
-  c.save();c.clip(hem)
-  for(let x=987;x<1110;x+=stride){
-   const q=(x-987)/123
-   piece(x,757,stride+.68,114,0,q*q*(11*sin(phase-4*q)-4*wind))
-  }
-  c.restore()
- }
- const glass=[[796,489,35,-.8],[853,554,16,.5],[1120,427,30,-.52],[1173,535,46,-1.05],[1098,605,13,.25],[758,715,24,-.5],[844,786,17,1],[1232,680,24,.67],[886,346,15,.23],[1135,884,20,-1]]
- function drift(t){
-  for(let i=0;i<(tier===2?glass.length:4);i++){
-   const [x,y,w,angle]=glass[i],phase=t*(.00053+.00005*(i%4))+i*4.3
-   c.save();c.translate(x+10*cos(phase),y+21*sin(phase))
-   c.rotate(angle+.31*sin(phase*.8));c.scale(1,.78+.29*cos(phase*1.6))
-   c.beginPath();c.moveTo(-w,0);c.lineTo(w,-w*.34);c.lineTo(.24*w,.4*w);c.lineTo(-w*.44,w*.26);c.closePath()
-   c.save();c.clip();c.globalAlpha=.42
-   c.drawImage(img,(620+95*sin(phase))*sourceX,(313+i*19)*sourceY,150*sourceX,85*sourceY,-w,-w*.45,2*w,w)
-   c.restore();c.globalAlpha=.36+.22*cos(phase)
-   c.strokeStyle='#b9ecff';c.lineWidth=.9;c.stroke()
-   c.beginPath();c.moveTo(-w,0);c.lineTo(w,-w*.34);c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke()
-   c.restore()
-  }
- }
- // Short independent discharges ride close to the metal. Each pulse
- // holds a stable seed, without a continuous tracing or regular coil.
- let yamatoCharge=-1,yamatoClusters=[]
- const clamp01=x=>Math.max(0,Math.min(1,x))
- const smooth01=x=>{const t=clamp01(x);return t*t*(3-2*t)}
- const rand=(seed,i)=>{const n=sin(seed*27.481+i*69.731+1.13)*43758.5453123;return n-Math.floor(n)}
- const signed=(seed,i)=>rand(seed,i)*2-1
- function sparkPlan(seed){
-  yamatoClusters=[6,32,61,94,125,155,182,207,231,254,270].map((pin,j)=>{
-   const start=pin+4.4*signed(seed,9+j)
-   const extent=Math.min(281-start,13+14*rand(seed,42+j))
-   const side=(j%2?-1:1)*(rand(seed,21+j)<.84?1:-1)
-   const depth=rand(seed,73+j), behind=depth<.25
-   const lean=.59+.50*rand(seed,63+j), bend=5.1+6*rand(seed,90+j)
-   const n=4+Math.floor(3*rand(seed,109+j))
-   const points=[{x:0,y:(3.1+1.5*rand(seed,j+210))*side}]
-   for(let i=1;i<n-1;i++){
-    const f=(i+.32*signed(seed,450+j*19+i))/(n-1)
-    const axis=side*(3.4+sin(Math.PI*f)*bend)
-    const jump=3.05*signed(seed,335+j*17+i)+.74*(i%2?1:-1)
-    points.push({x:f*extent,y:axis+jump})
-   }
-   points.push({x:extent,y:-side*(2.4+rand(seed,j+263)*2.2)*lean})
-   return {start,extent,side,behind,points,depth,
-    delay:28+start*.29+35*rand(seed,500+j),
-    span:345+115*rand(seed,600+j),fork:7.5+7.5*rand(seed,133+j),
-    twig:5.0+4.0*rand(seed,154+j),tilt:signed(seed,199+j)}
-  })
- }
- function lightning(t){
-  const cycle=t+1570,a=cycle%2000
-  if(a>=620)return
-  const seed=Math.floor(cycle/2000)
-  if(seed!==yamatoCharge){yamatoCharge=seed;sparkPlan(seed)}
-  const k=smooth01(a/145)*(1-smooth01((a-145)/475))**1.18
-  if(k<.005)return
-  const far=new Path2D(),quiet=new Path2D(),front=new Path2D(),hot=new Path2D()
-  const forks=new Path2D(),hairs=new Path2D()
-  const axis=s=>-4.1*s/282-1.4*sin(Math.PI*s/282)
-  for(const z of yamatoClusters){
-   const age=(a-z.delay)/z.span
-   if(age<0||age>=1)continue
-   const grow=.25+.75*smooth01(age/.31),held=(age<.59?1:1-smooth01((age-.59)/.41))
-   const lane=z.behind?far:held>.64?front:quiet
-   const phase=.72+.28*smooth01(age/.18)
-   const drift=z.side*.73*sin(age*3.8+z.depth*6.3)
-   let prior=null,lead=null
-   for(let i=0;i<z.points.length;i++){
-    const point=z.points[i],edge=z.extent*grow
-    const clipped=i>0&&point.x>edge
-    const anchor=clipped?z.points[i-1]:point
-    if(clipped&&anchor.x>=edge)break
-    const f=clipped?(edge-anchor.x)/(point.x-anchor.x):1
-    const x=z.start+anchor.x+(point.x-anchor.x)*f
-    const y=axis(x)+(anchor.y+(point.y-anchor.y)*f)*phase+drift
-    const hidden=z.behind&&Math.abs(y-axis(x))<7.0-3.9*x/282
-    if(hidden){prior=null;continue}
-    if(prior){
-     lane.moveTo(prior.x,prior.y);lane.lineTo(x,y)
-     if(!z.behind&&i>1&&i<z.points.length-1&&held>.65
-        &&((i+Math.floor(z.depth*7))%3!==0)){
-      hot.moveTo(prior.x,prior.y);hot.lineTo(x,y)
-     }
+  source.onload = () => {
+    f.clip(outline, "evenodd");
+
+    f.drawImage(source, 1600, 660, 800, 1280, 0, 0, 800, 1280);
+    // Normalize the original blue backlight once. Safari lacks canvas filters.
+    const pixels = f.getImageData(0, 0, 800, 1280),
+      data = pixels.data;
+    for (let i = 0; i < data.length; i += 4) {
+      if (!data[i + 3]) continue;
+      const y = Math.floor(i / 3200);
+      const luma = 0.29 * data[i] + 0.6 * data[i + 1] + 0.11 * data[i + 2];
+      const shade = 1 - 0.48 * Math.max(0, (y - 620) / 660);
+      for (let j = 0; j < 3; j++) {
+        const value = luma * 0.74 + data[i + j] * 0.26;
+        data[i + j] = Math.max(6, (value * 1.18 - 17) * shade);
+      }
     }
-    if(i===2||(lead===null&&i>0))lead={x,y}
-    prior={x,y}
-    if(clipped)break
-   }
-   if(lead&&age>.13&&age<.73){
-    const birth=smooth01((age-.13)/.22)*(1-smooth01((age-.58)/.15)),kick=z.side*z.twig*birth
-    const across=z.fork*birth*(z.tilt<-.25?-1:1)
-    const x0=lead.x,y0=lead.y,x1=x0+.27*across,y1=y0+.54*kick
-    const arm=z.behind?far:forks
-    arm.moveTo(x0,y0);arm.lineTo(x1,y1);arm.lineTo(x0+.51*across,y0+.38*kick)
-    arm.lineTo(x0+.73*across,y0+.88*kick);arm.lineTo(x0+across,y0+kick)
-    if(!z.behind&&age>.24&&z.depth>.49){
-     hairs.moveTo(x1,y1);hairs.lineTo(x1-.07*across,y1+.28*kick)
-     hairs.lineTo(x1+.18*across,y1+.59*kick)
-     if(age<.52){
-      hairs.moveTo(x0+1.08*across,y0+1.04*kick)
-      hairs.lineTo(x0+1.15*across,y0+1.10*kick)
-     }
+    f.putImageData(pixels, 0, 0);
+    ready = true;
+    resize();
+  };
+  source.src = "vergil-ultra.webp";
+  function line(path, color, width) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke(path);
+  }
+  function glow(x, y, w, h, color) {
+    c.save();
+    c.translate(x, y);
+    c.scale(w, h);
+    const grad = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, color.slice(0, 7) + "00");
+    c.fillStyle = grad;
+    c.fillRect(-1, -1, 2, 2);
+    c.restore();
+  }
+  function character(t, wind) {
+    const lift = 3.5 * (1 - cos(t * 1.6));
+    // Shoulder and head travel together, with extra displacement near the tips.
+    c.save();
+    c.translate(0, -lift);
+    for (let y = 28; y < 124; y += 3) {
+      const tip = (124 - y) / 90;
+      c.drawImage(
+        figure,
+        220,
+        y,
+        200,
+        4,
+        220 + tip * tip * wind * 14,
+        y,
+        200,
+        4,
+      );
     }
-   }
+    for (let i = 0; i < 42; i++) {
+      const x = 263 + noise(i) * 108,
+        y = 49 + Math.pow((x - 320) / 58, 2) * 30 + noise(i + 1) * 18;
+      const strand = new Path2D();
+      strand.moveTo(x, y + 18);
+      strand.quadraticCurveTo(
+        x + 8,
+        y - 11,
+        x + 24 + wind * 11,
+        y - 12 + sin(t * 3 + i) * 3,
+      );
+      line(strand, "#d3deefad", 1.5);
+    }
+    c.drawImage(figure, 0, 124, 800, 102, 0, 123.5, 800, 102.5);
+    c.drawImage(figure, 0, 225, 800, 304, 0, 224.6, 800, 304.4 + lift);
+    c.restore();
+    c.save();
+    const fixed = new Path2D();
+    fixed.rect(0, 526, 800, 725);
+    fixed.addPath(tail);
+    c.clip(fixed, "evenodd");
+    c.drawImage(figure, 0, 0);
+    c.restore();
+    // Free coat panel above the sheath. Delay increases toward the edge.
+    for (let x = 474; x < 728; x += 6) {
+      const k = (x - 474) / 250;
+      c.save();
+      c.translate(0, k * k * (15 * sin(t * 2.5 - 4 * k) - 15 * wind));
+      c.clip(tail);
+      c.drawImage(figure, x, 650, 7, 340, x, 650, 7, 340);
+      c.restore();
+    }
   }
-  c.save();c.translate(901,664);c.rotate(.642)
-  c.lineCap='round';c.lineJoin='round'
-  c.globalAlpha=k*.56;c.strokeStyle='#924bffb6';c.lineWidth=1.20;c.stroke(far)
-  c.globalAlpha=k*.60;c.strokeStyle='#924bff85';c.lineWidth=6.3;c.stroke(front)
-  c.globalAlpha=k*.83;c.strokeStyle='#b47cfff0';c.lineWidth=1.68;c.stroke(front)
-  c.globalAlpha=k*.44;c.strokeStyle='#b47cffc5';c.lineWidth=1.12;c.stroke(quiet)
-  c.globalAlpha=k*.94;c.strokeStyle='#fffffff5';c.lineWidth=1.77+.20*smooth01((k-.58)/.39);c.stroke(hot)
-  c.globalAlpha=k*.74;c.strokeStyle='#ded1ffde';c.lineWidth=1.31;c.stroke(forks)
-  c.globalAlpha=k*.52;c.strokeStyle='#ffffffd5';c.lineWidth=.91;c.stroke(hairs)
-  c.restore()
- }
- function draw(ts){
-  frame=requestAnimationFrame(draw)
-  if(stamp!==null)clock+=Math.min(54,Math.max(0,ts-stamp))
-  stamp=ts
-  if(ts+1<nextPaint&&!pendingSize)return
-  const started=performance.now(),step=1000/(tier===2?60:tier?30:24)
-  nextPaint=nextPaint?nextPaint+step:ts+step
-  if(nextPaint<ts-1)nextPaint=ts+step
-  if(pendingSize)size()
-  const t=clock
-  c.clearRect(660,275,680,740)
-  if(tier===2){drift(t);breathe(t)}
-  c.save();c.globalCompositeOperation='lighter'
-  for(let i=0;i<(tier?24:15);i++){
-   const x=692+i*131%585+14*sin(i+t*.001),y=987-(t*(.019+.004*(i%6))+i*174)%630
-   c.globalAlpha=Math.min(1,(987-y)/65,(y-357)/65)*(.48+.45*sin(t*.002+i))
-   c.fillStyle='#ded1ff';c.fillRect(x,y,1+i%3,2+i%3)
+  function water(t, power) {
+    glow(350, 1241, 277, 21, "#1d183ee3");
+    for (let i = 0; i < 146; i += 3) {
+      c.globalAlpha = 0.62 * (1 - i / 160);
+      const dx = (sin(i * 2.3 + t * 3) + sin(i * 0.4 - t * 4)) * (2 + i * 0.11);
+      c.drawImage(
+        figure,
+        140,
+        1237 - i * 3,
+        540,
+        6,
+        140 + dx,
+        1241 + i,
+        540,
+        3.3,
+      );
+    }
+    c.globalAlpha = 1;
+    c.save();
+    c.beginPath();
+    c.rect(-432, 1239, 1584, 150);
+    c.clip();
+    for (let i = 0; i < 5; i++) {
+      const q = (t * 0.24 + i / 5) % 1;
+      c.beginPath();
+      c.ellipse(377, 1244, 152 + q * 550, 6 + q * 95, 0, 0, 2 * PI);
+      c.strokeStyle = "rgba(53,40,99," + (1 - q) * 0.37 + ")";
+      c.lineWidth = 2;
+      c.stroke();
+      c.strokeStyle = "rgba(255,255,255," + (1 - q) * 0.78 + ")";
+      c.lineWidth = 4;
+      c.translate(0, 3);
+      c.stroke();
+      c.translate(0, -3);
+    }
+    c.restore();
+    c.globalAlpha = 0.19 + 0.25 * power;
+    glow(588, 1266, 184, 42, "#ff173d");
+    for (let j = 0; j < 28; j++) {
+      c.fillStyle = "#ff173d";
+      c.fillRect(
+        518 + 100 * noise(j) + sin(j + t * 4) * 18,
+        1246 + noise(j + 10) * 85,
+        10 + noise(j + 2) * 62,
+        2,
+      );
+    }
+    c.globalAlpha = 1;
   }
-  lightning(t);c.restore()
-  slow=Math.max(0,slow+(performance.now()-started>11?1:-.35))
-  if(tier>0&&slow>10){tier--;slow=0;pendingSize=true}
- }
- function sync(){
-  const on=ready&&visible&&!document.hidden&&!reduce.matches&&img.complete&&img.naturalWidth
-  canvas.hidden=!on
-  if(!on){cancelAnimationFrame(frame);frame=0;stamp=null;nextPaint=0;return}
-  if(!frame){pendingSize=true;frame=requestAnimationFrame(draw)}
- }
- tier=budget()
- // Leave the first paint and image decoding free of canvas work.
- const init=()=>{ready=true;sync()}
- function afterPaint(){requestAnimationFrame(()=>{
-   if(window.requestIdleCallback)requestIdleCallback(init,{timeout:500})
-   else requestAnimationFrame(init)
- })}
- if(document.readyState==="complete")afterPaint()
- else addEventListener("load",afterPaint,{once:true})
- img.addEventListener('load',()=>{pendingSize=true;sync()})
- document.addEventListener('visibilitychange',sync)
- reduce.addEventListener?.('change',sync)
- if(window.ResizeObserver)new ResizeObserver(()=>{pendingSize=true}).observe(img)
- addEventListener('resize',()=>{pendingSize=true},{passive:true})
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(hero)
-})()
+  // Fine forks behind the silhouette, on a slower cycle than Yamato.
+  function sky(t) {
+    c.save();
+    c.globalAlpha = 0.29 + 0.16 * sin(t * 1.48);
+    for (const [x, y, dx, dy] of [
+      [-298, 60, 490, 374],
+      [1070, 95, -445, 244],
+      [-75, 287, 172, 125],
+      [924, 139, -132, 4],
+    ]) {
+      const bolt = new Path2D();
+      for (let i = 0; i <= 92; i++) {
+        const q = i / 92;
+        const v =
+          18 * sin(q * 9) +
+          8 * sin(q * 27) +
+          5 * sin(q * 65) +
+          (noise(i) * 2 - 1) * 6;
+        bolt.lineTo(
+          x + q * dx + v * 0.54,
+          y + q * dy - v * Math.sign(dx) * 0.64,
+        );
+      }
+      line(bolt, "#7928ff", 1.55);
+    }
+    c.restore();
+  }
+  function shards(t, wind) {
+    for (let i = 0; i < 22 * detail; i++) {
+      const size = i === 0 ? 73 : i === 1 ? 42 : 5 + noise(i + 4) ** 3 * 23;
+      const x =
+        i === 0
+          ? 1040
+          : i === 1
+            ? -208
+            : 350 + (i % 2 ? 1 : -1) * (238 + noise(i) * 492);
+      const y = i === 0 ? 53 : i === 1 ? 918 : 50 + noise(i + 7) * 977;
+      c.save();
+      c.translate(
+        x + wind * 23 + sin(t * 0.61 + i) * 17,
+        y + sin(t * (0.48 + noise(i)) + i) * 26,
+      );
+      c.rotate((i < 2 ? 0.95 : i * 2) + sin(t * 0.5 + i) * 0.35);
+      c.scale(size * (0.82 + 0.18 * cos(t + i)), size);
+      const glass = new Path2D("M0 0 L.24 .8 .1 1.6 -.14 .83 Z");
+      const grad = c.createLinearGradient(-0.14, 0, 0.24, 0);
+      grad.addColorStop(0, "#fafaff");
+      grad.addColorStop(0.4, "#625d80");
+      grad.addColorStop(0.46, "#ffffff");
+      grad.addColorStop(1, "#333055");
+      c.fillStyle = grad;
+      c.fill(glass);
+      line(glass, "#fff", 0.04);
+      c.restore();
+    }
+  }
+  let next = 3 + rand() * 4,
+    start = -1,
+    duration = 0.2;
+  function lightning(t, power) {
+    c.save();
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    const phase = Math.floor(t * 7);
+    const arc = new Path2D(),
+      branches = new Path2D();
+    for (let i = 0; i <= 58; i++) {
+      const k = i / 58;
+      const jitter =
+        (noise(i + phase * 79) - 0.5) * (14 + power * 18) +
+        sin(k * 31 + t * 7) * 6;
+      const x = 45 + 607 * k,
+        y = 579 + k * (295 + 122 * k) + jitter;
+      if (!i) arc.moveTo(x, y);
+      else arc.lineTo(x, y);
+      if (i % 5 === 1) {
+        branches.moveTo(x, y);
+        const sign = i % 4 === 1 ? -1 : 1;
+        for (let j = 1; j <= 9; j++)
+          branches.lineTo(
+            x + j * 5 + noise(i + j) * 20,
+            y + j * sign * (5 + power * 3) + noise(phase + i + j) * 18,
+          );
+      }
+    }
+    c.globalAlpha = 0.65 + 0.09 * sin(t * 5) + power * 0.25;
+    glow(190, 653, 117, 108, "#ff173dc4");
+    glow(524, 912, 173, 130, "#dc143c82");
+    line(arc, "#ff173d12", 34 + power * 20);
+    line(arc, "#ff173d40", 16);
+    line(branches, "#dc143c", 2.4 + power);
+    c.globalAlpha = 0.93;
+    line(arc, "#ff173d", 7 + power * 6);
+    line(arc, "white", 3 + power * 3);
+    line(branches, "#ffecee", 0.94);
+    for (let j = 0; j < 46 * detail; j++) {
+      const k = noise(j),
+        a = (t * 0.83 + noise(j + 19)) % 1;
+      const x = 45 + 607 * k + a * 45,
+        y = 579 + k * (295 + 122 * k) + (j % 2 ? -1 : 1) * a * 105;
+      c.globalAlpha = 1 - a;
+      c.fillStyle = "#ff173d";
+      c.fillRect(x, y, 3 + power * 3, 6);
+    }
+    if (power) {
+      const x = (t - start) / duration;
+      glow(45 + x * 607, 579 + x * (295 + 122 * x), 77, 64, "#ffffff");
+      c.globalAlpha = 0.16 * power;
+      line(
+        new Path2D("M-290 12l100 108-20 13 56 64-18 8 86 130-50-116 64 18"),
+        "#7928ff",
+        3,
+      );
+    }
+    c.restore();
+  }
+  function paint(ms) {
+    frame = 0;
+    if (!visible || !ready || document.hidden) return;
+    const delta = last ? ms - last : 0;
+    last = ms;
+    if (!reduce.matches) clock += delta / 1000;
+    slow = Math.max(0, slow + (delta > 23 ? 2 : -1));
+    if (slow > 42) {
+      detail = 0.48;
+      slow = 0;
+    }
+    const t = clock,
+      wind = 0.58 + 0.34 * sin(t * 2.5) + 0.15 * sin(t * 4.2);
+    if (t >= next) {
+      start = t;
+      duration = 0.15 + rand() * 0.2;
+      next = t + 3 + rand() * 4;
+    }
+    const power = t - start < duration ? sin((PI * (t - start)) / duration) : 0;
+    c.clearRect(-432, -52, 1584, 1440);
+    sky(t);
+    character(t, wind);
+    water(t, power);
+    shards(t, wind);
+    lightning(t, power);
+    if (!reduce.matches) schedule();
+  }
+  function schedule() {
+    if (!frame && ready && visible && !document.hidden)
+      frame = requestAnimationFrame(paint);
+  }
+  new ResizeObserver(resize).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    last = 0;
+    schedule();
+  }).observe(stage);
+  reduce.addEventListener("change", schedule);
+  document.addEventListener("visibilitychange", () => {
+    last = 0;
+    schedule();
+  });
+
+  // Ignore controls, text selection, drags, and browser-cancelled touches.
+  let tap;
+  hero.addEventListener("pointerdown", (e) => {
+    tap =
+      e.isPrimary && e.button === 0 && !e.target.closest("a,button,h1,p,li")
+        ? e
+        : null;
+  });
+  hero.addEventListener("pointercancel", () => (tap = null));
+  hero.addEventListener("pointerup", (e) => {
+    const down = tap;
+    tap = null;
+    if (
+      reduce.matches ||
+      !down ||
+      down.pointerId !== e.pointerId ||
+      e.timeStamp - down.timeStamp > 360 ||
+      Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 9
+    )
+      return;
+    const box = hero.getBoundingClientRect();
+    const cut = document.createElement("div");
+    cut.className = "cut";
+    cut.style.left = e.clientX - box.left + "px";
+    cut.style.top = e.clientY - box.top + "px";
+    hero.append(cut);
+    for (let i = 0; i < 17; i++) {
+      const spark = document.createElement("i");
+      cut.append(spark);
+      spark.animate(
+        [
+          { transform: "none" },
+          {
+            transform:
+              "translate(" +
+              (rand() - 0.5) * 248 +
+              "px," +
+              (rand() - 0.5) * 132 +
+              "px)",
+            opacity: 0,
+          },
+        ],
+        { duration: 300 + rand() * 120, fill: "forwards" },
+      );
+    }
+    setTimeout(() => cut.remove(), 450);
+  });
+})();
