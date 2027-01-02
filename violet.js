@@ -1,23 +1,5 @@
 (() => {
   const $ = (s) => document.querySelector(s);
-  let clock;
-  function tick() {
-    clock ??= new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Jakarta",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    $("#jakarta").textContent =
-      "Jakarta · " + clock.format(new Date()) + " WIB";
-  }
-  let timer;
-  new IntersectionObserver(([entry]) => {
-    clearInterval(timer);
-    if (entry.isIntersecting) {
-      tick();
-      timer = setInterval(tick, 30000);
-    }
-  }).observe($("#jakarta"));
   const copy = $("#copyEmail");
   let timeout;
   copy.onclick = async () => {
