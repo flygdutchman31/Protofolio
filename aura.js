@@ -244,70 +244,103 @@ M473 813 L558 888 475 830 Z M401 740 L408 779 402 773 Z M372 684 L378 689 372 70
   let next = 3 + rand() * 4,
     start = -1,
     duration = 0.2;
-  // Follow the upper bevel, leaving the grip and both end fittings clear.
-  function sheath(k) {
-    return [229 + 407 * k, 675 + k * (237 + 71 * k)];
+  // Project each discharge in the local tangent/normal frame of Yamato.
+  function sheath(k, offset = 0) {
+    const slope = (237 + 142 * k) / 407;
+    const dy = offset / Math.hypot(1, slope);
+    return [229 + 407 * k - slope * dy, 687 + k * (237 + 71 * k) + dy];
   }
+
+  // Start, end, outward reach, angular sweep and initial angle. The back
+  // of each loop disappears behind the sheath instead of crossing its face.
+  const arcs = [
+    [0.035, 0.32, 48, 1.43, -0.68],
+    [0.285, 0.675, 62, 1.48, -0.81],
+    [0.615, 0.982, 49, 1.46, -0.69],
+  ];
   function lightning(t, power) {
     c.save();
-    c.lineJoin = "round";
-    c.lineCap = "round";
-    const phase = t * 6;
-    const seed = Math.floor(phase);
-    const mix = (1 - cos(PI * (phase - seed))) / 2;
-    function drift(i) {
-      return (
-        noise(i + seed * 101) * (1 - mix) +
-        noise(i + (seed + 1) * 101) * mix -
-        0.5
-      );
-    }
-    const arc = new Path2D();
-    const forks = new Path2D();
+    c.lineJoin = c.lineCap = "round";
     const pulse = (t - start) / duration;
-    for (let i = 0; i <= 72; i++) {
-      const k = i / 72;
-      const [x, center] = sheath(k);
-      const envelope = Math.min(1, k * 9, (1 - k) * 9);
-      const y =
-        center +
-        envelope * ((10 + 5 * power) * drift(i) + 4 * sin(k * 39 - phase));
-      if (i === 0) arc.moveTo(x, y);
-      else arc.lineTo(x, y);
-      if (i % 13 === 6) {
-        const side = i % 2 ? 1 : -1;
-        forks.moveTo(x, y);
-        for (let j = 1; j <= 5; j++) {
-          forks.lineTo(
-            x + j * 3 + drift(120 + i + j) * 7,
-            y + j * 2 + side * j * (3 + power) + drift(215 + i + j) * 6,
-          );
+    arcs.forEach(([from, to, radius, sweep, angle], index) => {
+      const phase = t * (4.3 + noise(index) * 2) + index * 73;
+      const seed = Math.floor(phase);
+      const mix = (1 - cos(PI * (phase - seed))) / 2;
+      function drift(i) {
+        return (
+          noise(i + seed * 137) * (1 - mix) +
+          noise(i + (seed + 1) * 137) * mix -
+          0.5
+        );
+      }
+      const flash = power * Math.exp(-32 * ((from + to) / 2 - pulse) ** 2);
+      const strength = Math.min(
+        1,
+        0.76 + 0.19 * sin(t * 4.6 + index * 8) + flash,
+      );
+      const bolt = new Path2D(),
+        forks = new Path2D();
+      let behind = false;
+      for (let i = 0; i <= 30; i++) {
+        const u = i / 30,
+          envelope = sin(PI * u);
+        const theta =
+          PI * (angle + u * sweep) +
+          0.48 * envelope * sin(t * 3 + index) +
+          0.14 * sin(u * 15 + index);
+        const k =
+          from +
+          (to - from) * u +
+          envelope * (0.019 * drift(i) + 0.014 * sin(theta * 2 + index));
+        const reach =
+          21 +
+          Math.sqrt(envelope) *
+            (radius -
+              21 +
+              flash * 13 +
+              10 * sin(t * 3.8 + index * 9) +
+              14 * drift(Math.floor(i / 4) + 70));
+        const offset =
+          reach * sin(theta) +
+          envelope * (20 * drift(31 + i) + 5 * sin(i * 2.6 + phase));
+        const [x, y] = sheath(k, offset);
+        const hidden = cos(theta) < 0 && Math.abs(offset) < 17;
+        if (!i || behind || hidden) bolt.moveTo(x, y);
+        else bolt.lineTo(x, y);
+        behind = hidden;
+        if (!hidden && (i === 7 || i === 22)) {
+          forks.moveTo(x, y);
+          const side = Math.sign(offset);
+          for (let j = 1; j <= 7; j++) {
+            const point = sheath(
+              k + j * 0.006 + drift(90 + i + j) * 0.014,
+              offset + side * (j * 3.8 + drift(103 + i + j) * 9),
+            );
+            forks.lineTo(...point);
+          }
+        }
+        if (i === 0 || i === 30) {
+          c.globalAlpha = 0.24 * strength;
+          glow(x, y, 19, 19, "#ff173d");
         }
       }
-    }
-    const light = c.createLinearGradient(...sheath(0), ...sheath(1));
-    for (let i = 0; i <= 20; i++) {
-      const k = i / 20;
-      const flash = power * Math.exp(-65 * (k - pulse) ** 2);
-      const strength = Math.min(1, 0.59 + 0.22 * sin(k * 19 - t * 3) + flash);
-      const fade = Math.min(1, k * 12, (1 - k) * 12);
-      light.addColorStop(k, "rgba(255,23,61," + strength * fade + ")");
-    }
-    line(arc, "#ff173d15", 8 + 3 * power);
-    line(arc, light, 3.2 + power);
-    c.globalAlpha = 0.52 + 0.33 * power;
-    line(arc, "#fff4ef", 0.95 + 0.6 * power);
-    line(forks, "#dc143c", 1.15);
-    for (let j = 0; j < 12 * detail; j++) {
-      const a = (t * 1.15 + noise(j + 19)) % 1;
-      const [x, y] = sheath(0.08 + 0.84 * noise(j));
-      c.globalAlpha = 0.75 * (1 - a);
+      c.globalAlpha = strength;
+      line(bolt, "#ff173d16", 14 + flash * 5);
+      line(bolt, "#ff173d45", 7 + flash * 2);
+      line(forks, "#dc143c", 1.55);
+      line(bolt, "#ff173d", 3.6 + flash * 1.5);
+      line(bolt, "#fff6ef", 1.25 + 0.6 * flash);
+      line(forks, "#fff7f5", 0.46);
+    });
+    for (let j = 0; j < 18 * detail; j++) {
+      const a = (t * 1.45 + noise(j + 19)) % 1;
+      const [x, y] = sheath(
+        0.09 + 0.81 * noise(j) + a * 0.04,
+        (j % 2 ? -1 : 1) * (13 + a * 52),
+      );
+      c.globalAlpha = 0.94 * (1 - a);
       c.fillStyle = "#ff173d";
-      c.fillRect(x + a * 11, y + (j % 2 ? -1 : 1) * a * 23, 1.7, 2.4);
-    }
-    if (power) {
-      c.globalAlpha = 0.46 * power;
-      glow(...sheath(0.05 + 0.9 * pulse), 17, 13, "#ff173d");
+      c.fillRect(x, y, 2, 3);
     }
     c.restore();
   }
