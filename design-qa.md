@@ -1,0 +1,6 @@
+# White Storm V3.1
+Owner supplied five reference images: character (1024×1536), moon (1254×1254), landscape (1536×864), desktop mock and mobile mock. Hero keeps live HTML controls and original portfolio sections. New WebP assets preserve full-resolution desktop sources; mobile variants save transfer bytes. Reference character remains the owner's supplied fan artwork, no Capcom affiliation implied. The existing project music and tracks are unchanged and were not part of this visual revision.
+
+Verified in Chromium through the rendered local site. The 8 viewport matrix (320×660, 390×844, 659×1000, 844×390, 768×1024, 1024×768, 1448×1086, 1920×1080) had no horizontal overflow; heading and CTAs remained within bounds; hero assets loaded. Mobile navigation opened and closed correctly and selected Projects. EN→ID and ID→EN worked, including translated hero copy. Book dialog opened, turned to pages 3–4, and closed. Visually compared desktop and mobile composition; fixed opaque rectangular source matte, purple tint on character, and lower fog. No visible P0/P1/P2 blockers in the tested views. Existing audio controls and track sources unchanged; not played as part of this visual QA. Physical devices and browser engines other than Chromium not tested. Mockup is not pixel-identical: responsive typography and imagery are native.
+ 
+Final result: passed (visual scope).

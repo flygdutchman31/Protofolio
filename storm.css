@@ -1308,3 +1308,103 @@ body:has(#mini:not([hidden])) footer {
     font-size: 12svh;
   }
 }
+
+/* White Storm V3.1 — owner-supplied artwork, responsive native composition. */
+:root { --purple: #6500d2; }
+.stage:before {
+  inset: 0 0 0 36%;
+  background-image: url(mist-v31-hd.webp);
+  background-position: center bottom;
+  background-size: 100% 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+}
+#moon {
+  height: 43%;
+  top: -1%;
+  clip-path: circle(46% at 50% 50%);
+  filter: saturate(1.25) contrast(1.055);
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(#000 60%, #000d 80%, transparent 100%);
+  mask-image: linear-gradient(#000 60%, #000d 80%, transparent 100%);
+}
+.scene { height: 103%; top: -1.5%; aspect-ratio: 1.1; }
+.scene-figure {
+  position: absolute;
+  width: 54.1%; aspect-ratio: 2 / 3;
+  left: 23.7%; top: 3.6%;
+  isolation: auto;
+}
+#figure {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+#aura {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+.mist { opacity: .56; }
+.copy p { max-width: 42ch; }
+.quotation { padding: clamp(40px, 4vw, 72px) 5vw; }
+blockquote { font-size: clamp(32px, 4.72vw, 70px); line-height: 1.12; }
+.quotation figcaption { margin-top: 1.15em; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-figure { animation: white-storm-breathe 6.8s ease-in-out infinite alternate; }
+  .offscreen .scene-figure { animation-play-state: paused; }
+  @keyframes white-storm-breathe { 0% { transform: translateY(0); } 100% { transform: translateY(-1.5px); } }
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .stage { height: min(87.5vw, 660px); }
+  .stage:before {
+    inset: -11% -7% 0 -7%;
+    background-image: url(mist-v31-mobile.webp);
+    -webkit-mask-image: linear-gradient(#000 83%, transparent 100%);
+    mask-image: linear-gradient(#000 83%, transparent 100%);
+  }
+  .stage:after { inset: 86% 0 0; }
+  #moon { height: 56%; left: 50%; top: -1%; }
+  .scene { height: 129%; top: -1%; }
+  .scene-figure { left: 23.7%; top: 3.6%; }
+  .copy p { max-width: none; }
+  blockquote { font-size: clamp(28px, 8.0vw, 53px); line-height: 1.14; }
+  .quotation { padding-block: 7vw; }
+}
+@media (max-height:550px) and (orientation:landscape) {
+  .stage { height:auto; }
+  .stage:before { inset: 0 0 0 37%; background-image:url(mist-v31-hd.webp); -webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%); }
+  #moon { height: min(43%,26vw); top: auto; bottom: min(61%,39vw); }
+  .scene { height: min(102%,64vw); top: auto; bottom: 0; }
+  blockquote { font-size:clamp(25px,4.8vw,48px); }
+}
+/* Blend at the outer transformed layer so white source mattes remain invisible. */
+.scene { mix-blend-mode: multiply; }
+#figure { mix-blend-mode: normal; }
+@media (min-width:1025px) {
+  :root { --bar: clamp(64px,5vw,94px); }
+  .hero { min-height: min(48.6vw,930px); }
+  .stage:before { inset-inline-start: 40%; -webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%); }
+  .scene { height: 100%; top:-1%; left:calc(var(--axis) + 1.2%); }
+  .scene-figure { width: 53.2%; }
+}
+.scene.cutout-ready { mix-blend-mode: normal; }
+.scene.cutout-ready #figure { visibility: hidden; }
+#figure-cutout {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none;
+}
+#figure-reflection {
+  position: absolute; top: 98.5%; left: 0; width: 100%; height: 17%;
+  opacity: .29; filter: blur(1.4px);
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 85%);
+  mask-image: linear-gradient(#000 0%, transparent 85%);
+  transform: scaleY(.65); transform-origin: top;
+  mix-blend-mode: multiply; pointer-events: none;
+}
+@media (max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  #figure-reflection { display:none; }
+}
+@media (max-width:760px),(max-width:1024px) and (orientation:portrait) {
+  .stage:after { inset: 91% 0 0; }
+  .scene-figure { top: 3%; }
+}

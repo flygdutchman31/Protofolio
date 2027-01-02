@@ -8,13 +8,13 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <title>Ardygancio — App &amp; Web Developer · Web3 Enthusiast</title>
 <meta name="description" content="I’m Ardygancio, an app and web developer and Web3 enthusiast. I experiment with interactive interfaces and digital prototypes.">
-<link rel="preload" href="mist-small.webp" as="image" media="(max-width:760px)" fetchpriority="high">
-<link rel="preload" href="mist.webp" as="image" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" href="mist-v31-mobile.webp" as="image" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" href="mist-v31-hd.webp" as="image" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="display-v3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="figure-480.webp 480w, figure-800.webp 800w" imagesizes="(max-width:760px) 60vw, 36vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="figure-v31-mobile.webp 768w, figure-v31-hd.webp 1024w" imagesizes="(max-width:1024px) 70vw, 37vw" fetchpriority="high">
 <link rel="stylesheet" href="reader.css">
-<link rel="stylesheet" href="storm.css">
+<link rel="stylesheet" href="storm.css?v=3.1.2">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Ardygancio — Independent Developer">
@@ -31,12 +31,16 @@
 <main>
 <section class="hero" aria-labelledby="headline">
 <div class="stage" aria-hidden="true">
-<picture><source media="(max-width:760px)" srcset="moon-small.webp"><img id="moon" src="moon.webp" alt="" width="768" height="768"></picture>
+<picture><source media="(max-width:760px)" srcset="moon-v31-mobile.webp"><img id="moon" src="moon-v31-hd.webp" alt="" width="1254" height="1254"></picture>
 <div class="mist"></div>
-<!-- Static artwork © CAPCOM, DMC5SE_Vergil02, https://cdn.capcom-unity.com/2020/09/DMC5SE_Vergil02.jpg -->
+<!-- Vergil character artwork from the site owner’s supplied reference. Vergil and Devil May Cry are CAPCOM properties; no affiliation implied. -->
 <div class="scene">
-<img id="figure" alt="" width="800" height="1280" src="figure-800.webp" srcset="figure-480.webp 480w, figure-800.webp 800w" sizes="(max-width:760px) 60vw, 36vw" fetchpriority="high">
+<div class="scene-figure">
+<img id="figure" alt="" width="1024" height="1536" src="figure-v31-hd.webp" srcset="figure-v31-mobile.webp 768w, figure-v31-hd.webp 1024w" sizes="(max-width:1024px) 70vw, 37vw" fetchpriority="high">
+<canvas id="figure-cutout" hidden></canvas>
+<canvas id="figure-reflection" hidden></canvas>
 <canvas id="aura" hidden></canvas>
+</div>
 </div>
 </div>
 <div class="copy">
@@ -776,7 +780,7 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 }
 
 </script>
-<script src="aura.js" defer></script>
+<script src="aura.js?v=3.1.2" defer></script>
 <script src="music.js" defer></script>
 <script src="violet.js" defer></script>
 </body></html>
