@@ -173,9 +173,9 @@ M473 813 L558 888 475 830 Z M401 740 L408 779 402 773 Z M372 684 L378 689 372 70
     }
     c.restore();
     c.globalAlpha = 0.045 + 0.095 * power;
-    glow(588, 1266, 184, 42, "#ff173d");
+    glow(588, 1266, 184, 42, "#dc143c");
     for (let j = 0; j < 28; j++) {
-      c.fillStyle = "#ff173d";
+      c.fillStyle = "#dc143c";
       c.fillRect(
         518 + 100 * noise(j) + sin(j + t * 4) * 18,
         1246 + noise(j + 10) * 85,
@@ -320,17 +320,30 @@ M473 813 L558 888 475 830 Z M401 740 L408 779 402 773 Z M372 684 L378 689 372 70
           }
         }
         if (i === 0 || i === 30) {
-          c.globalAlpha = 0.24 * strength;
-          glow(x, y, 19, 19, "#ff173d");
+          c.globalAlpha = (0.19 + 0.13 * flash) * strength;
+          glow(x, y, 22, 22, "#dc143c");
+          glow(x, y, 6, 6, "#ff8359");
         }
       }
+      // Keep the branches cool and dim. Only a short hot section travels
+      // along each discharge, leaving the surrounding crimson visible.
+      const hot = 0.5 + 0.31 * sin(t * 3.1 + index * 4);
+      const core = c.createLinearGradient(...sheath(from), ...sheath(to));
+      core.addColorStop(0, "#ffe3c9cc");
+      core.addColorStop(hot - 0.16, "#ff452650");
+      core.addColorStop(hot, "#fff9ed");
+      core.addColorStop(hot + 0.16, "#ff522c70");
+      core.addColorStop(1, "#ffcfb0cb");
       c.globalAlpha = strength;
-      line(bolt, "#ff173d16", 14 + flash * 5);
-      line(bolt, "#ff173d45", 7 + flash * 2);
-      line(forks, "#dc143c", 1.55);
-      line(bolt, "#ff173d", 3.6 + flash * 1.5);
-      line(bolt, "#fff6ef", 1.25 + 0.6 * flash);
-      line(forks, "#fff7f5", 0.46);
+      line(bolt, "#ad001412", 15 + flash * 5);
+      line(bolt, "#d6061936", 7 + flash * 2);
+      line(forks, "#bc071c", 1.55);
+      line(bolt, "#da0b1c", 3.65 + flash * 1.5);
+      line(bolt, core, 1.17 + 0.8 * flash);
+      if (flash > 0) {
+        c.globalAlpha = flash * 0.73;
+        line(bolt, "#fff6ef", 1.25);
+      }
     });
     for (let j = 0; j < 18 * detail; j++) {
       const a = (t * 1.45 + noise(j + 19)) % 1;
@@ -338,8 +351,8 @@ M473 813 L558 888 475 830 Z M401 740 L408 779 402 773 Z M372 684 L378 689 372 70
         0.09 + 0.81 * noise(j) + a * 0.04,
         (j % 2 ? -1 : 1) * (13 + a * 52),
       );
-      c.globalAlpha = 0.94 * (1 - a);
-      c.fillStyle = "#ff173d";
+      c.globalAlpha = 0.81 * (1 - a);
+      c.fillStyle = a < 0.12 ? "#ffb38b" : "#dc143c";
       c.fillRect(x, y, 2, 3);
     }
     c.restore();
